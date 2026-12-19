@@ -47,7 +47,7 @@ const education: EducationItem[] = [
     institution: "National Institute of Technology, Calicut (NIT Calicut)",
     location: "Calicut, Kerala, India",
     date: "Aug 2023 — 2027 (Final Year)",
-    grade: "CGPA: 7.98",
+    grade: "CGPA: 8",
     highlights: "Transitioned focus into software systems through rigorous self-directed CS coursework in Distributed Computing, Operating Systems, Computer Networks, and Database Management."
   },
   {

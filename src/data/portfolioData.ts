@@ -491,7 +491,7 @@ export const portfolioData: PortfolioData = {
       degree: "B.Tech. Undergraduate (Final Year)",
       institution: "National Institute of Technology, Calicut (NIT Calicut)",
       period: "2023 — 2027",
-      grade: "CGPA: 7.98",
+      grade: "CGPA: 8",
       note: "Transitioning focus into Software Systems & Distributed Engineering through self-driven computer science coursework."
     },
     {
