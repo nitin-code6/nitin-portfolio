@@ -11,49 +11,92 @@ export const viewport: Viewport = {
   initialScale: 1
 };
 
+const SITE_URL = "https://nitincode.vercel.app";
+const TITLE = "Nitin Kumar | Backend & AI Engineer";
+const DESCRIPTION =
+  "Nitin Kumar (nitin-code6) is a backend and AI engineer at NIT Calicut working on backend engineering, distributed systems, the MERN stack, C++ and DSA, and applied AI with RAG, LangGraph and MCP.";
+const SHARE_DESCRIPTION =
+  "Backend and AI engineer at NIT Calicut. I cut CodeArena's submission latency from 4,748 ms to 176 ms, and build systems I can measure.";
+
+// Google Search Console: choose the "HTML tag" method and paste only the
+// content="..." value here, e.g. "abc123XYZ". Left empty, no tag is emitted.
+const GOOGLE_SITE_VERIFICATION = "";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nitincode.vercel.app"),
-  title: "Nitin Kumar | Backend & AI Engineer",
-  description: "Portfolio of Nitin Kumar, an engineering student at NIT Calicut building distributed backends and AI pipelines, from a queue-backed code judge to RAG that checks its own citations.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
     "Nitin Kumar",
-    "Backend Engineer",
-    "System Design",
-    "Node.js",
-    "MERN Stack",
-    "Express.js",
-    "Distributed Systems",
+    "nitin-code6",
     "NIT Calicut",
-    "Kafka",
-    "RAG",
-    "LangGraph",
-    "Redis",
-    "MongoDB",
+    "Backend Engineer",
+    "AI Engineer",
+    "Software Engineer",
+    "Full Stack Developer",
     "CodeArena",
-    "FastAPI",
-    "React",
-    "C++"
+    "Next.js"
   ],
   authors: [{ name: "Nitin Kumar", url: "https://github.com/nitin-code6" }],
   creator: "Nitin Kumar",
+  alternates: {
+    canonical: "/"
+  },
   openGraph: {
-    title: "Nitin Kumar | Backend & AI Engineer",
-    description: "Backend and AI engineer at NIT Calicut. I cut CodeArena's submission latency from 4,748 ms to 176 ms, and build systems I can measure.",
-    url: "https://nitincode.vercel.app",
+    title: TITLE,
+    description: SHARE_DESCRIPTION,
+    url: "/",
     siteName: "Nitin Kumar Portfolio",
     locale: "en_US",
-    type: "website"
+    type: "profile",
+    firstName: "Nitin",
+    lastName: "Kumar",
+    username: "nitin-code6"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nitin Kumar | Backend & AI Engineer",
-    description: "Backend and AI engineer at NIT Calicut. I cut CodeArena's submission latency from 4,748 ms to 176 ms, and build systems I can measure.",
+    title: TITLE,
+    description: SHARE_DESCRIPTION,
     creator: "@Nitin_5432"
   },
   robots: {
     index: true,
-    follow: true
-  }
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1
+    }
+  },
+  verification: GOOGLE_SITE_VERIFICATION ? { google: GOOGLE_SITE_VERIFICATION } : undefined
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nitin Kumar",
+  alternateName: "nitin-code6",
+  url: SITE_URL,
+  image: `${SITE_URL}/profile.jpg`,
+  jobTitle: "Backend & AI Engineer",
+  description: DESCRIPTION,
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "National Institute of Technology Calicut",
+    sameAs: "https://www.nitc.ac.in"
+  },
+  knowsAbout: [
+    "Backend Engineering",
+    "Distributed Systems",
+    "MERN Stack",
+    "C++",
+    "Data Structures and Algorithms",
+    "Retrieval-Augmented Generation",
+    "LangGraph",
+    "Model Context Protocol"
+  ],
+  sameAs: ["https://github.com/nitin-code6", "https://in.linkedin.com/in/nitbit07"]
 };
 
 export default function RootLayout({
@@ -64,6 +107,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c")
+          }}
+        />
         {children}
       </body>
     </html>
