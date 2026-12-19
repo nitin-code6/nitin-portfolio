@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import Tilt from './Tilt';
 import styles from './About.module.css';
 
 const steps = [
@@ -54,14 +56,27 @@ export default function About() {
           </div>
         </div>
 
-        <ol className={styles.steps}>
+        <div className={styles.side}>
+          <div className={`${styles.photoWrap} reveal`}>
+            <Tilt className={styles.photo} max={10}>
+              <Image
+                src="/profile.png"
+                alt="Nitin Kumar"
+                width={1121}
+                height={1403}
+                sizes="(max-width: 959px) 60vw, 22vw"
+              />
+            </Tilt>
+          </div>
+          <ol className={styles.steps}>
           {steps.map((step) => (
             <li key={step.title} className="reveal">
               <h3>{step.title}</h3>
               <p>{step.detail}</p>
             </li>
           ))}
-        </ol>
+          </ol>
+        </div>
       </div>
     </section>
   );

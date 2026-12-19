@@ -39,7 +39,7 @@ function FeaturedCard({ project, isOpen, onToggle }: { project: ProjectItem; isO
               src={project.image.src}
               alt={project.image.alt}
               fill
-              sizes="(max-width: 900px) 92vw, 540px"
+              sizes="(max-width: 900px) 92vw, 42vw"
               className={styles.shotImage}
             />
           </div>
@@ -96,7 +96,7 @@ function SideCard({ project, side, onClick }: { project: ProjectItem; side: 'lef
       className={`${styles.sideCard} ${side === 'left' ? styles.sideLeft : styles.sideRight}`}
       aria-label={`${side === 'left' ? 'Previous' : 'Next'} project: ${project.title}`}
     >
-      {project.image && <Image src={project.image.src} alt="" fill sizes="330px" className={styles.sideImage} />}
+      {project.image && <Image src={project.image.src} alt="" fill sizes="25vw" className={styles.sideImage} />}
       <span className={styles.sideTitle}>{project.title}</span>
     </button>
   );

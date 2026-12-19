@@ -3,6 +3,7 @@
 }
 
 .entry {
+  --tip: -6deg;
   display: grid;
   gap: 0.35rem 2.5rem;
   padding: 1.75rem 0;
@@ -68,6 +69,7 @@
 }
 
 .certificates {
+  --tip: -6deg;
   display: grid;
   gap: 1.5rem;
 }

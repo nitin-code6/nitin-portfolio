@@ -21,8 +21,8 @@
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
-  --text-3xl: clamp(2.1rem, 4.6vw, 3.4rem);
-  --text-display: clamp(3.1rem, 9vw, 6.75rem);
+  --text-3xl: clamp(2.1rem, 4.4vw, 3.5rem);
+  --text-display: clamp(2.75rem, min(7vw, 14svh), 7rem);
 
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -33,6 +33,11 @@
 
   --font-sans: var(--font-body), system-ui, sans-serif;
   --font-heading: var(--font-display), system-ui, sans-serif;
+}
+
+/* 16px up to a laptop, then grows with the window so large monitors aren't left half empty */
+html {
+  font-size: clamp(100%, calc(0.625vw + 7.46px), 175%);
 }
 
 * {
@@ -99,7 +104,7 @@ button {
 
 /* Layout Utilities */
 .container {
-  max-width: 1360px;
+  max-width: 85rem;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -227,9 +232,19 @@ main:focus-visible {
   @supports (animation-timeline: view()) {
     .reveal,
     .sectionHead {
+      transform-origin: 50% 100%;
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 11rem;
+      animation-range: entry 0% entry 14rem;
+    }
+
+    /* Items side by side arrive one after another */
+    .reveal:nth-child(3n + 2) {
+      animation-range: entry 2rem entry 17rem;
+    }
+
+    .reveal:nth-child(3n + 3) {
+      animation-range: entry 4rem entry 20rem;
     }
   }
 }
@@ -237,7 +252,7 @@ main:focus-visible {
 @keyframes reveal {
   from {
     opacity: 0;
-    translate: 0 28px;
+    transform: perspective(70rem) translateY(4rem) rotateX(var(--tip, -20deg)) scale(0.96);
   }
 }
 
@@ -341,5 +356,26 @@ main:focus-visible {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Icons are drawn at fixed pixel sizes; on large screens let them grow with the text */
+@media (min-width: 1700px) {
+  html {
+    --icon-zoom: 1.2;
+  }
+}
+
+@media (min-width: 2300px) {
+  html {
+    --icon-zoom: 1.45;
+  }
+}
+
+@media (min-width: 1400px) {
+  main svg[width],
+  header svg[width],
+  footer svg[width] {
+    zoom: var(--icon-zoom, 1);
   }
 }

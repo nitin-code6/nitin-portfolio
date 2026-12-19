@@ -75,3 +75,38 @@
     margin-top: 0.75rem;
   }
 }
+
+.side {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* Same brass frame as the one on the desk */
+.photoWrap {
+  width: min(60vw, 16rem);
+}
+
+.photo {
+  overflow: hidden;
+  border: 0.5rem solid #b98a45;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2rem 3rem -1.5rem #000;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 600px) {
+  .side {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 3rem;
+  }
+
+  .photoWrap {
+    width: clamp(10rem, 18vw, 16rem);
+  }
+}

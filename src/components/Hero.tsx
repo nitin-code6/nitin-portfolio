@@ -1,11 +1,10 @@
 'use client';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowDown, Mail } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
-import HeroSceneWrapper from './three/HeroSceneWrapper';
-import Tilt from './Tilt';
+import DeskSceneWrapper from './three/DeskSceneWrapper';
+import CountUp from './CountUp';
 import { portfolioData } from '@/data/portfolioData';
 import styles from './Hero.module.css';
 
@@ -26,25 +25,10 @@ export default function Hero() {
   ];
 
   return (
-    <section className={styles.hero} aria-label="Introduction">
-      <div className={styles.gridFloor} aria-hidden="true" />
-
-      <div className={`container ${styles.inner}`}>
-        <div className={styles.grid}>
-          <motion.div {...rise} className={styles.portraitCol}>
-            <HeroSceneWrapper className={styles.scene} />
-            <Tilt className={styles.portrait} max={12}>
-              <Image
-                src="/profile.png"
-                alt="Nitin Kumar"
-                fill
-                sizes="(max-width: 959px) 190px, 320px"
-                className={styles.photo}
-                priority
-              />
-            </Tilt>
-          </motion.div>
-
+    <section aria-label="Introduction">
+      <div className={styles.hero}>
+        <DeskSceneWrapper className={styles.scene} />
+        <div className={`container ${styles.inner}`}>
           <motion.div {...rise} className={styles.text}>
             <h1 className={styles.name}>{hero.name}</h1>
             <p className={styles.role}>{hero.role}, {hero.location}</p>
@@ -75,12 +59,14 @@ export default function Hero() {
             <p className={styles.status}>{hero.statusBadge}</p>
           </motion.div>
         </div>
+      </div>
 
+      <div className="container">
         <dl className={styles.numbers}>
           {proofStrip.map((item) => (
-            <div key={item.label} className={styles.number}>
+            <div key={item.label} className={`${styles.number} reveal`}>
               <dt>{item.label}</dt>
-              <dd className={styles.value}>{item.value}</dd>
+              <dd className={styles.value}><CountUp value={item.value} /></dd>
               <dd className={styles.detail}>{item.detail}</dd>
             </div>
           ))}
