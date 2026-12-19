@@ -4,17 +4,46 @@ import { useFrame } from '@react-three/fiber';
 import { RoundedBox, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { photos } from '@/data/photos';
-import { portfolioData } from '@/data/portfolioData';
 
 const AMBER = '#e8a33d';
 
-// Let Next resize the textures, so phones don't download full-size screenshots
+// Let Next resize the textures, so phones don't download full-size images
 const sized = (src: string, width: number) => `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=75`;
 
-// Only projects with a real screenshot go on the monitor
-const SCREENS = portfolioData.projects
-  .filter((p) => p.image && ['rentora', 'supportdesk', 'reelfinder', 'autoapply'].includes(p.id))
-  .map((p) => sized(p.image!.src, 1080));
+// Close-ups of the real apps, cropped so the interface stays readable at desk size
+const SCREENS = ['rentora', 'supportdesk', 'reelfinder', 'autoapply'].map((id) => `/desk/${id}.webp`);
+
+const screenUrls = () => (window.innerWidth < 700 ? SCREENS.map((src) => sized(src, 1080)) : SCREENS);
+
+/* ---------- pictures ---------- */
+
+// Every picture needs its colour space set here. React Three Fiber only does it for the first one a
+// material shows, so pictures swapped in later came out pale. Anisotropy keeps detail at an angle.
+function prepare(textures: THREE.Texture | THREE.Texture[]) {
+  for (const texture of [textures].flat()) {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 16;
+    texture.needsUpdate = true;
+  }
+}
+
+// Sample a slightly larger mipmap than the default, which is tuned soft
+function crisp(shader: { fragmentShader: string }) {
+  shader.fragmentShader = shader.fragmentShader.replace(
+    '#include <map_fragment>',
+    'diffuseColor *= texture2D( map, vMapUv, -0.75 );'
+  );
+}
+
+// Photos and screens show their own colours. Lit like paper, the desk lamp bleaches them to white.
+function Picture({ map, size, z }: { map: THREE.Texture; size: [number, number]; z: number }) {
+  return (
+    <mesh position={[0, 0, z]}>
+      <planeGeometry args={size} />
+      <meshBasicMaterial map={map} toneMapped={false} onBeforeCompile={crisp} />
+    </mesh>
+  );
+}
 
 /* ---------- procedural textures ---------- */
 
@@ -66,7 +95,8 @@ function spineTexture(label: string, background: string, color: string) {
 /* ---------- objects ---------- */
 
 export function Monitor({ animate }: { animate: boolean }) {
-  const screens = useTexture(SCREENS);
+  const [urls] = useState(screenUrls);
+  const screens = useTexture(urls, prepare);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -85,12 +115,9 @@ export function Monitor({ animate }: { animate: boolean }) {
       </RoundedBox>
       <group position={[0, 1.95, 0]}>
         <RoundedBox args={[3.9, 2.5, 0.14]} radius={0.06} smoothness={5} castShadow>
-          <meshStandardMaterial color="#17181b" metalness={0.65} roughness={0.36} />
+          <meshStandardMaterial color="#0d0f14" metalness={0.5} roughness={0.4} />
         </RoundedBox>
-        <mesh position={[0, 0.02, 0.0725]}>
-          <planeGeometry args={[3.7, 2.3125]} />
-          <meshBasicMaterial map={screens[index]} color="#dedede" toneMapped={false} />
-        </mesh>
+        <Picture map={screens[index]} size={[3.76, 2.35]} z={0.0725} />
       </group>
       <pointLight position={[0, 1.8, 1]} intensity={3.2} distance={5} color="#cfdcff" />
     </group>
@@ -136,7 +163,7 @@ const PHOTO_SECONDS = 5;
 
 // Every few seconds the frame spins once, and the photo changes while its back is turned
 export function PhotoFrame({ animate }: { animate: boolean }) {
-  const textures = useTexture(photos.map((p) => sized(p.src, 640)));
+  const textures = useTexture(photos.map((p) => sized(p.src, 1080)), prepare);
   const [index, setIndex] = useState(0);
   const spinner = useRef<THREE.Group>(null);
   const spin = useRef({ waited: 0, progress: 0, swapped: false });
@@ -163,16 +190,7 @@ export function PhotoFrame({ animate }: { animate: boolean }) {
           <RoundedBox args={[1.5, 1.86, 0.1]} radius={0.04} castShadow>
             <meshStandardMaterial color="#c9954a" metalness={0.75} roughness={0.3} />
           </RoundedBox>
-          <mesh position={[0, 0, 0.052]}>
-            <planeGeometry args={[1.32, 1.652]} />
-            <meshStandardMaterial
-              map={textures[index]}
-              roughness={0.45}
-              emissive="#ffffff"
-              emissiveMap={textures[index]}
-              emissiveIntensity={0.28}
-            />
-          </mesh>
+          <Picture map={textures[index]} size={[1.34, 1.675]} z={0.052} />
         </group>
       </group>
     </group>
@@ -240,9 +258,9 @@ export function ServerRack({ animate }: { animate: boolean }) {
 }
 
 const BOOKS = [
-  { label: 'ALGORITHMS', bg: '#29435c', fg: '#e9dcc0', size: [1.75, 0.27, 1.15], turn: 0.06, y: 0.135 },
-  { label: 'C++', bg: '#8c3b2a', fg: '#f3e3c3', size: [1.6, 0.23, 1.08], turn: -0.09, y: 0.385 },
-  { label: 'SYSTEM DESIGN', bg: '#2f3034', fg: AMBER, size: [1.5, 0.25, 1.0], turn: 0.13, y: 0.625 }
+  { label: 'APPLIED AI', bg: '#29435c', fg: '#e9dcc0', size: [1.75, 0.27, 1.15], turn: 0.06, y: 0.135 },
+  { label: 'SYSTEM DESIGN', bg: '#8c3b2a', fg: '#f3e3c3', size: [1.6, 0.23, 1.08], turn: -0.09, y: 0.385 },
+  { label: 'DSA', bg: '#2f3034', fg: AMBER, size: [1.5, 0.25, 1.0], turn: 0.13, y: 0.625 }
 ];
 
 export function Books() {
@@ -389,16 +407,13 @@ export function Lamp() {
 }
 
 export function WallCertificate() {
-  const certificate = useTexture(sized('/certificates/nptel-algorithms-and-analysis.jpg', 640));
+  const certificate = useTexture('/certificates/nptel-algorithms-and-analysis.jpg', prepare);
   return (
-    <group position={[3.15, 4.02, -1.88]}>
-      <RoundedBox args={[1.72, 1.26, 0.08]} radius={0.03} castShadow>
+    <group position={[3.1, 4.14, -1.88]}>
+      <RoundedBox args={[2.4, 1.75, 0.08]} radius={0.03} castShadow>
         <meshStandardMaterial color="#c9954a" metalness={0.7} roughness={0.32} />
       </RoundedBox>
-      <mesh position={[0, 0, 0.043]}>
-        <planeGeometry args={[1.56, 1.104]} />
-        <meshStandardMaterial map={certificate} roughness={0.5} />
-      </mesh>
+      <Picture map={certificate} size={[2.24, 1.585]} z={0.043} />
     </group>
   );
 }

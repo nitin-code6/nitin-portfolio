@@ -136,7 +136,7 @@ export default function Experience() {
                     alt=""
                     width={item.certificate.width}
                     height={item.certificate.height}
-                    sizes="(max-width: 639px) 92vw, 400px"
+                    sizes="(max-width: 639px) 84vw, (max-width: 1023px) 46vw, 32vw"
                   />
                 </div>
                 <p className={styles.certHighlight}>{item.highlight}</p>

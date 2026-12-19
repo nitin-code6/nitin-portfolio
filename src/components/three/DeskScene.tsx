@@ -59,6 +59,10 @@ function Hotspot({ label, target, labelAt, children }: {
 const LOOK = new THREE.Vector3(0, 1.75, 0);
 const FOV = 28;
 
+// Extra pixels keep small details clean, even on ordinary screens. Slow devices step down, but never to blurry.
+const startingDpr = () => Math.min(2, Math.max(window.devicePixelRatio, 1.5));
+const LOWEST_DPR = 1.25;
+
 // Fits the desk to any canvas shape. Beside the text it sits right of centre; above the text it is centred.
 function CameraRig({ still }: { still: boolean }) {
   const pointer = useWindowPointer();
@@ -117,35 +121,35 @@ function Ready({ onReady }: { onReady: () => void }) {
 
 export default function DeskScene({ active, onReady }: { active: boolean; onReady: () => void }) {
   const [still] = useState(prefersReducedMotion);
-  const [dpr, setDpr] = useState(1.5);
+  const [dpr, setDpr] = useState(startingDpr);
 
   return (
     <Canvas
       shadows
-      dpr={[1, dpr]}
+      dpr={dpr}
       camera={{ fov: FOV, near: 1, far: 90, position: [6, 6, 18] }}
       frameloop={!active ? 'never' : still ? 'demand' : 'always'}
       gl={{ antialias: true, alpha: true, toneMappingExposure: 1.12 }}
       style={{ position: 'absolute', inset: 0, touchAction: 'pan-y' }}
     >
-      <PerformanceMonitor onDecline={() => setDpr(1)} />
+      <PerformanceMonitor onDecline={() => setDpr((d) => Math.max(LOWEST_DPR, d - 0.25))} />
       <CameraRig still={still} />
 
       {/* Daylight from the right, the lamp for warmth, plus studio panels for believable reflections */}
-      <ambientLight intensity={1.1} />
+      <ambientLight intensity={0.9} />
       <spotLight
         position={[-3.1, 5.6, 2.6]}
         angle={0.95}
         penumbra={0.75}
         decay={1.1}
-        intensity={44}
+        intensity={34}
         color="#fff0dc"
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.03}
       />
-      <pointLight position={[-2.8, 2.7, 0.1]} intensity={7} distance={5} color="#ffcb91" />
+      <pointLight position={[-2.8, 2.7, 0.1]} intensity={4} distance={5} color="#ffcb91" />
       <directionalLight position={[6, 5, 8]} intensity={1.9} color="#ffffff" />
       <Environment resolution={128} frames={1} environmentIntensity={1.35}>
         <Lightformer intensity={2.2} position={[0, 5, 4]} scale={[9, 3, 1]} color="#fff0dc" />
@@ -166,7 +170,7 @@ export default function DeskScene({ active, onReady }: { active: boolean; onRead
       <Hotspot label="What I work with" target="skills" labelAt={[1.8, 1.95, 0.95]}>
         <Books />
       </Hotspot>
-      <Hotspot label="Experience and certificates" target="experience" labelAt={[3.15, 4.9, -1.8]}>
+      <Hotspot label="Experience and certificates" target="experience" labelAt={[3.1, 5.2, -1.8]}>
         <WallCertificate />
       </Hotspot>
       <Keyboard />
