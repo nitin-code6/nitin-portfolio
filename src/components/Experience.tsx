@@ -101,7 +101,7 @@ export default function Experience() {
 
         <ol className={styles.timeline}>
           {timeline.map((item) => (
-            <li key={item.title} className={styles.entry}>
+            <li key={item.title} className={`${styles.entry} reveal`}>
               <p className={styles.date}>{item.date}</p>
               <div className={styles.body}>
                 <h3>{item.title}</h3>
@@ -122,7 +122,7 @@ export default function Experience() {
 
         <h3 className={styles.subhead}>Certificates and honors</h3>
         <div className={styles.honorsLayout}>
-          <div className={styles.certificates}>
+          <div className={`${styles.certificates} reveal`}>
             {certificates.map((item) => (
               <Tilt key={item.title} max={9} className={styles.certCard}>
                 <div className={`${styles.certImage} depth2`}>
@@ -149,7 +149,7 @@ export default function Experience() {
             ))}
           </div>
 
-          <ul className={styles.honors}>
+          <ul className={`${styles.honors} reveal`}>
             {honors.map((h) => (
               <li key={h.title}>
                 <strong>{h.title}</strong>

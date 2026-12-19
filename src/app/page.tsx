@@ -15,25 +15,12 @@ export default function Home() {
       <Navbar />
       
       <main id="main-content" tabIndex={-1}>
-        {/* 1. Recruiter-Focused Hero with R3F 3D Distributed Systems Scene */}
         <Hero />
-
-        {/* 2. Featured projects on a 3D stage, then everything else */}
         <Projects />
-
-        {/* 3. Deep-Dive Systems Architecture Blueprints */}
-        <SystemDesign />
-
-        {/* 4. Grouped Technical Skills (Systems, Distributed, AI, Storage) */}
-        <Skills />
-
-        {/* 5. Engineering story */}
-        <About />
-
-        {/* 6. Education & Work Experience */}
         <Experience />
-
-        {/* 7. Contact Form & Direct Channels */}
+        <SystemDesign />
+        <Skills />
+        <About />
         <Contact />
       </main>
 

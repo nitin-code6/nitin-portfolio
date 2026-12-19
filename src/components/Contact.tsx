@@ -1,10 +1,7 @@
 'use client';
 import { useState, FormEvent, ChangeEvent } from 'react';
-import { motion } from 'framer-motion';
-import { Send, CheckCircle2, AlertCircle, Mail, MapPin } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
-import Tilt from './Tilt';
-import ContactSceneWrapper from './three/ContactSceneWrapper';
 import styles from './Contact.module.css';
 
 export default function Contact() {
@@ -49,177 +46,110 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className={`section ${styles.contactSection}`} aria-label="Contact Section">
-      {/* 3D Global Communications Matrix Scene */}
-      <ContactSceneWrapper />
-
-      <div className={`container ${styles.container}`}>
-        {/* Section Header */}
-        <div className="sectionHead">
-          <h2>Get in touch</h2>
-          <p>I&apos;m looking for final-year and full-time roles in backend, system design, and applied AI.</p>
+    <section id="contact" className="section" aria-label="Contact">
+      <div className={`container ${styles.grid}`}>
+        <div>
+          <div className={`sectionHead ${styles.head}`}>
+            <h2>Get in touch</h2>
+            <p>I&apos;m looking for final-year and full-time roles in backend, system design, and applied AI.</p>
+          </div>
+          <a href="mailto:nitbit710@gmail.com" className={styles.email}>nitbit710@gmail.com</a>
+          <p className={styles.note}>NIT Calicut, Kerala, India. I usually reply within a day.</p>
+          <div className={styles.socials}>
+            <a href="https://github.com/nitin-code6" target="_blank" rel="noopener noreferrer"><FaGithub size={18} /> GitHub</a>
+            <a href="https://www.linkedin.com/in/nitbit07/" target="_blank" rel="noopener noreferrer"><FaLinkedin size={18} /> LinkedIn</a>
+            <a href="https://x.com/Nitin_5432" target="_blank" rel="noopener noreferrer"><FaTwitter size={18} /> X</a>
+          </div>
         </div>
 
-        {/* 2-Column Responsive 3D Card Grid */}
-        <div className={styles.grid}>
-          {/* Left Column: Direct Info & Socials with 3D Tilt */}
-          <motion.div 
-            initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <Tilt className={styles.infoCol} max={6}>
-            {/* 3D Floating Status Badge */}
-            <div className={styles.floatingStatusBadge}>
-              <span className={styles.liveDot} />
-              <span>Response &lt; 24h</span>
-            </div>
-
-            <h3 className={`${styles.infoHeading} depth1`}>Let&apos;s talk</h3>
-            <p className={styles.infoText}>
-              Whether you are looking for an engineer for high-concurrency systems, queue architectures, or practical AI tooling, I&apos;d love to connect.
-            </p>
-
-            <div className={`${styles.contactDetails} depth2`}>
-              <div className={styles.contactItem}>
-                <div className={styles.iconBox}>
-                  <Mail size={18} />
-                </div>
-                <div className={styles.itemTextCol}>
-                  <span className={styles.itemLabel}>Email Directly</span>
-                  <a href="mailto:nitbit710@gmail.com" className={styles.itemVal}>
-                    nitbit710@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              <div className={styles.contactItem}>
-                <div className={styles.iconBox}>
-                  <MapPin size={18} />
-                </div>
-                <div className={styles.itemTextCol}>
-                  <span className={styles.itemLabel}>Location</span>
-                  <span className={styles.itemVal}>NIT Calicut, Kerala, India</span>
-                </div>
-              </div>
-            </div>
-
-            <div className={styles.socialStrip}>
-              <span className={styles.socialLabel}>Professional Profiles:</span>
-              <div className={styles.socialBtnGroup}>
-                <a href="https://github.com/nitin-code6" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className={styles.socialBtn}>
-                  <FaGithub size={18} />
-                </a>
-                <a href="https://www.linkedin.com/in/nitbit07/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className={styles.socialBtn}>
-                  <FaLinkedin size={18} />
-                </a>
-                <a href="https://x.com/Nitin_5432" target="_blank" rel="noopener noreferrer" aria-label="Twitter Profile" className={styles.socialBtn}>
-                  <FaTwitter size={18} />
-                </a>
-              </div>
-            </div>
-            </Tilt>
-          </motion.div>
-
-          {/* Right Column: 3D Perspective Contact Form */}
-          <motion.div 
-            className={styles.formCol}
-            initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
-            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <form onSubmit={handleSubmit} className={styles.form}>
-              <div className={styles.inputRow}>
-                <div className={styles.inputGroup}>
-                  <label htmlFor="name" className={styles.label}>Your Name</label>
-                  <input
-                    id="name"
-                    name="name"
-                    autoComplete="name"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Jane Doe"
-                    className={styles.input}
-                  />
-                </div>
-                <div className={styles.inputGroup}>
-                  <label htmlFor="email" className={styles.label}>Your Email</label>
-                  <input
-                    id="email"
-                    name="email"
-                    autoComplete="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="jane@company.com"
-                    className={styles.input}
-                  />
-                </div>
-              </div>
-
+          <form onSubmit={handleSubmit} className={`${styles.form} reveal`}>
+            <div className={styles.inputRow}>
               <div className={styles.inputGroup}>
-                <label htmlFor="subject" className={styles.label}>Subject</label>
+                <label htmlFor="name" className={styles.label}>Your Name</label>
                 <input
-                  id="subject"
-                  name="subject"
+                  id="name"
+                  name="name"
+                  autoComplete="name"
                   type="text"
                   required
-                  value={formData.subject}
+                  value={formData.name}
                   onChange={handleChange}
-                  placeholder="Software Engineering Opportunities"
+                  placeholder="Jane Doe"
                   className={styles.input}
                 />
               </div>
-
               <div className={styles.inputGroup}>
-                <label htmlFor="message" className={styles.label}>Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={4}
+                <label htmlFor="email" className={styles.label}>Your Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  autoComplete="email"
+                  type="email"
                   required
-                  value={formData.message}
+                  value={formData.email}
                   onChange={handleChange}
-                  placeholder="Tell me about your team or project..."
-                  className={styles.textarea}
+                  placeholder="jane@company.com"
+                  className={styles.input}
                 />
               </div>
+            </div>
 
-              {status === 'success' && (
-                <div className={styles.successMessage}>
-                  <CheckCircle2 size={18} />
-                  <span>Message sent successfully! I&apos;ll get back to you promptly.</span>
-                </div>
-              )}
+            <div className={styles.inputGroup}>
+              <label htmlFor="subject" className={styles.label}>Subject</label>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                required
+                value={formData.subject}
+                onChange={handleChange}
+                placeholder="Software Engineering Opportunities"
+                className={styles.input}
+              />
+            </div>
 
-              {status === 'error' && (
-                <div className={styles.errorMessage}>
-                  <AlertCircle size={18} />
-                  <span>{errorMessage}</span>
-                </div>
-              )}
+            <div className={styles.inputGroup}>
+              <label htmlFor="message" className={styles.label}>Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows={4}
+                required
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Tell me about your team or project..."
+                className={styles.textarea}
+              />
+            </div>
 
-              <div className={styles.submitRow}>
-                <button 
-                  type="submit" 
-                  disabled={status === 'loading'}
-                  className={styles.submitBtn}
-                >
-                  {status === 'loading' ? 'Sending Message...' : (
-                    <>
-                      <Send size={15} /> Send Message
-                    </>
-                  )}
-                </button>
+            {status === 'success' && (
+              <div className={styles.success} role="status">
+                <CheckCircle2 size={18} />
+                <span>Message sent successfully! I&apos;ll get back to you promptly.</span>
               </div>
-            </form>
-          </motion.div>
-        </div>
+            )}
+
+            {status === 'error' && (
+              <div className={styles.error} role="alert">
+                <AlertCircle size={18} />
+                <span>{errorMessage}</span>
+              </div>
+            )}
+
+            <div className={styles.submitRow}>
+              <button 
+                type="submit" 
+                disabled={status === 'loading'}
+                className={`btn btn-primary ${styles.submit}`}
+              >
+                {status === 'loading' ? 'Sending Message...' : (
+                  <>
+                    <Send size={15} /> Send Message
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
       </div>
     </section>
   );

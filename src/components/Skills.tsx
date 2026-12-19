@@ -10,7 +10,7 @@ export default function Skills() {
         </div>
         <dl className={styles.list}>
           {portfolioData.skills.map((group) => (
-            <div key={group.name} className={styles.row}>
+            <div key={group.name} className={`${styles.row} reveal`}>
               <dt className={styles.name}>{group.name}</dt>
               <dd className={styles.skills}>{group.skills.join(', ')}</dd>
             </div>

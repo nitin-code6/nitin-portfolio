@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Network, Cpu, Database, ArrowRight, CheckCircle2, AlertTriangle, Layers, Server, ShieldAlert } from 'lucide-react';
+import { motion } from 'framer-motion';
 import styles from './SystemDesign.module.css';
 
 interface ArchitectureFlowStep {
@@ -16,8 +15,6 @@ interface SystemArchitecture {
   id: string;
   title: string;
   subtitle: string;
-  badge: string;
-  icon: 'network' | 'ai' | 'database';
   problemStatement: string;
   highLevelArchitecture: string;
   flowSteps: ArchitectureFlowStep[];
@@ -34,8 +31,6 @@ const systems: SystemArchitecture[] = [
     id: 'codearena',
     title: 'CodeArena: Asynchronous Online Judge',
     subtitle: 'Queue-backed code execution and an event-driven social feed, kept off the request path.',
-    badge: 'Distributed Systems & Queues',
-    icon: 'network',
     problemStatement: 'Waiting for a sandbox inside the HTTP request kept each submission open for several seconds. The measured baseline was 0.2 req/s at 4,748 ms, and slow submissions held back unrelated API traffic.',
     highLevelArchitecture: 'The API validates, deduplicates, and queues each submission, then returns 202 Accepted. Bull workers run the code through Judge0 and verdicts stream back over SSE. Ingestion now measures 56.4 req/s at 176 ms. Social actions take a separate path through Kafka.',
     flowSteps: [
@@ -97,8 +92,6 @@ const systems: SystemArchitecture[] = [
     id: 'batterylife',
     title: 'BatteryLife-AI: Deep Learning EV Battery Telemetry',
     subtitle: 'LSTM-VAE pipeline for degradation forecasting, SOH estimation, and anomaly detection.',
-    badge: 'Applied AI & Temporal ML',
-    icon: 'ai',
     problemStatement: 'Lithium-ion battery degradation is non-linear and sensitive to ambient thermal fluctuations and discharge spikes. Standard rule-based BMS systems fail to detect early internal cell resistance drift before critical failures.',
     highLevelArchitecture: 'A deep generative sequence pipeline. Time-series battery telemetry is windowed and passed through a Bidirectional LSTM-VAE network. The model maps multi-parameter curves into a regularized latent space, estimating State of Health (SOH) and detecting micro-anomalies through reconstruction error.',
     flowSteps: [
@@ -160,8 +153,6 @@ const systems: SystemArchitecture[] = [
     id: 'citeflow',
     title: 'CiteFlow: Hybrid RAG with Verified Citations',
     subtitle: 'Multi-tenant retrieval that checks its own citations and refuses weak answers.',
-    badge: 'Retrieval & Applied AI',
-    icon: 'database',
     problemStatement: 'Vector search misses exact terms and keyword search misses meaning. Most RAG pipelines also generate an answer when retrieval found nothing useful, and never check whether the cited passage supports the claim.',
     highLevelArchitecture: 'Dense and BM25 searches run over only the chunks a user may see, then merge by rank. If retrieval confidence is below 0.35, the system answers "I don\'t know" without calling the generator. Otherwise an LLM judge scores every citation against its source.',
     flowSteps: [
@@ -222,180 +213,102 @@ const systems: SystemArchitecture[] = [
 ];
 
 export default function SystemDesign() {
-  const [selectedSys, setSelectedSys] = useState<string>(systems[0].id);
-  const [activeStep, setActiveStep] = useState<number>(0);
-  const activeSystem = systems.find((s) => s.id === selectedSys) || systems[0];
+  const [systemId, setSystemId] = useState(systems[0].id);
+  const [stepIndex, setStepIndex] = useState(0);
+  const system = systems.find((s) => s.id === systemId) ?? systems[0];
+  const step = system.flowSteps[stepIndex];
 
   return (
-    <section id="system-design" className={`section ${styles.systemSection}`}>
+    <section id="system-design" className="section" aria-label="System design">
       <div className="container">
-        {/* Header */}
         <div className="sectionHead">
           <h2>How the systems work</h2>
           <p>Pick a system, then step through its pipeline to see what each part guarantees.</p>
         </div>
 
-        {/* System Selector Tabs */}
-        <div className={styles.systemTabs}>
-          {systems.map((sys) => {
-            const isSelected = sys.id === selectedSys;
-            return (
-              <button
-                key={sys.id}
-                onClick={() => {
-                  setSelectedSys(sys.id);
-                  setActiveStep(0);
-                }}
-                className={`${styles.sysTabBtn} ${isSelected ? styles.sysTabActive : ''}`}
-              >
-                <div className={styles.tabIconWrapper}>
-                  {sys.icon === 'network' && <Network size={18} />}
-                  {sys.icon === 'ai' && <Cpu size={18} />}
-                  {sys.icon === 'database' && <Database size={18} />}
-                </div>
-                <div className={styles.tabTextCol}>
-                  <div className={styles.tabHeadingRow}>
-                    <span className={styles.tabHeading}>{sys.title.split(':')[0]}</span>
-                  </div>
-                  <span className={styles.tabBadge}>{sys.badge}</span>
-                </div>
-              </button>
-            );
-          })}
+        <div className={styles.tabs} role="group" aria-label="Choose a system">
+          {systems.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              className={styles.tab}
+              aria-pressed={s.id === systemId}
+              onClick={() => {
+                setSystemId(s.id);
+                setStepIndex(0);
+              }}
+            >
+              {s.title.split(':')[0]}
+            </button>
+          ))}
         </div>
 
-        {/* Blueprint panel: kept flat because it is dense reading */}
-        <div className={styles.blueprintCard}>
-          {/* Top Bar: Problem Statement & Summary */}
-          <div className={styles.problemBanner}>
-            <div className={styles.problemCol}>
-              <div className={styles.cardHeaderBadge}>
-                <AlertTriangle size={14} className={styles.alertIcon} />
-                <span className={styles.problemBadgeLabel}>The Engineering Problem</span>
-              </div>
-              <p className={styles.problemText}>{activeSystem.problemStatement}</p>
-            </div>
-            <div className={styles.solutionCol}>
-              <div className={styles.cardHeaderBadge}>
-                <CheckCircle2 size={14} className={styles.checkIcon} />
-                <span className={styles.solutionBadgeLabel}>Architectural Solution</span>
-              </div>
-              <p className={styles.solutionText}>{activeSystem.highLevelArchitecture}</p>
-            </div>
+        <div className={`${styles.overview} reveal`}>
+          <div>
+            <h3>Problem</h3>
+            <p>{system.problemStatement}</p>
           </div>
+          <div>
+            <h3>Approach</h3>
+            <p>{system.highLevelArchitecture}</p>
+          </div>
+        </div>
 
-          {/* Interactive Pipeline Steps */}
-          <div className={styles.pipelineArea}>
-            <div className={styles.pipelineHeader}>
-              <span className={styles.pipelineTitle}>
-                <Layers size={16} /> End-to-End Data Flow Pipeline (select a step)
-              </span>
-              <span className={styles.stepCounter}>
-                Step {activeStep + 1} of {activeSystem.flowSteps.length}
-              </span>
-            </div>
-
-            {/* Step Bubbles Flow */}
-            <div className={styles.flowTrack}>
-              {activeSystem.flowSteps.map((step, idx) => {
-                const isCurrent = idx === activeStep;
-                return (
-                  <div key={idx} className={styles.stepNodeContainer}>
-                    <button
-                      onClick={() => setActiveStep(idx)}
-                      className={`${styles.stepNode} ${isCurrent ? styles.stepNodeActive : ''}`}
-                    >
-                      <div className={styles.stepNodeHeader}>
-                        <span className={styles.stepNumber}>Step {idx + 1}</span>
-                      </div>
-                      <span className={styles.stepNodeTitle}>{step.name.split('. ')[1] || step.name}</span>
-                      <span className={styles.stepTechMini}>{step.tech.split(' / ')[0]}</span>
-                      <span className={styles.stepRole}>{step.role}</span>
-                    </button>
-                    {idx < activeSystem.flowSteps.length - 1 && (
-                      <div className={styles.flowArrow}>
-                        <ArrowRight size={16} />
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Active Step Deep-Dive Card */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${activeSystem.id}-${activeStep}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
-                className={styles.stepDetailCard}
+        {/* A real sequence, so it is drawn as a line with stops */}
+        <ol className={`${styles.pipeline} reveal`}>
+          {system.flowSteps.map((s, i) => (
+            <li key={s.name}>
+              <button
+                type="button"
+                className={styles.step}
+                aria-pressed={i === stepIndex}
+                onClick={() => setStepIndex(i)}
               >
-                <div className={styles.stepDetailTop}>
-                  <div>
-                    <span className={styles.stepTechBadge}>{activeSystem.flowSteps[activeStep].tech}</span>
-                    <h4 className={styles.stepDetailName}>
-                      {activeSystem.flowSteps[activeStep].name} — {activeSystem.flowSteps[activeStep].role}
-                    </h4>
-                  </div>
-                  <div className={styles.invariantBox}>
-                    <div className={styles.invariantHeader}>
-                      <ShieldAlert size={14} className={styles.invariantIcon} />
-                      <span className={styles.invariantLabel}>Critical Invariant</span>
-                    </div>
-                    <span className={styles.invariantText}>{activeSystem.flowSteps[activeStep].invariant}</span>
-                  </div>
-                </div>
-                <p className={styles.stepDetailDesc}>
-                  {activeSystem.flowSteps[activeStep].detail}
-                </p>
-              </motion.div>
-            </AnimatePresence>
+                <span className={styles.stepName}>{s.name.replace(/^\d+\. /, '')}</span>
+                <span className={styles.stepRole}>{s.role}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <motion.div
+          key={`${system.id}-${stepIndex}`}
+          className={styles.detail}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+        >
+          <div>
+            <p className={styles.description}>{step.detail}</p>
+            <p className={styles.tech}>{step.tech.replaceAll(' / ', ', ')}</p>
           </div>
+          <div className={styles.guarantee}>
+            <h4>What it guarantees</h4>
+            <p>{step.invariant}</p>
+          </div>
+        </motion.div>
 
-          <details className="readMore" key={activeSystem.id}>
-            <summary>Trade-offs and failure handling</summary>
-          {/* Bottom Grid: Engineering Tradeoffs & Resilience */}
-          <div className={styles.tradeoffGrid}>
-            <div className={styles.tradeoffCol}>
-              <h4 className={styles.colHeader}>
-                <Server size={16} /> Key Engineering Tradeoffs
-              </h4>
-              <div className={styles.tradeoffList}>
-                {activeSystem.engineeringTradeoffs.map((item, idx) => (
-                  <div key={idx} className={styles.tradeoffItem}>
-                    <div className={styles.tradeoffDecision}>
-                      <span className={styles.decisionLabel}>Decision:</span> {item.decision}
-                    </div>
-                    <div className={styles.tradeoffReason}>
-                      <span className={styles.reasonLabel}>Rationale:</span> {item.reason}
-                    </div>
-                    <div className={styles.tradeoffRejected}>
-                      <span className={styles.rejectedBadge}>Evaluated &amp; Rejected</span>
-                      <span className={styles.rejectedText}>{item.alternativeRejected}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+        <details className="readMore" key={system.id}>
+          <summary>Trade-offs and failure handling</summary>
+          <div className={styles.more}>
+            <div>
+              <h3>Trade-offs</h3>
+              {system.engineeringTradeoffs.map((t) => (
+                <div key={t.decision} className={styles.tradeoff}>
+                  <h4>{t.decision}</h4>
+                  <p>{t.reason}</p>
+                  <p className={styles.rejected}>Ruled out: {t.alternativeRejected}</p>
+                </div>
+              ))}
             </div>
-
-            <div className={styles.resilienceCol}>
-              <h4 className={styles.colHeader}>
-                <ShieldAlert size={16} /> Fault-Tolerance &amp; Resilience
-              </h4>
-              <ul className={styles.resilienceList}>
-                {activeSystem.resilienceMechanisms.map((mech, idx) => (
-                  <li key={idx} className={styles.resilienceItem}>
-                    <CheckCircle2 size={16} className={styles.resilienceIcon} />
-                    <span>{mech}</span>
-                  </li>
-                ))}
+            <div>
+              <h3>When things fail</h3>
+              <ul>
+                {system.resilienceMechanisms.map((m) => <li key={m}>{m}</li>)}
               </ul>
             </div>
           </div>
-          </details>
-        </div>
+        </details>
       </div>
     </section>
   );

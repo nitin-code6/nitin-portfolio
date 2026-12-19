@@ -19,7 +19,7 @@
 }
 
 .body h3 {
-  font-size: 1.35rem;
+  font-size: var(--text-xl);
   font-weight: 600;
   letter-spacing: -0.015em;
 }
@@ -43,7 +43,7 @@
 .points {
   margin-top: 0.75rem;
   padding-left: 1.1rem;
-  font-size: 0.97rem;
+  font-size: var(--text-base);
   color: var(--text-muted);
 }
 
@@ -57,7 +57,7 @@
 
 .subhead {
   margin: 4rem 0 1.5rem;
-  font-size: 1.6rem;
+  font-size: var(--text-2xl);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -78,32 +78,32 @@
   padding: 0.9rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
 }
 
 .certImage img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .certHighlight {
   margin-top: 1rem;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--accent);
 }
 
 .certCard h4 {
   margin-top: 0.15rem;
-  font-size: 1.12rem;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
 .certDetail {
   margin-top: 0.35rem;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -112,7 +112,7 @@
   align-self: flex-start;
   min-height: 44px;
   margin-top: auto;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--foreground);
   text-decoration: underline;
@@ -124,7 +124,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
 }
 
 .certButton:focus-visible {
@@ -156,7 +156,7 @@
 }
 
 .honors span {
-  font-size: 0.93rem;
+  font-size: var(--text-sm);
   color: var(--text-muted);
 }
 
@@ -200,5 +200,11 @@
     flex: 0 0 84%;
     height: auto;
     scroll-snap-align: start;
+  }
+}
+
+@media (hover: hover) {
+  .certCard:hover .certButton {
+    color: var(--accent-hover);
   }
 }

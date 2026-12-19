@@ -18,7 +18,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 40);
 
       // Simple, robust scroll-spy
-      const sections = ['projects', 'system-design', 'skills', 'about', 'experience', 'contact'];
+      const sections = ['projects', 'experience', 'system-design', 'skills', 'about', 'contact'];
       const scrollPos = window.scrollY + 200;
 
       for (const section of sections) {
@@ -40,10 +40,10 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Work', href: '#projects', id: 'projects' },
+    { name: 'Experience', href: '#experience', id: 'experience' },
     { name: 'System Design', href: '#system-design', id: 'system-design' },
     { name: 'Skills', href: '#skills', id: 'skills' },
     { name: 'About', href: '#about', id: 'about' },
-    { name: 'Experience', href: '#experience', id: 'experience' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
@@ -94,7 +94,7 @@ export default function Navbar() {
               type="button"
               onClick={() => setIsResumeModalOpen(true)}
               className="btn btn-primary" 
-              style={{ padding: '0.45rem 1rem', fontSize: '0.84rem', gap: '0.35rem', cursor: 'pointer' }}
+              style={{ padding: '0.45rem 1rem', fontSize: 'var(--text-sm)', gap: '0.35rem', cursor: 'pointer' }}
               aria-haspopup="dialog"
               aria-label="Select and Download Resume Version"
             >

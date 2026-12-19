@@ -3,11 +3,11 @@
   position: absolute;
   top: -100px;
   left: 1.5rem;
-  background: #e8a33d;
-  color: #151619;
+  background: var(--accent);
+  color: var(--background);
   padding: 0.6rem 1.2rem;
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   z-index: 9999;
   transition: top 0.2s ease;
 }
@@ -23,7 +23,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #e8a33d 0%, #e8a33d 50%, #e8a33d 100%);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 50%, var(--accent) 100%);
   transform-origin: 0%;
   z-index: 1000;
 }
@@ -54,7 +54,7 @@
 }
 
 .logo {
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   font-weight: 800;
   letter-spacing: 0.02em;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -62,7 +62,7 @@
   align-items: center;
   gap: 0.15rem;
   padding: 0.3rem 0.75rem;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: all 0.2s ease;
@@ -79,12 +79,12 @@
 
 .logoPrefix,
 .logoSuffix {
-  color: #e8a33d;
+  color: var(--accent);
   font-weight: 600;
 }
 
 .logoText {
-  color: #ffffff;
+  color: var(--foreground);
   font-weight: 900;
   letter-spacing: 0.04em;
 }
@@ -102,9 +102,9 @@
 }
 
 .navLink {
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   font-weight: 500;
-  color: #b7b5ae;
+  color: var(--text-muted);
   position: relative;
   padding: 0.25rem 0.1rem;
   transition: color 0.2s ease;
@@ -112,12 +112,12 @@
 
 @media (hover: hover) {
   .navLink:hover {
-    color: #fff;
+    color: var(--foreground);
   }
 }
 
 .navActive {
-  color: #fff !important;
+  color: var(--foreground) !important;
   font-weight: 600;
 }
 
@@ -127,19 +127,19 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #e8a33d;
-  border-radius: 9999px;
-  box-shadow: 0 0 8px #e8a33d;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 8px var(--accent);
 }
 
 .mobileToggle {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #d8d6cf;
+  color: var(--text-soft);
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -165,16 +165,16 @@
 }
 
 .mobileNavLink {
-  font-size: 1.05rem;
+  font-size: var(--text-base);
   font-weight: 600;
-  color: #d8d6cf;
+  color: var(--text-soft);
   padding-bottom: 0.45rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 @media (hover: hover) {
   .mobileNavLink:hover {
-    color: #e8a33d;
+    color: var(--accent);
   }
 }
 

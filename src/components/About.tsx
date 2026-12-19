@@ -27,7 +27,7 @@ export default function About() {
           <div className={`sectionHead ${styles.head}`}>
             <h2>From civil engineering to backends</h2>
           </div>
-          <div className={styles.story}>
+          <div className={`${styles.story} reveal`}>
             <p className={styles.lead}>
               When I joined NIT Calicut as a Civil Engineering student, I didn&apos;t know that coding would become my life&apos;s passion.
             </p>
@@ -56,7 +56,7 @@ export default function About() {
 
         <ol className={styles.steps}>
           {steps.map((step) => (
-            <li key={step.title}>
+            <li key={step.title} className="reveal">
               <h3>{step.title}</h3>
               <p>{step.detail}</p>
             </li>

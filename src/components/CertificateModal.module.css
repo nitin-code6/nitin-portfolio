@@ -5,10 +5,10 @@
   max-width: none;
   max-height: 94vh;
   overflow: auto;
-  color: #f5f4f0;
+  color: var(--foreground);
   background: linear-gradient(135deg, #202125 0%, #17181b 100%);
   border: 1px solid rgba(245, 158, 11, 0.38);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
 }
 
@@ -30,14 +30,14 @@
 }
 
 .title {
-  font-size: 1.1rem;
+  font-size: var(--text-lg);
   font-weight: 700;
   line-height: 1.35;
 }
 
 .issuer {
-  font-size: 0.82rem;
-  color: #b7b5ae;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
 }
 
 .closeBtn {
@@ -47,16 +47,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #d8d6cf;
+  color: var(--text-soft);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
 }
 
 @media (hover: hover) {
   .closeBtn:hover {
-    color: #fff;
+    color: var(--foreground);
     background: rgba(255, 255, 255, 0.14);
   }
 }
@@ -65,7 +65,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .pdfLink {
@@ -73,9 +73,9 @@
   align-items: center;
   gap: 0.4rem;
   margin-top: 1rem;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   font-weight: 600;
-  color: #e8a33d;
+  color: var(--accent);
 }
 
 @media (hover: hover) {

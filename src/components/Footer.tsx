@@ -39,10 +39,10 @@ export default function Footer() {
               <span className={styles.groupLabel}>Navigation</span>
               <nav className={styles.navLinks} aria-label="Footer Navigation">
                 <Link href="#projects" className={styles.linkItem}>Work</Link>
+                <Link href="#experience" className={styles.linkItem}>Experience</Link>
                 <Link href="#system-design" className={styles.linkItem}>System Design</Link>
                 <Link href="#skills" className={styles.linkItem}>Skills</Link>
                 <Link href="#about" className={styles.linkItem}>About</Link>
-                <Link href="#experience" className={styles.linkItem}>Experience</Link>
                 <Link href="#contact" className={styles.linkItem}>Contact</Link>
               </nav>
             </div>

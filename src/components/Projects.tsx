@@ -162,7 +162,7 @@ export default function Projects() {
         </div>
 
         {/* 3D stage: the neighbouring projects wait at an angle on either side */}
-        <div className={styles.stage} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <div className={`${styles.stage} reveal`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           <SideCard project={featured[(index - 1 + total) % total]} side="left" onClick={prev} />
           <SideCard project={featured[(index + 1) % total]} side="right" onClick={next} />
 
@@ -205,7 +205,7 @@ export default function Projects() {
 
         <ul className={styles.grid}>
           {listed.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} className="reveal">
               <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={styles.item}>
                 <span className={styles.itemTitle}>
                   {p.title}

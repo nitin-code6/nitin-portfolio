@@ -14,7 +14,7 @@
 
 .lead {
   margin-bottom: 1rem;
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   color: var(--foreground);
 }
 
@@ -46,7 +46,7 @@
   height: 12px;
   background: var(--background);
   border: 2px solid var(--text-faint);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 }
 
 .steps li:last-child::before {
@@ -55,13 +55,13 @@
 }
 
 .steps h3 {
-  font-size: 1.2rem;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
 .steps p {
   margin-top: 0.3rem;
-  font-size: 0.97rem;
+  font-size: var(--text-base);
   color: var(--text-muted);
 }
 
