@@ -3,6 +3,7 @@ import { useState, FormEvent, ChangeEvent } from 'react';
 import { motion } from 'framer-motion';
 import { Send, CheckCircle2, AlertCircle, Mail, MapPin, Sparkles } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import Tilt from './Tilt';
 import ContactSceneWrapper from './three/ContactSceneWrapper';
 import styles from './Contact.module.css';
 
@@ -16,38 +17,6 @@ export default function Contact() {
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-
-  // 3D Card Tilt States
-  const [leftTilt, setLeftTilt] = useState({ rotX: 0, rotY: 0 });
-  const [rightTilt, setRightTilt] = useState({ rotX: 0, rotY: 0 });
-
-  const handleLeftMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setLeftTilt({
-      rotX: -((y - rect.height / 2) / (rect.height / 2)) * 8,
-      rotY: ((x - rect.width / 2) / (rect.width / 2)) * 10,
-    });
-  };
-
-  const handleLeftLeave = () => {
-    setLeftTilt({ rotX: 0, rotY: 0 });
-  };
-
-  const handleRightMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setRightTilt({
-      rotX: -((y - rect.height / 2) / (rect.height / 2)) * 8,
-      rotY: ((x - rect.width / 2) / (rect.width / 2)) * 10,
-    });
-  };
-
-  const handleRightLeave = () => {
-    setRightTilt({ rotX: 0, rotY: 0 });
-  };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -103,30 +72,24 @@ export default function Contact() {
         <div className={styles.grid}>
           {/* Left Column: Direct Info & Socials with 3D Tilt */}
           <motion.div 
-            className={styles.infoCol}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            onMouseMove={handleLeftMove}
-            onMouseLeave={handleLeftLeave}
-            style={{
-              transform: `perspective(1000px) rotateX(${leftTilt.rotX}deg) rotateY(${leftTilt.rotY}deg)`,
-              transition: leftTilt.rotX === 0 ? 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' : 'transform 0.08s ease-out'
-            }}
           >
+            <Tilt className={styles.infoCol} max={6}>
             {/* 3D Floating Status Badge */}
             <div className={styles.floatingStatusBadge}>
               <span className={styles.liveDot} />
               <span>Response &lt; 24h</span>
             </div>
 
-            <h3 className={styles.infoHeading}>Let&apos;s Build Something Resilient</h3>
+            <h3 className={`${styles.infoHeading} depth1`}>Let&apos;s Build Something Resilient</h3>
             <p className={styles.infoText}>
               Whether you are looking for an engineer for high-concurrency systems, queue architectures, or practical AI tooling, I&apos;d love to connect.
             </p>
 
-            <div className={styles.contactDetails}>
+            <div className={`${styles.contactDetails} depth2`}>
               <div className={styles.contactItem}>
                 <div className={styles.iconBox}>
                   <Mail size={18} />
@@ -164,21 +127,16 @@ export default function Contact() {
                 </a>
               </div>
             </div>
+            </Tilt>
           </motion.div>
 
           {/* Right Column: 3D Perspective Contact Form */}
           <motion.div 
             className={styles.formCol}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            onMouseMove={handleRightMove}
-            onMouseLeave={handleRightLeave}
-            style={{
-              transform: `perspective(1000px) rotateX(${rightTilt.rotX}deg) rotateY(${rightTilt.rotY}deg)`,
-              transition: rightTilt.rotX === 0 ? 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' : 'transform 0.08s ease-out'
-            }}
           >
             <form onSubmit={handleSubmit} className={styles.form}>
               <div className={styles.inputRow}>
@@ -187,6 +145,7 @@ export default function Contact() {
                   <input
                     id="name"
                     name="name"
+                    autoComplete="name"
                     type="text"
                     required
                     value={formData.name}
@@ -200,6 +159,7 @@ export default function Contact() {
                   <input
                     id="email"
                     name="email"
+                    autoComplete="email"
                     type="email"
                     required
                     value={formData.email}

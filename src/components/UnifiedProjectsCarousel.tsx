@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useRef, MouseEvent } from 'react';
+import { useState, useRef, type TouchEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Play, 
@@ -17,9 +17,16 @@ import {
 } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import { portfolioData, ProjectItem } from '@/data/portfolioData';
+import Tilt from './Tilt';
 import styles from './UnifiedProjectsCarousel.module.css';
 
-// 3D Perspective Tilt Card Wrapper
+// Cards swing in from the side they were waiting on
+const slide = {
+  enter: (dir: number) => ({ opacity: 0, x: dir * 140, z: -220, rotateY: dir * -32 }),
+  center: { opacity: 1, x: 0, z: 0, rotateY: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: dir * -140, z: -220, rotateY: dir * 32 })
+};
+
 function ProjectCard3D({ 
   project, 
   isExpanded, 
@@ -29,53 +36,10 @@ function ProjectCard3D({
   isExpanded: boolean; 
   onToggleExpand: () => void;
 }) {
-  const [rotX, setRotX] = useState(0);
-  const [rotY, setRotY] = useState(0);
-  const [glare, setGlare] = useState({ x: 50, y: 50 });
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    setRotX(-((y - rect.height / 2) / (rect.height / 2)) * 6);
-    setRotY(((x - rect.width / 2) / (rect.width / 2)) * 8);
-    setGlare({
-      x: (x / rect.width) * 100,
-      y: (y / rect.height) * 100
-    });
-  };
-
-  const handleMouseLeave = () => {
-    setRotX(0);
-    setRotY(0);
-    setGlare({ x: 50, y: 50 });
-  };
-
   return (
-    <div 
-      className={styles.perspectiveContainer}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      <motion.div
-        ref={cardRef}
-        className={styles.projectCard}
-        animate={{ rotateX: rotX, rotateY: rotY }}
-        transition={{ type: 'spring', stiffness: 220, damping: 25 }}
-      >
-        {/* Dynamic Specular Glare */}
-        <div 
-          className={styles.cardGlare}
-          style={{
-            background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255, 255, 255, 0.12) 0%, transparent 65%)`
-          }}
-        />
-
+    <Tilt className={styles.projectCard} max={4}>
         {/* Card Header */}
-        <div className={styles.cardHeader}>
+        <div className={`${styles.cardHeader} depth2`}>
           <div className={styles.metaRow}>
             <span className={styles.categoryBadge}>{project.role}</span>
             {project.verifiedBadge && (
@@ -96,14 +60,14 @@ function ProjectCard3D({
         </div>
 
         {/* Tech Chips */}
-        <div className={styles.techList}>
+        <div className={`${styles.techList} depth1`}>
           {project.tech.map((t, idx) => (
             <span key={idx} className={styles.techChip}>{t}</span>
           ))}
         </div>
 
         {/* Action Buttons */}
-        <div className={styles.cardActions}>
+        <div className={`${styles.cardActions} depth1`}>
           <div className={styles.linkButtons}>
             {project.liveUrl && (
               <a 
@@ -178,8 +142,7 @@ function ProjectCard3D({
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
-    </div>
+    </Tilt>
   );
 }
 
@@ -187,7 +150,8 @@ export default function UnifiedProjectsCarousel() {
   const { projects } = portfolioData;
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'ai' | 'distributed' | 'systems'>('all');
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [direction, setDirection] = useState(1);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const aiCount = projects.filter(p => p.category === 'ai').length;
@@ -201,21 +165,31 @@ export default function UnifiedProjectsCarousel() {
   // Safe index constraint
   const activeIndex = Math.min(currentIndex, Math.max(0, filtered.length - 1));
 
-  // Autoplay functionality with pause on hover
-  useEffect(() => {
-    if (isPaused || filtered.length <= 1) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % filtered.length);
-    }, 7000);
-    return () => clearInterval(interval);
-  }, [isPaused, filtered.length]);
+  const total = filtered.length;
+  const prevProject = filtered[(activeIndex - 1 + total) % total];
+  const nextProject = filtered[(activeIndex + 1) % total];
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % filtered.length);
+  const goTo = (index: number, dir: number) => {
+    setDirection(dir);
+    setCurrentIndex((index + total) % total);
+  };
+  const handleNext = () => goTo(activeIndex + 1, 1);
+  const handlePrev = () => goTo(activeIndex - 1, -1);
+
+  const handleTouchStart = (e: TouchEvent) => {
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
   };
 
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+  // Only a clearly sideways swipe changes project, so vertical scrolling still works
+  const handleTouchEnd = (e: TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) handleNext();
+    else handlePrev();
   };
 
   // Keyboard navigation
@@ -228,8 +202,6 @@ export default function UnifiedProjectsCarousel() {
     <section 
       id="projects" 
       className={`section ${styles.projectsSection}`} 
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       onKeyDown={handleKeyDown}
       tabIndex={0}
       aria-label="Featured Projects Carousel"
@@ -311,33 +283,56 @@ export default function UnifiedProjectsCarousel() {
             </div>
           </div>
 
-          {/* Active Card with Smooth Slide Reveal */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${selectedCategory}-${filtered[activeIndex]?.id || 0}`}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          {/* 3D stage: the neighbouring projects wait at an angle on either side */}
+          <div className={styles.stage} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+            <button
+              type="button"
+              onClick={handlePrev}
+              className={`${styles.sideCard} ${styles.sideLeft}`}
+              aria-label={`Previous project: ${prevProject.title}`}
             >
-              {filtered[activeIndex] && (
-                <ProjectCard3D 
+              <span className={styles.sideTitle}>{prevProject.title}</span>
+              <span className={styles.sideRole}>{prevProject.role}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              className={`${styles.sideCard} ${styles.sideRight}`}
+              aria-label={`Next project: ${nextProject.title}`}
+            >
+              <span className={styles.sideTitle}>{nextProject.title}</span>
+              <span className={styles.sideRole}>{nextProject.role}</span>
+            </button>
+
+            <AnimatePresence mode="wait" custom={direction} initial={false}>
+              <motion.div
+                key={`${selectedCategory}-${filtered[activeIndex].id}`}
+                className={styles.activeSlide}
+                custom={direction}
+                variants={slide}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <ProjectCard3D
                   project={filtered[activeIndex]}
                   isExpanded={expandedId === filtered[activeIndex].id}
                   onToggleExpand={() => {
                     setExpandedId(expandedId === filtered[activeIndex].id ? null : filtered[activeIndex].id);
                   }}
                 />
-              )}
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+          <p className={styles.swipeHint}>Swipe to see more projects</p>
 
           {/* Dot Indicators */}
           <div className={styles.dotIndicators}>
             {filtered.map((p, idx) => (
               <button
                 key={p.id}
-                onClick={() => setCurrentIndex(idx)}
+                onClick={() => goTo(idx, idx > activeIndex ? 1 : -1)}
                 className={`${styles.dot} ${idx === activeIndex ? styles.dotActive : ''}`}
                 aria-label={`Go to slide ${idx + 1}`}
               />

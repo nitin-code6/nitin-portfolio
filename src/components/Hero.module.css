@@ -5,7 +5,7 @@
   justify-content: center;
   padding: 6.5rem 0 3rem;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .container {
@@ -30,6 +30,8 @@
 
 /* Left Column: Info */
 .infoCol {
+  position: relative;
+  z-index: 2;
   text-align: center;
 }
 
@@ -78,35 +80,37 @@
   padding: 0.35rem 0.95rem;
   border-radius: 9999px;
   background: rgba(14, 165, 233, 0.08);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  border: 1px solid rgba(103, 193, 238, 0.28);
   font-size: 0.82rem;
   font-weight: 500;
-  color: #cbd5e1;
+  color: #cfd9e6;
   backdrop-filter: blur(8px);
   transition: all 0.25s ease;
 }
 
-.exploringBadge:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  background: rgba(14, 165, 233, 0.14);
+@media (hover: hover) {
+  .exploringBadge:hover {
+    border-color: rgba(103, 193, 238, 0.5);
+    background: rgba(14, 165, 233, 0.14);
+  }
 }
 
 .exploringDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
+  background: #67c1ee;
+  box-shadow: 0 0 8px #67c1ee;
   animation: pulseDot 2s infinite ease-in-out;
 }
 
 .exploringLabel {
-  color: #94a3b8;
-  font-size: 0.78rem;
+  color: #abb8ca;
+  font-size: 0.8rem;
 }
 
 .exploringTech {
-  color: #38bdf8;
+  color: #67c1ee;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
@@ -126,11 +130,11 @@
 }
 
 .badgeDivider {
-  color: #475569;
+  color: #7c8ba1;
 }
 
 .badgeLocation {
-  color: #94a3b8;
+  color: #abb8ca;
   font-weight: 500;
 }
 
@@ -151,8 +155,10 @@
   will-change: transform;
 }
 
-.name3dWrapper:hover {
-  transform: perspective(600px) rotateX(0deg) translateY(-2px) scale(1.015);
+@media (hover: hover) {
+  .name3dWrapper:hover {
+    transform: perspective(600px) rotateX(0deg) translateY(-2px) scale(1.015);
+  }
 }
 
 .whiteText {
@@ -165,7 +171,7 @@
 
 .gradientText3d {
   display: inline-block;
-  background: linear-gradient(135deg, #f0f9ff 0%, #38bdf8 55%, #0284c7 100%);
+  background: linear-gradient(135deg, #f0f9ff 0%, #67c1ee 55%, #0c74b0 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
@@ -174,14 +180,14 @@
 .role {
   font-size: clamp(1.15rem, 2.2vw, 1.5rem);
   font-weight: 600;
-  color: #38bdf8;
+  color: #67c1ee;
   margin-bottom: 1rem;
   letter-spacing: -0.01em;
 }
 
 .pitch {
   font-size: clamp(0.98rem, 1.8vw, 1.12rem);
-  color: #cbd5e1;
+  color: #cfd9e6;
   line-height: 1.6;
   margin-bottom: 1.4rem;
   max-width: 620px;
@@ -210,10 +216,10 @@
 }
 
 .techPill {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #94a3b8;
-  background: rgba(15, 23, 42, 0.6);
+  color: #abb8ca;
+  background: rgba(22, 32, 53, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0.25rem 0.7rem;
   border-radius: 6px;
@@ -221,10 +227,12 @@
   transition: all 0.2s ease;
 }
 
-.techPill:hover {
-  color: #38bdf8;
-  border-color: rgba(56, 189, 248, 0.4);
-  background: rgba(14, 165, 233, 0.1);
+@media (hover: hover) {
+  .techPill:hover {
+    color: #67c1ee;
+    border-color: rgba(103, 193, 238, 0.4);
+    background: rgba(14, 165, 233, 0.1);
+  }
 }
 
 /* Action CTAs & Socials */
@@ -264,20 +272,22 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(22, 32, 53, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #abb8ca;
   transition: all 0.25s ease;
 }
 
-.socialBtn:hover {
-  background: rgba(14, 165, 233, 0.15);
-  border-color: rgba(14, 165, 233, 0.4);
-  color: #38bdf8;
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .socialBtn:hover {
+    background: rgba(14, 165, 233, 0.15);
+    border-color: rgba(14, 165, 233, 0.4);
+    color: #67c1ee;
+    transform: translateY(-2px);
+  }
 }
 
 /* Right Column: Interactive 3D Profile Card */
@@ -285,7 +295,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  perspective: 1000px;
+  position: relative;
 }
 
 .profileCard {
@@ -293,14 +303,13 @@
   width: 260px;
   height: 290px;
   border-radius: 24px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(22, 32, 53, 0.72);
+  border: 1px solid rgba(103, 193, 238, 0.28);
   backdrop-filter: blur(16px);
   padding: 0.85rem;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(14, 165, 233, 0.12);
   transform-style: preserve-3d;
   will-change: transform;
-  cursor: pointer;
 }
 
 @media (min-width: 960px) {
@@ -353,11 +362,11 @@
   gap: 0.4rem;
   padding: 0.4rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: rgba(22, 32, 53, 0.92);
+  border: 1px solid rgba(103, 193, 238, 0.4);
   backdrop-filter: blur(12px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #e2e8f0;
   transform: translateZ(35px);
@@ -378,11 +387,11 @@
   gap: 0.45rem;
   padding: 0.4rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.92);
+  background: rgba(22, 32, 53, 0.92);
   border: 1px solid rgba(16, 185, 129, 0.4);
   backdrop-filter: blur(12px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #34d399;
   transform: translateZ(35px);
@@ -408,24 +417,29 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.proofShell {
+  border-radius: 14px;
+}
+
 .proofItem {
-  background: rgba(15, 23, 42, 0.6);
+  height: 100%;
+  transform-style: preserve-3d;
+  background: rgba(22, 32, 53, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 1.25rem 1.35rem;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
   text-decoration: none;
 }
 
-.proofItem:hover {
-  background: rgba(15, 23, 42, 0.88);
-  border-color: rgba(56, 189, 248, 0.45);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px -8px rgba(14, 165, 233, 0.25);
+@media (hover: hover) {
+  .proofItem:hover {
+    background: rgba(22, 32, 53, 0.88);
+    border-color: rgba(103, 193, 238, 0.45);
+  }
 }
 
 .proofHeader {
@@ -441,7 +455,7 @@
   border-radius: 8px;
   background: rgba(14, 165, 233, 0.12);
   border: 1px solid rgba(14, 165, 233, 0.25);
-  color: #38bdf8;
+  color: #67c1ee;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -474,12 +488,85 @@
 .proofLabel {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #38bdf8;
+  color: #67c1ee;
   letter-spacing: 0.01em;
 }
 
 .proofDetail {
-  font-size: 0.78rem;
-  color: #94a3b8;
+  font-size: 0.8rem;
+  color: #abb8ca;
   line-height: 1.4;
+}
+
+/* Orbit scene, centred on the portrait and free to spill past it */
+.scene {
+  position: absolute;
+  inset: -55% -22%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Perspective floor that gives the hero a horizon */
+.gridFloor {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  bottom: -4rem;
+  height: 60%;
+  background-image:
+    linear-gradient(to right, rgba(103, 193, 238, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(103, 193, 238, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(620px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 0%, transparent 85%);
+  pointer-events: none;
+}
+
+@media (max-width: 959px) {
+  .scene {
+    inset: -30% 0;
+  }
+
+  .profileCardCol {
+    padding: 2.5rem 0 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .heroSection {
+    padding: 5.75rem 0 2rem;
+  }
+
+  .heroGrid {
+    gap: 1rem;
+  }
+
+  .ctaGroup {
+    width: 100%;
+  }
+
+  .ctaGroup > * {
+    flex: 1 1 100%;
+  }
+
+  .socialBtn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .proofStrip {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+  }
+
+  .proofItem {
+    padding: 1rem;
+  }
+
+  .proofValue {
+    font-size: 1.15rem;
+  }
 }

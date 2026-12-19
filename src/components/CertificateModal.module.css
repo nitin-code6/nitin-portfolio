@@ -13,7 +13,7 @@
 }
 
 .dialog::backdrop {
-  background: rgba(2, 6, 23, 0.8);
+  background: rgba(13, 20, 36, 0.8);
   backdrop-filter: blur(10px);
 }
 
@@ -37,7 +37,7 @@
 
 .issuer {
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: #abb8ca;
 }
 
 .closeBtn {
@@ -47,16 +47,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #cbd5e1;
+  color: #cfd9e6;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
   cursor: pointer;
 }
 
-.closeBtn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.14);
+@media (hover: hover) {
+  .closeBtn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.14);
+  }
 }
 
 .image {
@@ -73,9 +75,11 @@
   margin-top: 1rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #38bdf8;
+  color: #67c1ee;
 }
 
-.pdfLink:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .pdfLink:hover {
+    text-decoration: underline;
+  }
 }

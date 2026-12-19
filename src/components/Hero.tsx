@@ -1,11 +1,11 @@
 'use client';
-import { useState, useRef } from 'react';
 import { motion, Variants } from 'framer-motion';
 import { ArrowDown, Mail, Code2, ShieldCheck, Server, Network, Layers } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import Link from 'next/link';
 import Image from 'next/image';
 import HeroSceneWrapper from './three/HeroSceneWrapper';
+import Tilt from './Tilt';
 import { portfolioData } from '@/data/portfolioData';
 import styles from './Hero.module.css';
 
@@ -13,24 +13,6 @@ const proofIcons = [Code2, ShieldCheck, Server, Network];
 
 export default function Hero() {
   const { hero, proofStrip } = portfolioData;
-  const [cardTilt, setCardTilt] = useState({ rotX: 0, rotY: 0 });
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setCardTilt({
-      rotX: -((y - rect.height / 2) / (rect.height / 2)) * 14,
-      rotY: ((x - rect.width / 2) / (rect.width / 2)) * 16,
-    });
-  };
-
-  const handleCardMouseLeave = () => {
-    setCardTilt({ rotX: 0, rotY: 0 });
-  };
-
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
@@ -55,8 +37,7 @@ export default function Hero() {
 
   return (
     <section className={styles.heroSection} aria-label="Introduction">
-      {/* 3D Distributed Systems R3F Interactive Scene */}
-      <HeroSceneWrapper />
+      <div className={styles.gridFloor} aria-hidden="true" />
 
       <div className={`container ${styles.container}`}>
         <motion.div 
@@ -134,16 +115,8 @@ export default function Hero() {
 
           {/* Right Column: Interactive 3D Glassmorphic Profile Card */}
           <motion.div variants={itemVariants} className={styles.profileCardCol}>
-            <div 
-              ref={cardRef}
-              className={styles.profileCard}
-              onMouseMove={handleCardMouseMove}
-              onMouseLeave={handleCardMouseLeave}
-              style={{
-                transform: `perspective(1000px) rotateX(${cardTilt.rotX}deg) rotateY(${cardTilt.rotY}deg)`,
-                transition: cardTilt.rotX === 0 ? 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)' : 'transform 0.08s ease-out'
-              }}
-            >
+            <HeroSceneWrapper className={styles.scene} />
+            <Tilt className={styles.profileCard} max={12}>
               <div className={styles.cardGlow} />
               <div className={styles.portraitWrapper}>
                 <Image 
@@ -169,7 +142,7 @@ export default function Hero() {
                 <span className={styles.liveIndicator} />
                 <span>4 Live Apps</span>
               </div>
-            </div>
+            </Tilt>
           </motion.div>
         </motion.div>
 
@@ -184,25 +157,26 @@ export default function Hero() {
             const Icon = proofIcons[idx] || Code2;
             const isLive = item.label.toLowerCase().includes('deployed');
             return (
+              <Tilt key={idx} className={styles.proofShell} max={9}>
               <a 
-                key={idx} 
                 href={item.link || '#'} 
                 className={styles.proofItem}
                 target={item.link?.startsWith('http') ? '_blank' : '_self'}
                 rel="noopener noreferrer"
               >
-                <div className={styles.proofHeader}>
+                <div className={`${styles.proofHeader} depth2`}>
                   <div className={styles.iconBadge}>
                     <Icon size={16} />
                   </div>
                   {isLive && <span className={styles.pulseDotSmall} />}
                 </div>
-                <div className={styles.proofValueRow}>
+                <div className={`${styles.proofValueRow} depth1`}>
                   <span className={styles.proofValue}>{item.value}</span>
                   <span className={styles.proofLabel}>{item.label}</span>
                 </div>
                 <span className={styles.proofDetail}>{item.detail}</span>
               </a>
+              </Tilt>
             );
           })}
         </motion.div>

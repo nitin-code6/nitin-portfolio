@@ -1,3 +1,4 @@
+import MotionProvider from '@/components/MotionProvider';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import TechLogosStrip from '@/components/TechLogosStrip';
@@ -11,7 +12,7 @@ import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
-    <>
+    <MotionProvider>
       <Navbar />
       
       <main id="main-content" tabIndex={-1}>
@@ -41,6 +42,6 @@ export default function Home() {
       </main>
 
       <Footer />
-    </>
+    </MotionProvider>
   );
 }

@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;700;800&display=swap');
 
 :root {
-  --background: #080d1a;
-  --surface: #0f172a;
-  --foreground: #f1f5f9;
-  --primary: #0284c7;
+  --background: #0d1424;
+  --surface: #162035;
+  --foreground: #e6ecf4;
+  --primary: #0c74b0;
   --primary-hover: #0369a1;
   --secondary: #1e293b;
-  --text-muted: #94a3b8;
+  --text-muted: #abb8ca;
   --border: rgba(255, 255, 255, 0.08);
-  --glass-bg: rgba(15, 23, 42, 0.65);
+  --glass-bg: rgba(22, 32, 53, 0.65);
   --glass-border: rgba(255, 255, 255, 0.08);
   
   --font-sans: 'Inter', system-ui, sans-serif;
@@ -24,8 +24,8 @@
 
 html,
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
   background-color: var(--background);
   background-image: 
     radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.15), transparent),
@@ -48,7 +48,7 @@ body::before {
   bottom: 0;
   background: 
     radial-gradient(circle 700px at 15% 25%, rgba(14, 165, 233, 0.045), transparent 80%),
-    radial-gradient(circle 800px at 85% 65%, rgba(56, 189, 248, 0.04), transparent 80%),
+    radial-gradient(circle 800px at 85% 65%, rgba(103, 193, 238, 0.04), transparent 80%),
     radial-gradient(circle 600px at 50% 90%, rgba(14, 165, 233, 0.03), transparent 80%);
   pointer-events: none;
   z-index: 0;
@@ -59,14 +59,16 @@ body::before {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #080d1a;
+  background: #0d1424;
 }
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: #67c1ee;
+  }
 }
 
 a {
@@ -77,8 +79,9 @@ a {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: #ffffff;
+  color: #f3f6fa;
   line-height: 1.2;
+  text-wrap: balance;
 }
 
 button {
@@ -96,7 +99,7 @@ button {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #0ea5e9 100%);
+  background: linear-gradient(135deg, #67c1ee 0%, #818cf8 50%, #0ea5e9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -149,27 +152,138 @@ button {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(135deg, #0c74b0 0%, #0369a1 100%);
   color: white;
   box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
 }
 
-.btn-primary:hover {
-  background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 22px rgba(2, 132, 199, 0.5);
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(2, 132, 199, 0.5);
+  }
 }
 
 .btn-outline {
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(22, 32, 53, 0.6);
   color: #e2e8f0;
   backdrop-filter: blur(8px);
 }
 
-.btn-outline:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #fff;
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn-outline:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+}
+
+/* Anchor links stop below the fixed navbar */
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+:focus-visible {
+  outline: 2px solid #67c1ee;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+main > section:focus-visible,
+main:focus-visible {
+  outline: none;
+}
+
+/* 3D tilt cards (see components/Tilt.tsx). The doubled class outranks each card's own hover transform. */
+.tilt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  perspective: 1100px;
+}
+
+.tilt > .tiltInner.tiltInner {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  /* backdrop-filter would flatten the 3D layers */
+  backdrop-filter: none;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.tilt > .tiltInner.tiltInner[data-active] {
+  transition-duration: 0.12s, 0.25s, 0.25s, 0.35s;
+  box-shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.65);
+}
+
+/* Soft light that follows the cursor */
+.tilt > .tiltInner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle 260px at var(--gx, 50%) var(--gy, 50%), rgba(160, 210, 240, 0.12), transparent 75%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.tilt > .tiltInner[data-active]::after {
+  opacity: 1;
+}
+
+/* Layers inside a card lift towards the viewer while it is hovered */
+.depth1,
+.depth2 {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tiltInner[data-active] .depth1 {
+  transform: translateZ(16px);
+}
+
+.tiltInner[data-active] .depth2 {
+  transform: translateZ(34px);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.15rem;
+  }
+
+  .section {
+    padding: 3.75rem 0;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+}
+
+/* Buttons and cards acknowledge a tap on touch screens */
+@media (hover: none) {
+  .btn:active,
+  button:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

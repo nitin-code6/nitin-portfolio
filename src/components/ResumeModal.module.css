@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(2, 6, 23, 0.78);
+  background: rgba(13, 20, 36, 0.78);
   backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
@@ -14,8 +14,8 @@
   position: relative;
   width: 100%;
   max-width: 560px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 6, 23, 0.98) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: linear-gradient(135deg, rgba(22, 32, 53, 0.95) 0%, rgba(13, 20, 36, 0.98) 100%);
+  border: 1px solid rgba(103, 193, 238, 0.28);
   border-radius: 20px;
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.12);
   padding: 1.75rem;
@@ -35,7 +35,7 @@
   height: 42px;
   border-radius: 12px;
   background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(103, 193, 238, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,7 +43,7 @@
 }
 
 .headerIcon {
-  color: #38bdf8;
+  color: #67c1ee;
 }
 
 .headerText {
@@ -60,7 +60,7 @@
 
 .subtitle {
   font-size: 0.85rem;
-  color: #94a3b8;
+  color: #abb8ca;
 }
 
 .closeBtn {
@@ -72,14 +72,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #abb8ca;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.closeBtn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
+@media (hover: hover) {
+  .closeBtn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+  }
 }
 
 /* Options List */
@@ -90,7 +92,7 @@
 }
 
 .optionCard {
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(22, 32, 53, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 1.25rem;
@@ -100,10 +102,12 @@
   transition: all 0.25s ease;
 }
 
-.optionCard:hover {
-  border-color: rgba(56, 189, 248, 0.35);
-  background: rgba(15, 23, 42, 0.85);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+@media (hover: hover) {
+  .optionCard:hover {
+    border-color: rgba(103, 193, 238, 0.35);
+    background: rgba(22, 32, 53, 0.85);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  }
 }
 
 .cardHeader {
@@ -125,7 +129,7 @@
 }
 
 .sdeIcon {
-  color: #38bdf8;
+  color: #67c1ee;
 }
 
 .analyticsIcon {
@@ -151,17 +155,17 @@
 }
 
 .roleBadgeSde {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #38bdf8;
+  color: #67c1ee;
   background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(103, 193, 238, 0.3);
   padding: 0.12rem 0.5rem;
   border-radius: 6px;
 }
 
 .roleBadgeAnalytics {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #c084fc;
   background: rgba(168, 85, 247, 0.12);
@@ -172,7 +176,7 @@
 
 .roleDesc {
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: #abb8ca;
   line-height: 1.5;
 }
 
@@ -194,15 +198,17 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
+  color: #cfd9e6;
   font-size: 0.82rem;
   font-weight: 600;
   transition: all 0.2s ease;
 }
 
-.viewBtn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+@media (hover: hover) {
+  .viewBtn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
 }
 
 .downloadBtn {
@@ -213,8 +219,8 @@
   gap: 0.45rem;
   padding: 0.55rem 1rem;
   border-radius: 8px;
-  background: #0284c7;
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: #0c74b0;
+  border: 1px solid rgba(103, 193, 238, 0.4);
   color: #fff;
   font-size: 0.82rem;
   font-weight: 600;
@@ -222,16 +228,18 @@
   transition: all 0.2s ease;
 }
 
-.downloadBtn:hover {
-  background: #0369a1;
-  border-color: rgba(56, 189, 248, 0.6);
-  transform: translateY(-1px);
+@media (hover: hover) {
+  .downloadBtn:hover {
+    background: #0369a1;
+    border-color: rgba(103, 193, 238, 0.6);
+    transform: translateY(-1px);
+  }
 }
 
 /* Modal Footer */
 .modalFooter {
   margin-top: 1.25rem;
   text-align: center;
-  font-size: 0.75rem;
-  color: #64748b;
+  font-size: 0.8rem;
+  color: #8d9db3;
 }

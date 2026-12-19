@@ -1,5 +1,5 @@
 'use client';
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Network, Cpu, Database, ArrowRight, CheckCircle2, AlertTriangle, Layers, Server, ShieldAlert } from 'lucide-react';
 import styles from './SystemDesign.module.css';
@@ -217,24 +217,6 @@ const systems: SystemArchitecture[] = [
 export default function SystemDesign() {
   const [selectedSys, setSelectedSys] = useState<string>(systems[0].id);
   const [activeStep, setActiveStep] = useState<number>(0);
-  const [cardTilt, setCardTilt] = useState({ rotX: 0, rotY: 0 });
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    setCardTilt({
-      rotX: -(y / (rect.height / 2)) * 2,
-      rotY: (x / (rect.width / 2)) * 2
-    });
-  };
-
-  const handleCardMouseLeave = () => {
-    setCardTilt({ rotX: 0, rotY: 0 });
-  };
-
   const activeSystem = systems.find((s) => s.id === selectedSys) || systems[0];
 
   return (
@@ -284,16 +266,8 @@ export default function SystemDesign() {
           })}
         </div>
 
-        {/* 3D Interactive System Design Blueprint Card */}
-        <div
-          ref={cardRef}
-          className={styles.blueprintCard}
-          onMouseMove={handleCardMouseMove}
-          onMouseLeave={handleCardMouseLeave}
-          style={{
-            transform: `perspective(1200px) rotateX(${cardTilt.rotX}deg) rotateY(${cardTilt.rotY}deg)`
-          }}
-        >
+        {/* Blueprint panel: kept flat because it is dense reading */}
+        <div className={styles.blueprintCard}>
           {/* Top Bar: Problem Statement & Summary */}
           <div className={styles.problemBanner}>
             <div className={styles.problemCol}>
@@ -316,7 +290,7 @@ export default function SystemDesign() {
           <div className={styles.pipelineArea}>
             <div className={styles.pipelineHeader}>
               <span className={styles.pipelineTitle}>
-                <Layers size={16} /> End-to-End Data Flow Pipeline (Click steps to inspect)
+                <Layers size={16} /> End-to-End Data Flow Pipeline (select a step)
               </span>
               <span className={styles.stepCounter}>
                 Step {activeStep + 1} of {activeSystem.flowSteps.length}

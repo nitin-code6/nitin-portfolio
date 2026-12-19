@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, CheckCircle2, Calendar, MapPin, Building2, Trophy, Star, Award } from 'lucide-react';
 import CertificateModal, { type Certificate } from './CertificateModal';
+import Tilt from './Tilt';
 import styles from './Experience.module.css';
 
 interface ExperienceItem {
@@ -168,12 +169,12 @@ export default function Experience() {
               {experiences.map((exp, idx) => (
                 <motion.div
                   key={idx}
-                  className={styles.experienceCard}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4 }}
                 >
+                  <Tilt className={styles.experienceCard} max={4}>
                   <div className={styles.cardTopRow}>
                     <div>
                       <h4 className={styles.roleTitle}>{exp.title}</h4>
@@ -207,6 +208,7 @@ export default function Experience() {
                       <span key={tIdx} className={styles.techPill}>{t}</span>
                     ))}
                   </div>
+                  </Tilt>
                 </motion.div>
               ))}
             </div>
@@ -223,12 +225,12 @@ export default function Experience() {
               {education.map((edu, idx) => (
                 <motion.div
                   key={idx}
-                  className={styles.educationCard}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
                 >
+                  <Tilt className={styles.educationCard} max={4}>
                   <div className={styles.cardTopRow}>
                     <div className={styles.eduMetaLeft}>
                       <span className={styles.gradeBadge}>{edu.grade}</span>
@@ -241,6 +243,7 @@ export default function Experience() {
                     </div>
                   </div>
                   <p className={styles.eduHighlights}>{edu.highlights}</p>
+                  </Tilt>
                 </motion.div>
               ))}
             </div>
@@ -258,13 +261,14 @@ export default function Experience() {
             {honorsList.map((item, idx) => (
               <motion.div
                 key={idx}
-                className={`${styles.honorCard} ${item.isFeatured ? styles.featuredGoldCard : ''}`}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                className={styles.honorSlot}
+                initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.08 }}
               >
-                <div className={styles.honorHeader}>
+                <Tilt max={8} className={`${styles.honorCard} ${item.isFeatured ? styles.featuredGoldCard : ''}`}>
+                <div className={`${styles.honorHeader} depth2`}>
                   <span className={item.isFeatured ? styles.badgeGold : styles.badgeCyan}>
                     {item.isFeatured && <Star size={12} className={styles.starIcon} />}
                     <span>{item.badge}</span>
@@ -272,7 +276,7 @@ export default function Experience() {
                   <span className={styles.honorIssuer}>{item.issuer}</span>
                 </div>
 
-                <h4 className={styles.honorTitle}>{item.title}</h4>
+                <h4 className={`${styles.honorTitle} depth1`}>{item.title}</h4>
                 <p className={styles.honorDetail}>{item.detail}</p>
                 {item.certificate && (
                   <button
@@ -284,6 +288,7 @@ export default function Experience() {
                     <Award size={14} /> View certificate
                   </button>
                 )}
+                </Tilt>
               </motion.div>
             ))}
           </div>

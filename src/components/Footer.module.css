@@ -1,6 +1,6 @@
 .footer {
   position: relative;
-  background: linear-gradient(180deg, rgba(8, 13, 26, 0.4) 0%, rgba(2, 6, 15, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(13, 20, 36, 0.4) 0%, rgba(2, 6, 15, 0.95) 100%);
   padding: 3.5rem 1.5rem 2.5rem;
   margin-top: 4rem;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -14,7 +14,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.3) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(103, 193, 238, 0.3) 50%, transparent 100%);
 }
 
 .container {
@@ -56,21 +56,23 @@
   transition: color 0.2s ease;
 }
 
-.brandTitle:hover {
-  color: #38bdf8;
+@media (hover: hover) {
+  .brandTitle:hover {
+    color: #67c1ee;
+  }
 }
 
 .roleSubtitle {
   font-size: 0.88rem;
   font-weight: 600;
-  color: #38bdf8;
+  color: #67c1ee;
   margin-bottom: 0.65rem;
 }
 
 .statement {
   font-size: 0.86rem;
   line-height: 1.6;
-  color: #94a3b8;
+  color: #abb8ca;
 }
 
 /* Links & Actions Block */
@@ -95,11 +97,11 @@
 }
 
 .groupLabel {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #64748b;
+  color: #8d9db3;
 }
 
 .navLinks {
@@ -117,13 +119,15 @@
 
 .linkItem {
   font-size: 0.88rem;
-  color: #94a3b8;
+  color: #abb8ca;
   transition: all 0.2s ease;
 }
 
-.linkItem:hover {
-  color: #f8fafc;
-  transform: translateX(2px);
+@media (hover: hover) {
+  .linkItem:hover {
+    color: #f8fafc;
+    transform: translateX(2px);
+  }
 }
 
 .socialIcons {
@@ -137,20 +141,22 @@
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(22, 32, 53, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #abb8ca;
   transition: all 0.2s ease;
 }
 
-.iconBtn:hover {
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: #38bdf8;
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .iconBtn:hover {
+    background: rgba(14, 165, 233, 0.12);
+    border-color: rgba(103, 193, 238, 0.4);
+    color: #67c1ee;
+    transform: translateY(-2px);
+  }
 }
 
 .resumePill {
@@ -160,19 +166,21 @@
   padding: 0.45rem 0.85rem;
   height: 38px;
   border-radius: 9px;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(22, 32, 53, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.82rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: #abb8ca;
   transition: all 0.2s ease;
 }
 
-.resumePill:hover {
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: #38bdf8;
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .resumePill:hover {
+    background: rgba(14, 165, 233, 0.12);
+    border-color: rgba(103, 193, 238, 0.4);
+    color: #67c1ee;
+    transform: translateY(-2px);
+  }
 }
 
 /* Bottom Bar */
@@ -207,33 +215,63 @@
 
 .copyrightText {
   font-size: 0.82rem;
-  color: #64748b;
+  color: #8d9db3;
 }
 
 .metaText {
-  font-size: 0.75rem;
-  color: #475569;
+  font-size: 0.8rem;
+  color: #7c8ba1;
 }
 
 .backToTopBtn {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(22, 32, 53, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0.45rem 0.95rem;
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: #abb8ca;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.backToTopBtn:hover {
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(56, 189, 248, 0.35);
-  color: #38bdf8;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+@media (hover: hover) {
+  .backToTopBtn:hover {
+    background: rgba(14, 165, 233, 0.12);
+    border-color: rgba(103, 193, 238, 0.35);
+    color: #67c1ee;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    margin-top: 1rem;
+    padding: 2.5rem 1.15rem 2rem;
+  }
+
+  .navLinks {
+    gap: 0.25rem 1.25rem;
+  }
+
+  .linkItem {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .iconBtn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .resumePill,
+  .backToTopBtn {
+    height: auto;
+    min-height: 44px;
+  }
 }

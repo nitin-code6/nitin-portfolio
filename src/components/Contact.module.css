@@ -26,7 +26,7 @@
   border: 1px solid rgba(14, 165, 233, 0.25);
   font-size: 0.8rem;
   font-weight: 600;
-  color: #38bdf8;
+  color: #67c1ee;
   margin-bottom: 1rem;
   backdrop-filter: blur(8px);
 }
@@ -40,7 +40,7 @@
 }
 
 .subtitle {
-  color: #94a3b8;
+  color: #abb8ca;
   font-size: 1.05rem;
   line-height: 1.6;
 }
@@ -51,7 +51,6 @@
   gap: 2.5rem;
   max-width: 1100px;
   margin: 0 auto;
-  perspective: 1200px;
 }
 
 @media (min-width: 900px) {
@@ -64,8 +63,8 @@
 /* Info Column with 3D Depth */
 .infoCol {
   position: relative;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(2, 6, 23, 0.88) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: linear-gradient(135deg, rgba(22, 32, 53, 0.97) 0%, rgba(15, 23, 41, 0.98) 100%);
+  border: 1px solid rgba(103, 193, 238, 0.22);
   border-radius: 24px;
   padding: 2.25rem;
   backdrop-filter: blur(20px);
@@ -77,9 +76,11 @@
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.infoCol:hover {
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.18);
+@media (hover: hover) {
+  .infoCol:hover {
+    border-color: rgba(103, 193, 238, 0.45);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.18);
+  }
 }
 
 /* 3D Floating Status Badge */
@@ -93,10 +94,10 @@
   gap: 0.45rem;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(22, 32, 53, 0.95);
   border: 1px solid rgba(16, 185, 129, 0.4);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #34d399;
   transform: translateZ(30px);
@@ -126,7 +127,7 @@
 }
 
 .infoText {
-  color: #94a3b8;
+  color: #abb8ca;
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 2rem;
@@ -144,15 +145,17 @@
   align-items: center;
   gap: 1rem;
   padding: 0.85rem 1.15rem;
-  background: rgba(2, 6, 23, 0.65);
+  background: rgba(13, 20, 36, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   transition: all 0.2s ease;
 }
 
-.contactItem:hover {
-  background: rgba(14, 165, 233, 0.08);
-  border-color: rgba(56, 189, 248, 0.3);
+@media (hover: hover) {
+  .contactItem:hover {
+    background: rgba(14, 165, 233, 0.08);
+    border-color: rgba(103, 193, 238, 0.3);
+  }
 }
 
 .iconBox {
@@ -161,7 +164,7 @@
   border-radius: 10px;
   background: rgba(14, 165, 233, 0.12);
   border: 1px solid rgba(14, 165, 233, 0.25);
-  color: #38bdf8;
+  color: #67c1ee;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -175,11 +178,11 @@
 }
 
 .itemLabel {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: #8d9db3;
 }
 
 .itemVal {
@@ -189,8 +192,10 @@
   transition: color 0.2s ease;
 }
 
-a.itemVal:hover {
-  color: #38bdf8;
+@media (hover: hover) {
+  a.itemVal:hover {
+    color: #67c1ee;
+  }
 }
 
 .socialStrip {
@@ -201,9 +206,9 @@ a.itemVal:hover {
 
 .socialLabel {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #94a3b8;
+  color: #abb8ca;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.75rem;
@@ -223,34 +228,36 @@ a.itemVal:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #94a3b8;
+  color: #abb8ca;
   transition: all 0.25s ease;
 }
 
-.socialBtn:hover {
-  background: rgba(14, 165, 233, 0.15);
-  border-color: rgba(14, 165, 233, 0.4);
-  color: #38bdf8;
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .socialBtn:hover {
+    background: rgba(14, 165, 233, 0.15);
+    border-color: rgba(14, 165, 233, 0.4);
+    color: #67c1ee;
+    transform: translateY(-2px);
+  }
 }
 
 /* Form Column with 3D Depth */
 .formCol {
   position: relative;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(2, 6, 23, 0.88) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: linear-gradient(135deg, rgba(22, 32, 53, 0.97) 0%, rgba(15, 23, 41, 0.98) 100%);
+  border: 1px solid rgba(103, 193, 238, 0.22);
   border-radius: 24px;
   padding: 2.25rem;
   backdrop-filter: blur(20px);
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(14, 165, 233, 0.08);
-  transform-style: preserve-3d;
-  will-change: transform;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.formCol:hover {
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.18);
+@media (hover: hover) {
+  .formCol:hover {
+    border-color: rgba(103, 193, 238, 0.45);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.18);
+  }
 }
 
 .form {
@@ -279,14 +286,14 @@ a.itemVal:hover {
 .label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #cfd9e6;
 }
 
 .input,
 .textarea {
   width: 100%;
   padding: 0.75rem 1rem;
-  background: rgba(2, 6, 23, 0.7);
+  background: rgba(13, 20, 36, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
   color: #f8fafc;
@@ -298,9 +305,9 @@ a.itemVal:hover {
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #38bdf8;
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
-  background: rgba(2, 6, 23, 0.9);
+  border-color: #67c1ee;
+  box-shadow: 0 0 15px rgba(103, 193, 238, 0.25);
+  background: rgba(13, 20, 36, 0.9);
 }
 
 .textarea {
@@ -322,19 +329,21 @@ a.itemVal:hover {
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  background: #0284c7;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: #0c74b0;
+  border: 1px solid rgba(103, 193, 238, 0.3);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   border-radius: 10px;
   color: #fff;
   transition: all 0.2s ease;
 }
 
-.submitBtn:hover {
-  background: #0369a1;
-  border-color: rgba(56, 189, 248, 0.5);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+@media (hover: hover) {
+  .submitBtn:hover {
+    background: #0369a1;
+    border-color: rgba(103, 193, 238, 0.5);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
 }
 
 .successMessage,
@@ -357,4 +366,44 @@ a.itemVal:hover {
   background: rgba(239, 68, 68, 0.12);
   color: #f87171;
   border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+@media (max-width: 768px) {
+  .contactSection {
+    padding: 3.5rem 0;
+  }
+
+  .header {
+    margin-bottom: 2.25rem;
+  }
+
+  .infoCol,
+  .formCol {
+    padding: 1.35rem;
+  }
+
+  .contactItem {
+    padding: 0.85rem;
+  }
+
+  .itemVal {
+    overflow-wrap: anywhere;
+  }
+
+  /* 16px stops iOS zooming the page when a field is focused */
+  .input,
+  .textarea {
+    font-size: 1rem;
+  }
+
+  .submitBtn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .socialBtn {
+    width: 46px;
+    height: 46px;
+  }
 }

@@ -1,243 +1,142 @@
 'use client';
-import { useRef, useMemo } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Float } from '@react-three/drei';
+import { useMemo, useRef } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { prefersReducedMotion, useWindowPointer } from './sceneInput';
 
-// Refined 3D Distributed Systems Pipeline framing the profile core
-function DistributedPipeline() {
-  const groupRef = useRef<THREE.Group>(null);
-  const streamParticlesRef = useRef<THREE.Points>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
-  const { viewport } = useThree();
+type Shape = 'box' | 'ico' | 'octa';
 
-  // Desktop vs mobile horizontal positioning:
-  // On desktop (viewport.width >= 5.0), place around x = 1.62 to tightly frame the right-hand profile card.
-  // On mobile/tablet, center behind the profile card.
-  const isDesktop = viewport.width >= 5.0;
-  const targetX = isDesktop ? 1.62 : 0;
-  const targetY = isDesktop ? 0 : -0.7;
+interface Orbit {
+  radius: number;
+  tilt: [number, number, number];
+  speed: number;
+  color: string;
+  nodes: { shape: Shape; size: number }[];
+}
 
-  // Ingestion Queue Nodes (Floating cleanly along the left perimeter of the card, kept far right of hero text)
-  const queueNodes = useMemo(() => [
-    [-0.85, 0.65, 0.15],
-    [-0.95, 0.05, -0.15],
-    [-0.85, -0.65, 0.15]
-  ] as [number, number, number][], []);
+// Three gyroscope-style orbits around the portrait, each carrying service nodes
+const ORBITS: Orbit[] = [
+  {
+    radius: 1.12,
+    tilt: [1.15, 0.25, 0],
+    speed: 0.22,
+    color: '#67c1ee',
+    nodes: [{ shape: 'box', size: 0.13 }, { shape: 'octa', size: 0.09 }, { shape: 'ico', size: 0.08 }]
+  },
+  {
+    radius: 1.24,
+    tilt: [1.2, -0.75, 0],
+    speed: -0.17,
+    color: '#8f9bf0',
+    nodes: [{ shape: 'ico', size: 0.12 }, { shape: 'box', size: 0.09 }, { shape: 'octa', size: 0.08 }]
+  },
+  {
+    radius: 1.28,
+    tilt: [0.95, 0.95, 0],
+    speed: 0.13,
+    color: '#5ecdc2',
+    nodes: [{ shape: 'octa', size: 0.12 }, { shape: 'ico', size: 0.08 }]
+  }
+];
 
-  // Worker Execution Nodes (Framing top and bottom outer perimeter)
-  const workerNodes = useMemo(() => [
-    [-0.45, 0.95, 0.1],
-    [0.45, 0.95, -0.15],
-    [-0.45, -0.95, -0.1],
-    [0.45, -0.95, 0.15]
-  ] as [number, number, number][], []);
+function NodeGeometry({ shape, size }: { shape: Shape; size: number }) {
+  if (shape === 'box') return <boxGeometry args={[size, size, size]} />;
+  if (shape === 'octa') return <octahedronGeometry args={[size]} />;
+  return <icosahedronGeometry args={[size]} />;
+}
 
-  // Event Stream Egress Nodes (Looping along the right perimeter of the card)
-  const streamNodes = useMemo(() => [
-    [0.85, 0.65, -0.15],
-    [0.95, 0.05, 0.2],
-    [0.85, -0.65, -0.15]
-  ] as [number, number, number][], []);
+function OrbitRing({ orbit }: { orbit: Orbit }) {
+  const spinRef = useRef<THREE.Group>(null);
 
-  // Deterministic live event particle cloud orbiting tight along the perimeter
-  const particlePositions = useMemo(() => {
-    const count = 36;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const angle = (i / count) * Math.PI * 2;
-      const radius = 1.15 + (((i * 17) % 15) / 100);
-      positions[i * 3] = Math.cos(angle) * radius;
-      positions[i * 3 + 1] = Math.sin(angle) * (radius * 0.85);
-      positions[i * 3 + 2] = (((i * 31) % 40) / 40 - 0.5) * 0.4;
-    }
-    return positions;
-  }, []);
-
-  // Fiber-optic style network interconnects framing the profile
-  const networkLines = useMemo(() => {
-    const pts: THREE.Vector3[] = [];
-    
-    // Connect Queue to Top/Bottom Workers
-    queueNodes.forEach((qp) => {
-      workerNodes.forEach((wp) => {
-        pts.push(new THREE.Vector3(qp[0], qp[1], qp[2]));
-        pts.push(new THREE.Vector3(wp[0], wp[1], wp[2]));
-      });
-    });
-
-    // Connect Workers to Stream Egress
-    workerNodes.forEach((wp) => {
-      streamNodes.forEach((sp) => {
-        pts.push(new THREE.Vector3(wp[0], wp[1], wp[2]));
-        pts.push(new THREE.Vector3(sp[0], sp[1], sp[2]));
-      });
-    });
-
-    return new THREE.BufferGeometry().setFromPoints(pts);
-  }, [queueNodes, workerNodes, streamNodes]);
-
-  // Gentle Mouse Parallax & Dynamic Flow Animation
-  useFrame((state, delta) => {
-    if (groupRef.current) {
-      const mouseX = state.pointer.x * 0.18;
-      const mouseY = state.pointer.y * 0.14;
-      
-      groupRef.current.rotation.y = THREE.MathUtils.damp(
-        groupRef.current.rotation.y,
-        mouseX + Math.sin(state.clock.elapsedTime * 0.2) * 0.06,
-        2.5,
-        delta
-      );
-      groupRef.current.rotation.x = THREE.MathUtils.damp(
-        groupRef.current.rotation.x,
-        -mouseY + Math.cos(state.clock.elapsedTime * 0.18) * 0.05,
-        2.5,
-        delta
-      );
-    }
-
-    // Slowly rotate orbital data ring
-    if (ringRef.current) {
-      ringRef.current.rotation.z += delta * 0.08;
-    }
-
-    // Orbit data stream particles
-    if (streamParticlesRef.current) {
-      streamParticlesRef.current.rotation.z += delta * 0.12;
+  useFrame((_, delta) => {
+    const spin = spinRef.current;
+    if (!spin) return;
+    const step = Math.min(delta, 0.05);
+    spin.rotation.z += step * orbit.speed;
+    for (const node of spin.children) {
+      node.rotation.x += step * 0.5;
+      node.rotation.y += step * 0.7;
     }
   });
 
   return (
-    <group ref={groupRef} position={[targetX, targetY, -0.2]}>
-      {/* Fiber Network Connections */}
-      <lineSegments geometry={networkLines}>
-        <lineBasicMaterial color="#38bdf8" transparent opacity={0.18} blending={THREE.AdditiveBlending} />
-      </lineSegments>
-
-      {/* Floating Ingestion Queue Nodes */}
-      {queueNodes.map((pos, i) => (
-        <Float key={`queue-${i}`} speed={2 + i * 0.4} rotationIntensity={0.2} floatIntensity={0.35}>
-          <group position={pos}>
-            <mesh>
-              <sphereGeometry args={[0.075, 24, 24]} />
-              <meshStandardMaterial
-                color="#38bdf8"
-                emissive="#0284c7"
-                emissiveIntensity={0.8}
-                roughness={0.15}
-                metalness={0.85}
-              />
-            </mesh>
-            {/* Halo glow */}
-            <mesh scale={[1.4, 1.4, 1.4]}>
-              <sphereGeometry args={[0.075, 16, 16]} />
-              <meshBasicMaterial color="#38bdf8" transparent opacity={0.2} />
-            </mesh>
-          </group>
-        </Float>
-      ))}
-
-      {/* Floating Worker Execution Nodes */}
-      {workerNodes.map((pos, i) => (
-        <Float key={`worker-${i}`} speed={1.8 + i * 0.3} rotationIntensity={0.25} floatIntensity={0.4}>
-          <group position={pos}>
-            <mesh>
-              <sphereGeometry args={[0.085, 24, 24]} />
-              <meshStandardMaterial
-                color="#6366f1"
-                emissive="#4f46e5"
-                emissiveIntensity={0.9}
-                roughness={0.2}
-                metalness={0.8}
-              />
-            </mesh>
-            {/* Halo glow */}
-            <mesh scale={[1.4, 1.4, 1.4]}>
-              <sphereGeometry args={[0.085, 16, 16]} />
-              <meshBasicMaterial color="#818cf8" transparent opacity={0.2} />
-            </mesh>
-          </group>
-        </Float>
-      ))}
-
-      {/* Floating Event Stream Egress Nodes */}
-      {streamNodes.map((pos, i) => (
-        <Float key={`stream-${i}`} speed={2.2 + i * 0.5} rotationIntensity={0.3} floatIntensity={0.3}>
-          <group position={pos}>
-            <mesh>
-              <sphereGeometry args={[0.07, 24, 24]} />
-              <meshStandardMaterial
-                color="#22d3ee"
-                emissive="#06b6d4"
-                emissiveIntensity={0.85}
-                roughness={0.15}
-                metalness={0.9}
-              />
-            </mesh>
-            {/* Halo glow */}
-            <mesh scale={[1.4, 1.4, 1.4]}>
-              <sphereGeometry args={[0.07, 16, 16]} />
-              <meshBasicMaterial color="#22d3ee" transparent opacity={0.2} />
-            </mesh>
-          </group>
-        </Float>
-      ))}
-
-      {/* Live Stream Orbital Particle Ring */}
-      <points ref={streamParticlesRef}>
-        <bufferGeometry>
-          <bufferAttribute
-            attach="attributes-position"
-            args={[particlePositions, 3]}
-          />
-        </bufferGeometry>
-        <pointsMaterial
-          size={0.032}
-          color="#38bdf8"
-          transparent
-          opacity={0.7}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </points>
-
-      {/* Outer Orbital Frame Ring */}
-      <mesh ref={ringRef} rotation={[0, 0, 0]}>
-        <ringGeometry args={[1.22, 1.25, 64]} />
-        <meshBasicMaterial color="#38bdf8" transparent opacity={0.07} side={THREE.DoubleSide} />
+    <group rotation={orbit.tilt}>
+      <mesh>
+        <torusGeometry args={[orbit.radius, 0.006, 8, 120]} />
+        <meshBasicMaterial color={orbit.color} transparent opacity={0.38} />
       </mesh>
+      <group ref={spinRef}>
+        {orbit.nodes.map((node, i) => {
+          const angle = (i / orbit.nodes.length) * Math.PI * 2;
+          return (
+            <mesh key={i} position={[Math.cos(angle) * orbit.radius, Math.sin(angle) * orbit.radius, 0]}>
+              <NodeGeometry shape={node.shape} size={node.size} />
+              <meshStandardMaterial
+                color={orbit.color}
+                emissive={orbit.color}
+                emissiveIntensity={0.18}
+                roughness={0.35}
+                metalness={0.35}
+                flatShading
+              />
+            </mesh>
+          );
+        })}
+      </group>
+    </group>
+  );
+}
+
+function Gyroscope() {
+  const groupRef = useRef<THREE.Group>(null);
+  const pointer = useWindowPointer();
+
+  const dust = useMemo(() => {
+    const count = 60;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const angle = i * 2.39996;
+      const radius = 0.9 + ((i * 17) % 60) / 100;
+      positions[i * 3] = Math.cos(angle) * radius;
+      positions[i * 3 + 1] = Math.sin(angle) * radius;
+      positions[i * 3 + 2] = ((i * 31) % 40) / 40 - 0.5;
+    }
+    return positions;
+  }, []);
+
+  useFrame((_, delta) => {
+    const group = groupRef.current;
+    if (!group) return;
+    group.rotation.y = THREE.MathUtils.damp(group.rotation.y, pointer.current.x * 0.35, 2.5, delta);
+    group.rotation.x = THREE.MathUtils.damp(group.rotation.x, -pointer.current.y * 0.25, 2.5, delta);
+  });
+
+  return (
+    <group ref={groupRef}>
+      {ORBITS.map((orbit) => <OrbitRing key={orbit.color} orbit={orbit} />)}
+      <points>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[dust, 3]} />
+        </bufferGeometry>
+        <pointsMaterial size={0.018} color="#9fb8d4" transparent opacity={0.55} depthWrite={false} />
+      </points>
     </group>
   );
 }
 
 export default function DistributedSystemScene() {
   return (
-    <div 
-      style={{ 
-        width: '100%', 
-        height: '100%', 
-        position: 'absolute', 
-        top: 0, 
-        left: 0, 
-        pointerEvents: 'none',
-        overflow: 'hidden' 
-      }}
+    <Canvas
+      camera={{ position: [0, 0, 3.8], fov: 45 }}
+      dpr={[1, 1.5]}
+      frameloop={prefersReducedMotion() ? 'demand' : 'always'}
+      gl={{ antialias: true, alpha: true }}
+      style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
     >
-      <Canvas
-        camera={{ position: [0, 0, 3.8], fov: 45 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      >
-        <ambientLight intensity={0.4} />
-        <directionalLight position={[4, 5, 4]} intensity={1.0} color="#ffffff" />
-        <pointLight position={[-3, -2, -2]} intensity={0.8} color="#38bdf8" />
-        <pointLight position={[3, 2, 2]} intensity={0.9} color="#818cf8" />
-        <fog attach="fog" args={['#050814', 3.0, 6.5]} />
-
-        {/* Distributed Pipeline Scene */}
-        <DistributedPipeline />
-      </Canvas>
-    </div>
+      <ambientLight intensity={0.7} />
+      <directionalLight position={[3, 4, 5]} intensity={2} />
+      <pointLight position={[-3, -2, 2]} intensity={6} color="#8f9bf0" />
+      <Gyroscope />
+    </Canvas>
   );
 }

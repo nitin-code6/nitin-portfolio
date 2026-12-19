@@ -1,56 +1,25 @@
 'use client';
-import { useState, useEffect, useRef, Suspense } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 
-const DistributedSystemScene = dynamic(
-  () => import('./DistributedSystemScene'),
-  { ssr: false }
-);
+const DistributedSystemScene = dynamic(() => import('./DistributedSystemScene'), { ssr: false });
 
-export default function HeroSceneWrapper() {
-  const [inView, setInView] = useState(true);
+// Positioned by the parent, so the orbits stay centred on the portrait at every screen size
+export default function HeroSceneWrapper({ className }: { className?: string }) {
+  const [inView, setInView] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setInView(entry.isIntersecting);
-      },
-      { threshold: 0.1 }
-    );
-
-    if (containerRef.current) {
-      observer.observe(containerRef.current);
-    }
-
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div 
-      ref={containerRef}
-      style={{
-        position: 'absolute',
-        inset: 0,
-        pointerEvents: 'none',
-        zIndex: 1,
-        overflow: 'hidden'
-      }}
-      aria-hidden="true"
-    >
-      {inView ? (
-        <Suspense fallback={<div className="hero-3d-skeleton" />}>
-          <DistributedSystemScene />
-        </Suspense>
-      ) : (
-        <div 
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'radial-gradient(ellipse 60% 50% at 70% 50%, rgba(14, 165, 233, 0.08), transparent 70%)'
-          }}
-        />
-      )}
+    <div ref={containerRef} className={className} aria-hidden="true">
+      {inView && <DistributedSystemScene />}
     </div>
   );
 }

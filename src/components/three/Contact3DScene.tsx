@@ -3,12 +3,14 @@ import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Float } from '@react-three/drei';
 import * as THREE from 'three';
+import { prefersReducedMotion, useWindowPointer } from './sceneInput';
 
 // Procedural 3D Communication Mesh / Global Network Sphere
 function NetworkGlobe() {
   const groupRef = useRef<THREE.Group>(null);
   const outerSphereRef = useRef<THREE.Mesh>(null);
   const particlesRef = useRef<THREE.Points>(null);
+  const pointer = useWindowPointer();
 
   // Satellite beacon coordinates on a sphere
   const beaconNodes = useMemo(() => {
@@ -61,8 +63,8 @@ function NetworkGlobe() {
 
   useFrame((state, delta) => {
     if (groupRef.current) {
-      const mouseX = state.pointer.x * 0.15;
-      const mouseY = state.pointer.y * 0.12;
+      const mouseX = pointer.current.x * 0.3;
+      const mouseY = pointer.current.y * 0.2;
 
       groupRef.current.rotation.y = THREE.MathUtils.damp(
         groupRef.current.rotation.y,
@@ -174,6 +176,7 @@ export default function Contact3DScene() {
       <Canvas
         camera={{ position: [0, 0, 4.2], fov: 45 }}
         dpr={[1, 1.5]}
+        frameloop={prefersReducedMotion() ? 'demand' : 'always'}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
         <ambientLight intensity={0.4} />

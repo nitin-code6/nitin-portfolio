@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Terminal, Globe, Brain, Cpu, Compass, Sparkles, Quote } from 'lucide-react';
+import Tilt from './Tilt';
 import styles from './About.module.css';
 
 interface Milestone {
@@ -75,8 +76,8 @@ export default function About() {
           {/* Narrative Column */}
           <motion.div 
             className={styles.narrativeCol}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
@@ -121,8 +122,8 @@ export default function About() {
           {/* Visual Milestone Progression Column */}
           <motion.div 
             className={styles.timelineCol}
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 28, rotateX: -12, transformPerspective: 1000 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
@@ -142,7 +143,8 @@ export default function About() {
                     </div>
 
                     {/* Milestone Card */}
-                    <div className={styles.milestoneCard}>
+                    <div className={styles.milestoneSlot}>
+                    <Tilt className={styles.milestoneCard} max={6}>
                       <div className={styles.milestoneHeader}>
                         <span className={styles.milestoneBadge}>{m.badge}</span>
                         <span className={styles.milestoneQuestion}>&ldquo;{m.question}&rdquo;</span>
@@ -151,6 +153,7 @@ export default function About() {
                       <h4 className={styles.milestoneTitle}>{m.title}</h4>
                       <p className={styles.milestoneTech}>{m.tech}</p>
                       <p className={styles.milestoneDetail}>{m.detail}</p>
+                    </Tilt>
                     </div>
                   </div>
                 );

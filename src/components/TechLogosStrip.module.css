@@ -2,7 +2,7 @@
   padding: 1rem 0;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  background: linear-gradient(90deg, rgba(8, 13, 26, 0.6) 0%, rgba(15, 23, 42, 0.8) 50%, rgba(8, 13, 26, 0.6) 100%);
+  background: linear-gradient(90deg, rgba(13, 20, 36, 0.6) 0%, rgba(22, 32, 53, 0.8) 50%, rgba(13, 20, 36, 0.6) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -21,23 +21,23 @@
   flex-shrink: 0;
   z-index: 2;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(8, 13, 26, 0.95);
+  background: rgba(13, 20, 36, 0.95);
 }
 
 .pulseDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
+  background: #67c1ee;
+  box-shadow: 0 0 8px #67c1ee;
 }
 
 .stripLabel {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #94a3b8;
+  color: #abb8ca;
   white-space: nowrap;
 }
 
@@ -60,8 +60,10 @@
   will-change: transform;
 }
 
-.marqueeTrack:hover .trackContent {
-  animation-play-state: paused;
+@media (hover: hover) {
+  .marqueeTrack:hover .trackContent {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes streamLogos {
@@ -78,21 +80,23 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.38rem 0.85rem;
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(22, 32, 53, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
-  color: #cbd5e1;
+  color: #cfd9e6;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.logoItem:hover {
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(56, 189, 248, 0.4);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+@media (hover: hover) {
+  .logoItem:hover {
+    background: rgba(14, 165, 233, 0.12);
+    border-color: rgba(103, 193, 238, 0.4);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
 }
 
 .logoIcon {

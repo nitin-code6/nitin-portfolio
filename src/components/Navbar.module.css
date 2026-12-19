@@ -3,7 +3,7 @@
   position: absolute;
   top: -100px;
   left: 1.5rem;
-  background: #38bdf8;
+  background: #67c1ee;
   color: #080d1a;
   padding: 0.6rem 1.2rem;
   font-weight: 700;
@@ -23,7 +23,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 50%, #818cf8 100%);
+  background: linear-gradient(90deg, #0c74b0 0%, #67c1ee 50%, #818cf8 100%);
   transform-origin: 0%;
   z-index: 1000;
 }
@@ -36,11 +36,12 @@
   z-index: 100;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   padding: 1.25rem 0;
+  border-bottom: 1px solid transparent;
 }
 
 .header.scrolled {
   padding: 0.75rem 0;
-  background: rgba(8, 13, 26, 0.88);
+  background: rgba(13, 20, 36, 0.88);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
@@ -68,15 +69,17 @@
   text-decoration: none;
 }
 
-.logo:hover {
-  background: rgba(14, 165, 233, 0.12);
-  border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+@media (hover: hover) {
+  .logo:hover {
+    background: rgba(14, 165, 233, 0.12);
+    border-color: rgba(103, 193, 238, 0.35);
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+  }
 }
 
 .logoPrefix,
 .logoSuffix {
-  color: #38bdf8;
+  color: #67c1ee;
   font-weight: 600;
 }
 
@@ -101,14 +104,16 @@
 .navLink {
   font-size: 0.88rem;
   font-weight: 500;
-  color: #94a3b8;
+  color: #abb8ca;
   position: relative;
   padding: 0.25rem 0.1rem;
   transition: color 0.2s ease;
 }
 
-.navLink:hover {
-  color: #fff;
+@media (hover: hover) {
+  .navLink:hover {
+    color: #fff;
+  }
 }
 
 .navActive {
@@ -122,18 +127,19 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #38bdf8;
+  background: #67c1ee;
   border-radius: 9999px;
-  box-shadow: 0 0 8px #38bdf8;
+  box-shadow: 0 0 8px #67c1ee;
 }
 
 .mobileToggle {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #cbd5e1;
-  padding: 0.4rem;
-  border-radius: 8px;
+  color: #cfd9e6;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -148,7 +154,7 @@
   top: 100%;
   left: 0;
   width: 100%;
-  background: rgba(8, 13, 26, 0.98);
+  background: rgba(13, 20, 36, 0.98);
   backdrop-filter: blur(24px);
   padding: 1.5rem 2rem 2rem;
   display: flex;
@@ -161,11 +167,29 @@
 .mobileNavLink {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #cfd9e6;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.mobileNavLink:hover {
-  color: #38bdf8;
+@media (hover: hover) {
+  .mobileNavLink:hover {
+    color: #67c1ee;
+  }
+}
+
+@media (max-width: 849px) {
+  .mobileNav {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    padding: 0.75rem 1.15rem 1.5rem;
+    gap: 0;
+  }
+
+  .mobileNavLink {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 0;
+  }
 }

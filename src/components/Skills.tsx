@@ -1,6 +1,7 @@
 'use client';
 
 import { portfolioData } from '@/data/portfolioData';
+import Tilt from './Tilt';
 import styles from './Skills.module.css';
 
 export default function Skills() {
@@ -9,14 +10,12 @@ export default function Skills() {
   // Tripled set ensures track is over 4500px wide, completely eliminating any blank gaps on wide/4K screens
   const extendedSkills = [...skills, ...skills, ...skills];
 
-  const renderCard = (group: typeof skills[0], key: string) => {
+  const renderCard = (group: typeof skills[0], key: string, isCopy: boolean) => {
     const isExploring = group.name.includes('Exploring');
     return (
-      <div
-        key={key}
-        className={`${styles.categoryCard} ${isExploring ? styles.exploringCard : ''}`}
-      >
-        <div className={styles.cardHeaderRow}>
+      <div key={key} className={isCopy ? styles.copy : styles.cardSlot} aria-hidden={isCopy || undefined}>
+      <Tilt max={9} className={`${styles.categoryCard} ${isExploring ? styles.exploringCard : ''}`}>
+        <div className={`${styles.cardHeaderRow} depth2`}>
           <h3 className={styles.categoryTitle}>{group.name}</h3>
           {isExploring && (
             <span className={styles.exploringCardPill}>
@@ -27,7 +26,7 @@ export default function Skills() {
         </div>
         <p className={styles.groupDesc}>{group.description}</p>
 
-        <div className={styles.skillTags}>
+        <div className={`${styles.skillTags} depth1`}>
           {group.skills.map((skill, sIdx) => {
             const isHighlight = skill === 'DevOps' || skill === 'Agentic AI';
             return (
@@ -40,6 +39,7 @@ export default function Skills() {
             );
           })}
         </div>
+      </Tilt>
       </div>
     );
   };
@@ -52,7 +52,7 @@ export default function Skills() {
             Technical <span className="text-gradient">Arsenal</span>
           </h2>
           <p>
-            Continuous circular stream across distributed backends, AI pipelines, systems, and active R&amp;D. Hover to pause.
+            The languages, frameworks, and infrastructure I use across backends, AI pipelines, and systems work.
           </p>
         </div>
 
@@ -60,10 +60,10 @@ export default function Skills() {
         <div className={styles.carouselContainer} role="region" aria-label="Skills circular carousel">
           <div className={styles.track}>
             <div className={styles.group}>
-              {extendedSkills.map((group, idx) => renderCard(group, `group1-${idx}`))}
+              {extendedSkills.map((group, idx) => renderCard(group, `group1-${idx}`, idx >= skills.length))}
             </div>
-            <div className={styles.group} aria-hidden="true">
-              {extendedSkills.map((group, idx) => renderCard(group, `group2-${idx}`))}
+            <div className={`${styles.group} ${styles.copy}`} aria-hidden="true">
+              {extendedSkills.map((group, idx) => renderCard(group, `group2-${idx}`, true))}
             </div>
           </div>
         </div>
@@ -71,7 +71,8 @@ export default function Skills() {
         {/* Micro-Interaction Hint */}
         <div className={styles.hintRow}>
           <span className={styles.hintDot} />
-          <span>Continuous Circular Stream • Hover any card to pause</span>
+          <span className={styles.hintMouse}>Hover any card to pause</span>
+          <span className={styles.hintTouch}>Swipe to see more</span>
         </div>
       </div>
     </section>
