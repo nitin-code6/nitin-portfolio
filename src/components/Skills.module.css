@@ -1,8 +1,8 @@
 .row {
   display: grid;
   gap: 0.4rem 2.5rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--line);
+  padding: 1.6rem 0;
+  border-top: 2px solid var(--foreground);
 }
 
 .name {
@@ -12,10 +12,11 @@
 
 .skills {
   font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.6rem, 3.1vw, 2.6rem);
+  font-stretch: 72%;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.012em;
   color: var(--foreground);
 }
 

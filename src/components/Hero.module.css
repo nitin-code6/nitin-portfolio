@@ -1,158 +1,116 @@
+.intro {
+  padding-bottom: 5.5rem;
+}
+
 .hero {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 100svh;
+  padding-top: 6.5rem;
   overflow: clip;
-  background: linear-gradient(to bottom, #dbe6fa, var(--background));
 }
 
-.inner {
-  width: 100%;
+.name {
+  position: relative;
+  z-index: 0;
+  font-size: min(22.9vw, 50svh);
+  font-weight: 800;
+  line-height: 0.78;
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+  word-spacing: 0.03em;
+  /* balances the letters' uneven side spacing so the name looks centred */
+  translate: -0.042em 0;
 }
 
+/* Pulled up over the lower part of the letters */
 .scene {
   position: relative;
-  height: clamp(11.5rem, 40svh, 36rem);
-  margin-top: 4.25rem;
+  z-index: 1;
+  flex: 1 1 22rem;
+  min-height: 20rem;
+  margin-top: -8.5vw;
   opacity: 0;
-  transition: opacity 0.9s ease;
+  transition: opacity 0.7s ease;
 }
 
 .scene[data-ready='true'] {
   opacity: 1;
 }
 
-.text {
+.foot {
   position: relative;
-  padding: 0.5rem 0 3rem;
-}
-
-.name {
-  font-size: var(--text-display);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.035em;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) auto;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 4rem;
+  width: 100%;
+  padding-bottom: 2.25rem;
 }
 
 .role {
-  margin-top: 0.8rem;
   font-size: var(--text-lg);
-  color: var(--text-muted);
+  font-weight: 700;
 }
 
 .pitch {
-  max-width: 34rem;
-  margin-top: 0.8rem;
-  font-size: var(--text-lg);
+  margin-top: 0.4rem;
   line-height: 1.5;
+  color: var(--text-muted);
 }
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  gap: 0.6rem;
 }
 
 .cta {
   gap: 0.45rem;
-  min-height: 3rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.status {
+  font-weight: 700;
+  color: var(--accent);
 }
 
 .socials {
   display: flex;
-  gap: 0.15rem;
+  margin-right: -0.7rem;
 }
 
 .social {
   display: grid;
   place-items: center;
-  width: 2.875rem;
-  height: 2.875rem;
-  color: var(--text-soft);
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: var(--radius-full);
-}
-
-.status {
-  margin-top: 0.9rem;
-  color: var(--accent);
-}
-
-/* Wide screens, including phones held sideways: the desk fills the hero and the text sits beside it.
-   DeskScene.tsx uses the same query to place the camera. */
-@media (min-aspect-ratio: 21/20) {
-  .hero {
-    justify-content: center;
-    min-height: 100svh;
-  }
-
-  .scene {
-    position: absolute;
-    inset: 0;
-    height: auto;
-    margin: 0;
-  }
-
-  /* Lets clicks reach the desk everywhere except on the text itself */
-  .inner {
-    pointer-events: none;
-  }
-
-  .text {
-    width: 42%;
-    padding: 5.5rem 0 3rem;
-    pointer-events: auto;
-  }
-}
-
-@media (min-aspect-ratio: 21/20) and (max-width: 1100px) {
-  .role,
-  .pitch {
-    font-size: var(--text-base);
-  }
-}
-
-@media (min-aspect-ratio: 21/20) and (max-height: 480px) {
-  .text {
-    padding: 4.5rem 0 1rem;
-  }
-
-  .role,
-  .pitch {
-    margin-top: 0.5rem;
-    font-size: var(--text-sm);
-  }
-
-  .actions {
-    margin-top: 0.8rem;
-  }
-
-  .socials,
-  .status {
-    display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .cta {
-    flex: 1 1 45%;
-  }
 }
 
 @media (hover: hover) {
   .social:hover {
-    color: var(--accent);
-    background: var(--surface);
+    color: var(--on-accent);
+    background: var(--accent);
   }
 }
 
-/* Key numbers: type only, no boxes */
 .numbers {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem 1.25rem;
-  padding: 3.5rem 0 1rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-top: 3.5rem;
+  border-top: 2px solid var(--line);
 }
 
 .number {
@@ -162,31 +120,77 @@
 
 .number dt {
   order: 2;
-  margin-top: 0.4rem;
-  font-weight: 600;
+  margin-top: 0.5rem;
+  font-weight: 700;
 }
 
 .value {
   order: 1;
   font-family: var(--font-heading);
-  font-size: var(--text-3xl);
-  font-weight: 700;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-stretch: 70%;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
 }
 
 .detail {
   order: 3;
-  margin-top: 0.15rem;
   font-size: var(--text-sm);
   line-height: 1.45;
   color: var(--text-muted);
 }
 
-@media (min-width: 700px) {
+/* Upright screens: the name stacks and gets even bigger. DeskScene.tsx uses the same query for the camera. */
+@media (max-aspect-ratio: 21/20) {
+  .hero {
+    min-height: 0;
+  }
+
+  .name {
+    font-size: min(40.5vw, 30svh);
+    line-height: 0.74;
+    white-space: normal;
+  }
+
+  .scene {
+    flex: none;
+    height: clamp(15rem, 74vw, 46svh);
+    min-height: 0;
+    margin-top: -11vw;
+  }
+
+  .foot {
+    grid-template-columns: 1fr;
+    padding-top: 0.5rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .intro {
+    padding-bottom: 4.5rem;
+  }
+
   .numbers {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.25rem 1.25rem;
+    padding-top: 2.5rem;
+  }
+
+  .cta {
+    flex: 1;
+  }
+}
+
+/* Phones held sideways */
+@media (min-aspect-ratio: 21/20) and (max-height: 500px) {
+  .hero {
+    padding-top: 5.5rem;
+  }
+
+  .scene {
+    flex-basis: 15rem;
+    min-height: 15rem;
   }
 }

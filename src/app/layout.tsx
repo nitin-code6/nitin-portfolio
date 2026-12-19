@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+// Variable width, so one family covers both reading text and condensed headings
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-body" });
 
 export const viewport: Viewport = {
-  themeColor: "#dbe6fa",
+  themeColor: "#2146d8",
   width: "device-width",
   initialScale: 1
 };
@@ -62,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
       <body>
         {children}
       </body>

@@ -6,13 +6,14 @@
   --tip: -6deg;
   display: grid;
   gap: 0.35rem 2.5rem;
-  padding: 1.75rem 0;
-  border-top: 1px solid var(--line);
+  padding: 2.25rem 0;
+  border-top: 2px solid var(--foreground);
 }
 
 .date {
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--text-faint);
+  color: var(--accent);
 }
 
 .body {
@@ -20,9 +21,7 @@
 }
 
 .body h3 {
-  font-size: var(--text-xl);
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: var(--text-2xl);
 }
 
 .place {
@@ -59,8 +58,6 @@
 .subhead {
   margin: 4rem 0 1.5rem;
   font-size: var(--text-2xl);
-  font-weight: 700;
-  letter-spacing: -0.02em;
 }
 
 .honorsLayout {
@@ -77,9 +74,8 @@
 .certCard {
   display: flex;
   flex-direction: column;
-  padding: 0.9rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  padding: 0.9rem 0.9rem 0.6rem;
+  background: var(--surface-raised);
   border-radius: var(--radius-md);
 }
 
@@ -99,8 +95,7 @@
 
 .certCard h4 {
   margin-top: 0.15rem;
-  font-size: var(--text-lg);
-  font-weight: 600;
+  font-size: var(--text-xl);
 }
 
 .certDetail {
@@ -170,7 +165,7 @@
 
 @media (min-width: 860px) {
   .entry {
-    grid-template-columns: 9rem 1fr;
+    grid-template-columns: 11rem 1fr;
   }
 
   .date {

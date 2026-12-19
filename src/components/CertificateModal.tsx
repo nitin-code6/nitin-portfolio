@@ -36,7 +36,7 @@ export default function CertificateModal({ title, issuer, certificate, onClose }
   return (
     <dialog
       ref={dialogRef}
-      className={styles.dialog}
+      className={`paper ${styles.dialog}`}
       aria-labelledby="certificate-title"
       onCancel={(e) => {
         e.preventDefault();

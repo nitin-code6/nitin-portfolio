@@ -56,35 +56,35 @@ function Hotspot({ label, target, labelAt, children }: {
   );
 }
 
-const LOOK = new THREE.Vector3(0, 1.75, 0);
+const LOOK = new THREE.Vector3(0, 1.2, 0);
 const FOV = 28;
 
 // Extra pixels keep small details clean, even on ordinary screens. Slow devices step down, but never to blurry.
 const startingDpr = () => Math.min(2, Math.max(window.devicePixelRatio, 1.5));
 const LOWEST_DPR = 1.25;
 
-// Fits the desk to any canvas shape. Beside the text it sits right of centre; above the text it is centred.
+// Fits the desk to any canvas shape, sitting low so it stands in front of the name
 function CameraRig({ still }: { still: boolean }) {
   const pointer = useWindowPointer();
-  const view = useRef({ yaw: 0.42, pitch: 0.3, zoom: 1 });
+  const view = useRef({ yaw: 0.3, pitch: 0.26, zoom: 1 });
 
   useFrame(({ camera, size }, delta) => {
     const cam = camera as THREE.PerspectiveCamera;
     const aspect = size.width / size.height;
-    const beside = window.matchMedia('(min-aspect-ratio: 21/20)').matches;
+    const landscape = window.matchMedia('(min-aspect-ratio: 21/20)').matches;
 
     const progress = still ? 0 : THREE.MathUtils.clamp(window.scrollY / window.innerHeight, 0, 1);
     const px = still ? 0 : pointer.current.x;
     const py = still ? 0 : pointer.current.y;
     const step = Math.min(delta, 0.05);
     const v = view.current;
-    v.yaw = THREE.MathUtils.damp(v.yaw, 0.42 - progress * 0.36 + px * 0.13, 3.5, step);
-    v.pitch = THREE.MathUtils.damp(v.pitch, 0.3 - progress * 0.14 - py * 0.07, 3.5, step);
-    v.zoom = THREE.MathUtils.damp(v.zoom, 1 - progress * 0.3, 3.5, step);
+    v.yaw = THREE.MathUtils.damp(v.yaw, 0.3 - progress * 0.24 + px * 0.13, 3.5, step);
+    v.pitch = THREE.MathUtils.damp(v.pitch, 0.26 - progress * 0.1 - py * 0.06, 3.5, step);
+    v.zoom = THREE.MathUtils.damp(v.zoom, 1 - progress * 0.18, 3.5, step);
 
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-    const fitWidth = 10.9 / (beside ? 0.62 : 0.98) / (2 * half * aspect);
-    const fitHeight = (beside ? 8.4 : 7.2) / (2 * half);
+    const fitWidth = 10.6 / (landscape ? 0.78 : 1) / (2 * half * aspect);
+    const fitHeight = 6.3 / (2 * half);
     const distance = Math.max(fitWidth, fitHeight) * v.zoom;
 
     cam.aspect = aspect;
@@ -94,8 +94,6 @@ function CameraRig({ still }: { still: boolean }) {
       LOOK.z + Math.cos(v.yaw) * Math.cos(v.pitch) * distance
     );
     cam.lookAt(LOOK);
-    if (beside) cam.setViewOffset(size.width, size.height, -size.width * 0.2, 0, size.width, size.height);
-    else cam.clearViewOffset();
     cam.updateProjectionMatrix();
   });
 
@@ -164,13 +162,13 @@ export default function DeskScene({ active, onReady }: { active: boolean; onRead
       <Hotspot label="About me" target="about" labelAt={[-3.15, 2.2, 0.35]}>
         <PhotoFrame animate={!still} />
       </Hotspot>
-      <Hotspot label="How the systems work" target="system-design" labelAt={[3.2, 3.3, -0.4]}>
+      <Hotspot label="How the systems work" target="system-design" labelAt={[3.2, 1.1, 0.5]}>
         <ServerRack animate={!still} />
       </Hotspot>
       <Hotspot label="What I work with" target="skills" labelAt={[1.8, 1.95, 0.95]}>
         <Books />
       </Hotspot>
-      <Hotspot label="Experience and certificates" target="experience" labelAt={[3.1, 5.2, -1.8]}>
+      <Hotspot label="Experience and certificates" target="experience" labelAt={[3.2, 3.8, -0.4]}>
         <WallCertificate />
       </Hotspot>
       <Keyboard />

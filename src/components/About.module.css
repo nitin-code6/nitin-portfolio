@@ -60,8 +60,7 @@
 }
 
 .steps h3 {
-  font-size: var(--text-lg);
-  font-weight: 600;
+  font-size: var(--text-xl);
 }
 
 .steps p {

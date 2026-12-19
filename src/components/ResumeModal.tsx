@@ -31,7 +31,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className={styles.backdrop} onClick={onClose} role="presentation">
+        <div className={`paper ${styles.backdrop}`} onClick={onClose} role="presentation">
           <motion.div
             ref={modalRef}
             className={styles.modal}

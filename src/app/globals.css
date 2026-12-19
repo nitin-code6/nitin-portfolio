@@ -1,38 +1,114 @@
-
 :root {
-  --background: #f7f9fc;
-  --surface: #ffffff;
-  --surface-raised: #e9eff9;
-  --foreground: #0b1b33;
-  --text-soft: #24344d;
-  --text-muted: #43526a;
-  --text-faint: #5a687f;
-  --accent: #1f4fe0;
-  --accent-hover: #163cb3;
-  --on-accent: #ffffff;
-  --line: rgba(11, 27, 51, 0.14);
-  --control-line: #76859c;
-  --positive: #0f7a4d;
-  --negative: #b3261e;
+  /* The palette comes from the 3D desk: wall, lamp, ball, plant, sky outside, and the server rack */
+  --cobalt: #2146d8;
+  --lamp: #ffc93c;
+  --ball: #c43a22;
+  --leaf: #bfe5cd;
+  --sky: #cfdcff;
+  --ink: #0d1630;
 
   /* Every text size on the site */
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: 1.1875rem;
-  --text-xl: 1.4375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: clamp(2.1rem, 4.4vw, 3.5rem);
-  --text-display: clamp(2.75rem, min(6.1vw, 14svh), 7rem);
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: clamp(3rem, 8.2vw, 7rem);
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
+  --radius-sm: 12px;
+  --radius-md: 28px;
   --radius-full: 9999px;
-  --primary: var(--accent);
-  --primary-hover: var(--accent-hover);
-  --border: var(--line);
 
   --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-heading: var(--font-display), system-ui, sans-serif;
+  --font-heading: var(--font-body), system-ui, sans-serif;
+}
+
+/* Every section reads its colours from the same names, so a section changes look by changing these.
+   .paper is the plain version, also used by dialogs that open on top of a coloured section. */
+:root,
+.paper,
+#experience {
+  --background: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #eef1f8;
+  --foreground: var(--ink);
+  --text-soft: #25304d;
+  --text-muted: #46516b;
+  --text-faint: #5c6780;
+  --accent: var(--cobalt);
+  --accent-hover: var(--ink);
+  --on-accent: #ffffff;
+  --line: rgba(13, 22, 48, 0.16);
+  --control-line: #76819a;
+  --positive: #0f7a4d;
+  --negative: #b3261e;
+}
+
+#top {
+  --background: var(--cobalt);
+  --foreground: #ffffff;
+  --text-muted: #e3e9ff;
+  --accent: var(--lamp);
+  --accent-hover: #ffffff;
+  --on-accent: var(--ink);
+  --line: rgba(255, 255, 255, 0.3);
+}
+
+#projects {
+  --background: var(--lamp);
+  --text-muted: #3d3a2c;
+  --text-faint: #4d4935;
+  --accent: var(--ink);
+  --accent-hover: var(--cobalt);
+  --line: rgba(13, 22, 48, 0.2);
+}
+
+#experience {
+  --accent: var(--ball);
+}
+
+#system-design {
+  --background: var(--ink);
+  --surface-raised: #1b2748;
+  --foreground: #ffffff;
+  --text-soft: #e6eafa;
+  --text-muted: #c5cde3;
+  --text-faint: #a4aeca;
+  --accent: var(--lamp);
+  --accent-hover: #ffffff;
+  --on-accent: var(--ink);
+  --line: rgba(255, 255, 255, 0.24);
+}
+
+#skills {
+  --background: var(--leaf);
+  --foreground: #0c3323;
+  --text-muted: #28513d;
+  --text-faint: #35604a;
+  --line: rgba(12, 51, 35, 0.3);
+}
+
+#about {
+  --background: var(--sky);
+  --surface-raised: var(--sky);
+  --text-muted: #33405f;
+  --text-faint: #46537a;
+}
+
+#contact {
+  --background: var(--ball);
+  --surface: rgba(255, 255, 255, 0.1);
+  --foreground: #ffffff;
+  --text-soft: #ffffff;
+  --text-muted: #ffeae5;
+  --text-faint: #ffe1da;
+  --accent: #ffffff;
+  --accent-hover: var(--lamp);
+  --on-accent: var(--ink);
+  --line: rgba(255, 255, 255, 0.35);
+  --control-line: rgba(255, 255, 255, 0.75);
+  --positive: #ffffff;
+  --negative: #ffffff;
 }
 
 /* 16px up to a laptop, then grows with the window so large monitors aren't left half empty */
@@ -88,8 +164,12 @@ a {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  font-stretch: 72%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  word-spacing: 0.07em;
   color: var(--foreground);
-  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -115,29 +195,37 @@ button {
 }
 
 .section {
-  padding: 6rem 0;
+  padding: 8rem 0 9rem;
 }
 
-/* A tinted band breaks up the long white page */
-#system-design,
-#about {
-  background: var(--surface-raised);
+/* Sections are sheets of colour, each lapping over the one before */
+main > section {
+  position: relative;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+main > section + section,
+main + footer {
+  margin-top: -2.5rem;
+  border-radius: 2.5rem 2.5rem 0 0;
 }
 
 /* Section heading: plain, left-aligned, same everywhere */
 .sectionHead {
-  max-width: 46rem;
-  margin-bottom: 2.75rem;
+  max-width: 60rem;
+  margin-bottom: 3.25rem;
 }
 
 .sectionHead h2 {
   font-size: var(--text-3xl);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  line-height: 0.94;
 }
 
 .sectionHead p {
-  margin-top: 0.85rem;
+  max-width: 46rem;
+  margin-top: 1.1rem;
+  text-wrap: pretty;
   font-size: var(--text-lg);
   color: var(--text-muted);
 }
@@ -186,17 +274,23 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.65rem 1.35rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
+  min-height: 3rem;
+  padding: 0 1.4rem;
   font-size: var(--text-sm);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-primary {
-  background: var(--accent);
   color: var(--on-accent);
+  background: var(--accent);
+}
+
+.btn-outline {
+  color: var(--foreground);
+  border-color: currentColor;
 }
 
 @media (hover: hover) {
@@ -204,27 +298,19 @@ button {
     background: var(--accent-hover);
     transform: translateY(-2px);
   }
-}
 
-.btn-outline {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--foreground);
-  backdrop-filter: blur(8px);
-}
-
-@media (hover: hover) {
+  /* Swaps to a filled button in the section's own colours */
   .btn-outline:hover {
-    background: var(--surface-raised);
-    border-color: var(--line);
-    color: var(--foreground);
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
     transform: translateY(-2px);
   }
 }
 
 /* Anchor links stop below the fixed navbar */
 section[id] {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 0;
 }
 
 :focus-visible {
@@ -335,16 +421,13 @@ main:focus-visible {
   }
 
   .section {
-    padding: 3.75rem 0;
+    padding: 5.5rem 0 6.5rem;
   }
 
   .sectionHead {
     margin-bottom: 1.75rem;
   }
 
-  .btn {
-    min-height: 44px;
-  }
 }
 
 /* Buttons and cards acknowledge a tap on touch screens */
