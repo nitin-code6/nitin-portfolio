@@ -223,17 +223,9 @@ export default function SystemDesign() {
     <section id="system-design" className={`section ${styles.systemSection}`}>
       <div className="container">
         {/* Header */}
-        <div className={styles.header}>
-          <div className={styles.sectionBadge}>
-            <Network size={14} className={styles.badgeIcon} />
-            <span>Architecture &amp; System Design</span>
-          </div>
-          <h2 className={styles.title}>
-            Engineering Depth &amp; <span className="text-gradient">Systems Architecture</span>
-          </h2>
-          <p className={styles.subtitle}>
-            Production-grade distributed pipelines, asynchronous queues, and database engine internals designed from first principles.
-          </p>
+        <div className="sectionHead">
+          <h2>How the systems work</h2>
+          <p>Pick a system, then step through its pipeline to see what each part guarantees.</p>
         </div>
 
         {/* System Selector Tabs */}
@@ -257,7 +249,6 @@ export default function SystemDesign() {
                 <div className={styles.tabTextCol}>
                   <div className={styles.tabHeadingRow}>
                     <span className={styles.tabHeading}>{sys.title.split(':')[0]}</span>
-                    {isSelected && <span className={styles.activeLedDot} />}
                   </div>
                   <span className={styles.tabBadge}>{sys.badge}</span>
                 </div>
@@ -309,7 +300,6 @@ export default function SystemDesign() {
                     >
                       <div className={styles.stepNodeHeader}>
                         <span className={styles.stepNumber}>Step {idx + 1}</span>
-                        {isCurrent && <span className={styles.activeDot} />}
                       </div>
                       <span className={styles.stepNodeTitle}>{step.name.split('. ')[1] || step.name}</span>
                       <span className={styles.stepTechMini}>{step.tech.split(' / ')[0]}</span>
@@ -357,6 +347,8 @@ export default function SystemDesign() {
             </AnimatePresence>
           </div>
 
+          <details className="readMore" key={activeSystem.id}>
+            <summary>Trade-offs and failure handling</summary>
           {/* Bottom Grid: Engineering Tradeoffs & Resilience */}
           <div className={styles.tradeoffGrid}>
             <div className={styles.tradeoffCol}>
@@ -395,6 +387,7 @@ export default function SystemDesign() {
               </ul>
             </div>
           </div>
+          </details>
         </div>
       </div>
     </section>

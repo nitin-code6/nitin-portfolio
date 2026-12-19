@@ -16,11 +16,11 @@
   gap: 0.5rem;
   padding: 0.35rem 0.95rem;
   border-radius: 9999px;
-  background: rgba(14, 165, 233, 0.1);
-  border: 1px solid rgba(103, 193, 238, 0.3);
+  background: rgba(232, 163, 61, 0.1);
+  border: 1px solid rgba(232, 163, 61, 0.3);
   font-size: 0.82rem;
   font-weight: 600;
-  color: #67c1ee;
+  color: #e8a33d;
   margin-bottom: 1.25rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -28,7 +28,7 @@
 }
 
 .badgeIcon {
-  color: #67c1ee;
+  color: #e8a33d;
 }
 
 .title {
@@ -41,7 +41,7 @@
 }
 
 .subtitle {
-  color: #abb8ca;
+  color: #b7b5ae;
   font-size: 1.05rem;
   line-height: 1.6;
 }
@@ -59,7 +59,7 @@
   align-items: center;
   gap: 1rem;
   padding: 1.15rem 1.4rem;
-  background: rgba(22, 32, 53, 0.65);
+  background: rgba(33, 34, 38, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   cursor: pointer;
@@ -72,17 +72,17 @@
 
 @media (hover: hover) {
   .sysTabBtn:hover {
-    background: rgba(22, 32, 53, 0.9);
-    border-color: rgba(103, 193, 238, 0.35);
+    background: rgba(33, 34, 38, 0.9);
+    border-color: rgba(232, 163, 61, 0.35);
     transform: translateY(-2px);
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
   }
 }
 
 .sysTabActive {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14) 0%, rgba(22, 32, 53, 0.9) 100%) !important;
-  border-color: rgba(103, 193, 238, 0.5) !important;
-  box-shadow: 0 12px 30px -8px rgba(14, 165, 233, 0.25), inset 0 1px 0 rgba(103, 193, 238, 0.3) !important;
+  background: linear-gradient(135deg, rgba(232, 163, 61, 0.14) 0%, rgba(33, 34, 38, 0.9) 100%) !important;
+  border-color: rgba(232, 163, 61, 0.5) !important;
+  box-shadow: 0 12px 30px -8px rgba(232, 163, 61, 0.25), inset 0 1px 0 rgba(232, 163, 61, 0.3) !important;
   transform: translateY(-2px);
 }
 
@@ -95,16 +95,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #67c1ee;
+  color: #e8a33d;
   flex-shrink: 0;
   transition: all 0.2s ease;
 }
 
 .sysTabActive .tabIconWrapper {
-  background: rgba(14, 165, 233, 0.2);
-  border-color: rgba(103, 193, 238, 0.4);
-  color: #67c1ee;
-  box-shadow: 0 0 12px rgba(103, 193, 238, 0.3);
+  background: rgba(232, 163, 61, 0.2);
+  border-color: rgba(232, 163, 61, 0.4);
+  color: #e8a33d;
+  box-shadow: 0 0 12px rgba(232, 163, 61, 0.3);
 }
 
 .tabTextCol {
@@ -122,15 +122,15 @@
 .tabHeading {
   font-size: 1rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #f5f4f0;
 }
 
 .activeLedDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #67c1ee;
-  box-shadow: 0 0 8px #67c1ee;
+  background: #e8a33d;
+  box-shadow: 0 0 8px #e8a33d;
   animation: pulseDot 2s infinite ease-in-out;
 }
 
@@ -141,16 +141,16 @@
 
 .tabBadge {
   font-size: 0.8rem;
-  color: #abb8ca;
+  color: #b7b5ae;
 }
 
 /* 3D Blueprint Card */
 .blueprintCard {
-  background: linear-gradient(180deg, rgba(22, 32, 53, 0.92) 0%, rgba(13, 20, 36, 0.98) 100%);
-  border: 1px solid rgba(103, 193, 238, 0.22);
+  background: linear-gradient(180deg, rgba(33, 34, 38, 0.92) 0%, rgba(21, 22, 25, 0.98) 100%);
+  border: 1px solid rgba(232, 163, 61, 0.22);
   border-radius: 24px;
   padding: 2.5rem;
-  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 45px rgba(14, 165, 233, 0.08);
+  box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 45px rgba(232, 163, 61, 0.08);
   backdrop-filter: blur(20px);
   transform-style: preserve-3d;
   will-change: transform;
@@ -179,7 +179,7 @@
 }
 
 .problemCol {
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.04) 0%, rgba(22, 32, 53, 0.75) 100%);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.04) 0%, rgba(33, 34, 38, 0.75) 100%);
   border: 1px solid rgba(245, 158, 11, 0.22);
   border-radius: 16px;
   padding: 1.4rem;
@@ -188,12 +188,12 @@
 }
 
 .solutionCol {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(22, 32, 53, 0.75) 100%);
-  border: 1px solid rgba(103, 193, 238, 0.25);
+  background: linear-gradient(135deg, rgba(232, 163, 61, 0.05) 0%, rgba(33, 34, 38, 0.75) 100%);
+  border: 1px solid rgba(232, 163, 61, 0.25);
   border-radius: 16px;
   padding: 1.4rem;
   backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(103, 193, 238, 0.15);
+  box-shadow: inset 0 1px 0 rgba(232, 163, 61, 0.15);
 }
 
 .cardHeaderBadge {
@@ -216,21 +216,21 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #67c1ee;
+  color: #e8a33d;
 }
 
 .alertIcon { color: #f59e0b; flex-shrink: 0; }
-.checkIcon { color: #67c1ee; flex-shrink: 0; }
+.checkIcon { color: #e8a33d; flex-shrink: 0; }
 
 .problemText {
-  color: #cfd9e6;
+  color: #d8d6cf;
   font-size: 0.93rem;
   line-height: 1.6;
   margin: 0;
 }
 
 .solutionText {
-  color: #e2e8f0;
+  color: #ecebe7;
   font-size: 0.93rem;
   line-height: 1.6;
   margin: 0;
@@ -258,17 +258,17 @@
   gap: 0.5rem;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #f1f5f9;
+  color: #f1f0ec;
 }
 
 .stepCounter {
   font-size: 0.8rem;
-  color: #67c1ee;
+  color: #e8a33d;
   font-weight: 600;
-  background: rgba(14, 165, 233, 0.1);
+  background: rgba(232, 163, 61, 0.1);
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
-  border: 1px solid rgba(103, 193, 238, 0.25);
+  border: 1px solid rgba(232, 163, 61, 0.25);
 }
 
 .flowTrack {
@@ -279,7 +279,7 @@
   padding: 0.75rem 0.25rem 1.25rem;
   margin-bottom: 1.5rem;
   scrollbar-width: thin;
-  scrollbar-color: rgba(103, 193, 238, 0.3) transparent;
+  scrollbar-color: rgba(232, 163, 61, 0.3) transparent;
 }
 
 .stepNodeContainer {
@@ -294,7 +294,7 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 1.1rem 1.35rem;
-  background: rgba(22, 32, 53, 0.85);
+  background: rgba(33, 34, 38, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 14px;
   cursor: pointer;
@@ -308,17 +308,17 @@
 
 @media (hover: hover) {
   .stepNode:hover {
-    background: rgba(30, 41, 59, 0.95);
-    border-color: rgba(103, 193, 238, 0.45);
+    background: rgba(44, 45, 50, 0.95);
+    border-color: rgba(232, 163, 61, 0.45);
     transform: translateY(-3px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
   }
 }
 
 .stepNodeActive {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22) 0%, rgba(22, 32, 53, 0.95) 100%) !important;
-  border-color: #67c1ee !important;
-  box-shadow: 0 0 25px rgba(103, 193, 238, 0.35), inset 0 1px 0 rgba(103, 193, 238, 0.4) !important;
+  background: linear-gradient(135deg, rgba(232, 163, 61, 0.22) 0%, rgba(33, 34, 38, 0.95) 100%) !important;
+  border-color: #e8a33d !important;
+  box-shadow: 0 0 25px rgba(232, 163, 61, 0.35), inset 0 1px 0 rgba(232, 163, 61, 0.4) !important;
   transform: translateY(-3px);
 }
 
@@ -333,7 +333,7 @@
 .stepNumber {
   font-size: 0.8rem;
   font-weight: 800;
-  color: #67c1ee;
+  color: #e8a33d;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -342,8 +342,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #67c1ee;
-  box-shadow: 0 0 8px #67c1ee;
+  background: #e8a33d;
+  box-shadow: 0 0 8px #e8a33d;
 }
 
 .stepNodeTitle {
@@ -356,9 +356,9 @@
 .stepTechMini {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #67c1ee;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(14, 165, 233, 0.25);
+  color: #e8a33d;
+  background: rgba(232, 163, 61, 0.12);
+  border: 1px solid rgba(232, 163, 61, 0.25);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
   margin: 0.3rem 0;
@@ -367,12 +367,12 @@
 
 .stepRole {
   font-size: 0.8rem;
-  color: #abb8ca;
+  color: #b7b5ae;
   white-space: nowrap;
 }
 
 .flowArrow {
-  color: #67c1ee;
+  color: #e8a33d;
   animation: pulseArrow 2s infinite ease-in-out;
   display: flex;
   align-items: center;
@@ -385,11 +385,11 @@
 
 /* Step Detail Box */
 .stepDetailCard {
-  background: rgba(22, 32, 53, 0.9);
-  border: 1px solid rgba(103, 193, 238, 0.3);
+  background: rgba(33, 34, 38, 0.9);
+  border: 1px solid rgba(232, 163, 61, 0.3);
   border-radius: 16px;
   padding: 1.75rem;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(103, 193, 238, 0.2);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(232, 163, 61, 0.2);
   backdrop-filter: blur(14px);
 }
 
@@ -406,9 +406,9 @@
   display: inline-block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #67c1ee;
-  background: rgba(103, 193, 238, 0.12);
-  border: 1px solid rgba(103, 193, 238, 0.25);
+  color: #e8a33d;
+  background: rgba(232, 163, 61, 0.12);
+  border: 1px solid rgba(232, 163, 61, 0.25);
   padding: 0.25rem 0.7rem;
   border-radius: 6px;
   margin-bottom: 0.45rem;
@@ -422,7 +422,7 @@
 }
 
 .invariantBox {
-  background: rgba(13, 20, 36, 0.85);
+  background: rgba(21, 22, 25, 0.85);
   border: 1px solid rgba(245, 158, 11, 0.35);
   padding: 0.65rem 1rem;
   border-radius: 10px;
@@ -450,12 +450,12 @@
 
 .invariantText {
   font-size: 0.85rem;
-  color: #f1f5f9;
+  color: #f1f0ec;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .stepDetailDesc {
-  color: #cfd9e6;
+  color: #d8d6cf;
   font-size: 0.98rem;
   line-height: 1.65;
   margin: 0;
@@ -482,7 +482,7 @@
   gap: 0.5rem;
   font-size: 1.02rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #f5f4f0;
   margin-bottom: 1.25rem;
 }
 
@@ -493,9 +493,9 @@
 }
 
 .tradeoffItem {
-  background: rgba(22, 32, 53, 0.65);
+  background: rgba(33, 34, 38, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid #67c1ee;
+  border-left: 3px solid #e8a33d;
   border-radius: 14px;
   padding: 1.25rem;
   font-size: 0.9rem;
@@ -508,30 +508,30 @@
 
 @media (hover: hover) {
   .tradeoffItem:hover {
-    background: rgba(22, 32, 53, 0.85);
-    border-color: rgba(103, 193, 238, 0.3);
+    background: rgba(33, 34, 38, 0.85);
+    border-color: rgba(232, 163, 61, 0.3);
   }
 }
 
 .tradeoffDecision { 
-  color: #f8fafc; 
+  color: #f5f4f0; 
   font-size: 0.92rem;
 }
 
 .decisionLabel {
   font-weight: 700;
-  color: #67c1ee;
+  color: #e8a33d;
   margin-right: 0.35rem;
 }
 
 .tradeoffReason { 
-  color: #cfd9e6; 
+  color: #d8d6cf; 
   font-size: 0.88rem;
 }
 
 .reasonLabel {
   font-weight: 600;
-  color: #abb8ca;
+  color: #b7b5ae;
   margin-right: 0.35rem;
 }
 
@@ -562,7 +562,7 @@
 }
 
 .rejectedText {
-  color: #abb8ca;
+  color: #b7b5ae;
   font-size: 0.84rem;
   line-height: 1.5;
 }
@@ -582,9 +582,9 @@
   align-items: flex-start;
   gap: 0.75rem;
   font-size: 0.9rem;
-  color: #e2e8f0;
+  color: #ecebe7;
   line-height: 1.5;
-  background: rgba(22, 32, 53, 0.65);
+  background: rgba(33, 34, 38, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid #10b981;
   border-radius: 12px;
@@ -594,7 +594,7 @@
 
 @media (hover: hover) {
   .resilienceItem:hover {
-    background: rgba(22, 32, 53, 0.85);
+    background: rgba(33, 34, 38, 0.85);
     border-color: rgba(16, 185, 129, 0.3);
     transform: translateX(2px);
   }
@@ -687,4 +687,22 @@
   .tradeoffRejected {
     flex-direction: column;
   }
+}
+
+.tradeoffGrid {
+  margin-top: 1rem;
+}
+
+.pipelineArea {
+  margin-bottom: 1rem;
+}
+
+.blueprintCard {
+  box-shadow: none;
+  border-color: var(--line);
+}
+
+.stepNodeActive,
+.sysTabActive {
+  box-shadow: none !important;
 }

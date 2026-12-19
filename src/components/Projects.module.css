@@ -1,0 +1,373 @@
+.headRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2.75rem;
+}
+
+.counter {
+  margin-right: 0.5rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--foreground);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Stage */
+.stage {
+  position: relative;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+}
+
+.activeSlide {
+  position: relative;
+  z-index: 2;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.cardMain {
+  display: grid;
+  gap: 1.5rem;
+  transform-style: preserve-3d;
+}
+
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #101113;
+  border-radius: 10px;
+}
+
+.shotImage {
+  object-fit: cover;
+  object-position: top left;
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cardTitle {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.tagline {
+  margin-top: 0.4rem;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+}
+
+.outcome {
+  margin-top: 1rem;
+  font-size: 0.96rem;
+  color: var(--text-muted);
+}
+
+.tech {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-faint);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+}
+
+.action {
+  gap: 0.4rem;
+}
+
+.detailsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.detailsBtn svg {
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.details {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.details dt {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.details dd {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.sideCard {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .cardMain {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .details {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .sideCard {
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    width: 340px;
+    padding: 1.25rem;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    opacity: 0.65;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  }
+
+  .sideCard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(21, 22, 25) 10%, rgba(21, 22, 25, 0.35));
+  }
+
+  .sideImage {
+    object-fit: cover;
+  }
+
+  .sideTitle {
+    position: relative;
+    z-index: 1;
+    width: 105px;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--foreground);
+  }
+
+  .sideLeft {
+    left: 0;
+    justify-content: flex-start;
+    text-align: left;
+    transform: rotateY(34deg) translateZ(-90px);
+    transform-origin: 0% 50%;
+  }
+
+  .sideRight {
+    right: 0;
+    justify-content: flex-end;
+    text-align: right;
+    transform: rotateY(-34deg) translateZ(-90px);
+    transform-origin: 100% 50%;
+  }
+
+  .sideLeft .sideImage {
+    object-position: left top;
+  }
+
+  .sideRight .sideImage {
+    object-position: right top;
+  }
+}
+
+/* Everything else: a plain list, no boxes */
+.moreHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 5rem 0 1.25rem;
+}
+
+.moreHead h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.filters {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.filter {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+}
+
+.filter[aria-pressed='true'] {
+  color: var(--foreground);
+  border-color: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  column-gap: 2.5rem;
+  list-style: none;
+}
+
+.grid li {
+  display: grid;
+}
+
+.item {
+  display: block;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.itemTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.itemText {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.itemArrow {
+  flex-shrink: 0;
+  color: var(--text-faint);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.showAll {
+  margin-top: 1rem;
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+
+  .sideCard:hover {
+    opacity: 1;
+  }
+
+  .sideLeft:hover {
+    transform: rotateY(22deg) translateZ(-40px);
+  }
+
+  .sideRight:hover {
+    transform: rotateY(-22deg) translateZ(-40px);
+  }
+
+  .filter:hover {
+    color: var(--foreground);
+  }
+
+  .item:hover .itemTitle,
+  .item:hover .itemArrow {
+    color: var(--accent);
+  }
+
+  .item:hover .itemArrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 768px) {
+  .headRow {
+    display: block;
+  }
+
+  .controls {
+    margin-bottom: 1rem;
+  }
+
+  .counter {
+    margin-right: auto;
+  }
+
+  .stage {
+    overflow-x: clip;
+  }
+
+  .card {
+    padding: 0.85rem;
+  }
+
+  .cardText {
+    padding: 0 0.35rem 0.35rem;
+  }
+
+  .moreHead {
+    margin-top: 3rem;
+  }
+}

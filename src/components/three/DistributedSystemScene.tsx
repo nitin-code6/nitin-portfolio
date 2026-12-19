@@ -20,21 +20,21 @@ const ORBITS: Orbit[] = [
     radius: 1.12,
     tilt: [1.15, 0.25, 0],
     speed: 0.22,
-    color: '#67c1ee',
+    color: '#e8a33d',
     nodes: [{ shape: 'box', size: 0.13 }, { shape: 'octa', size: 0.09 }, { shape: 'ico', size: 0.08 }]
   },
   {
     radius: 1.24,
     tilt: [1.2, -0.75, 0],
     speed: -0.17,
-    color: '#8f9bf0',
+    color: '#b9b6ad',
     nodes: [{ shape: 'ico', size: 0.12 }, { shape: 'box', size: 0.09 }, { shape: 'octa', size: 0.08 }]
   },
   {
     radius: 1.28,
     tilt: [0.95, 0.95, 0],
     speed: 0.13,
-    color: '#5ecdc2',
+    color: '#8b8d95',
     nodes: [{ shape: 'octa', size: 0.12 }, { shape: 'ico', size: 0.08 }]
   }
 ];
@@ -118,7 +118,7 @@ function Gyroscope() {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[dust, 3]} />
         </bufferGeometry>
-        <pointsMaterial size={0.018} color="#9fb8d4" transparent opacity={0.55} depthWrite={false} />
+        <pointsMaterial size={0.018} color="#d8cdb8" transparent opacity={0.55} depthWrite={false} />
       </points>
     </group>
   );
@@ -135,7 +135,7 @@ export default function DistributedSystemScene() {
     >
       <ambientLight intensity={0.7} />
       <directionalLight position={[3, 4, 5]} intensity={2} />
-      <pointLight position={[-3, -2, 2]} intensity={6} color="#8f9bf0" />
+      <pointLight position={[-3, -2, 2]} intensity={6} color="#b9b6ad" />
       <Gyroscope />
     </Canvas>
   );

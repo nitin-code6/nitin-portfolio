@@ -1,7 +1,7 @@
 'use client';
 import { useState, FormEvent, ChangeEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Send, CheckCircle2, AlertCircle, Mail, MapPin, Sparkles } from 'lucide-react';
+import { Send, CheckCircle2, AlertCircle, Mail, MapPin } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 import Tilt from './Tilt';
 import ContactSceneWrapper from './three/ContactSceneWrapper';
@@ -55,17 +55,9 @@ export default function Contact() {
 
       <div className={`container ${styles.container}`}>
         {/* Section Header */}
-        <div className={styles.header}>
-          <div className={styles.sectionPill}>
-            <Sparkles size={14} />
-            <span>Direct Channels</span>
-          </div>
-          <h2 className={styles.title}>
-            Get In <span className="text-gradient">Touch</span>
-          </h2>
-          <p className={styles.subtitle}>
-            Open to final-year & full-time software engineering opportunities in backend infrastructure, system design, and applied AI.
-          </p>
+        <div className="sectionHead">
+          <h2>Get in touch</h2>
+          <p>I&apos;m looking for final-year and full-time roles in backend, system design, and applied AI.</p>
         </div>
 
         {/* 2-Column Responsive 3D Card Grid */}
@@ -84,7 +76,7 @@ export default function Contact() {
               <span>Response &lt; 24h</span>
             </div>
 
-            <h3 className={`${styles.infoHeading} depth1`}>Let&apos;s Build Something Resilient</h3>
+            <h3 className={`${styles.infoHeading} depth1`}>Let&apos;s talk</h3>
             <p className={styles.infoText}>
               Whether you are looking for an engineer for high-concurrency systems, queue architectures, or practical AI tooling, I&apos;d love to connect.
             </p>

@@ -1,19 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;700;800&display=swap');
 
 :root {
-  --background: #0d1424;
-  --surface: #162035;
-  --foreground: #e6ecf4;
-  --primary: #0c74b0;
-  --primary-hover: #0369a1;
-  --secondary: #1e293b;
-  --text-muted: #abb8ca;
-  --border: rgba(255, 255, 255, 0.08);
-  --glass-bg: rgba(22, 32, 53, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-heading: 'Inter', system-ui, sans-serif;
+  --background: #151619;
+  --surface: #1e1f23;
+  --surface-raised: #27282d;
+  --foreground: #ecebe7;
+  --text-soft: #d8d6cf;
+  --text-muted: #b7b5ae;
+  --text-faint: #9b9992;
+  --accent: #e8a33d;
+  --accent-hover: #f2b555;
+  --on-accent: #1b1406;
+  --line: rgba(255, 255, 255, 0.12);
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --border: var(--line);
+
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-heading: var(--font-display), system-ui, sans-serif;
 }
 
 * {
@@ -27,11 +30,6 @@ body {
   max-width: 100%;
   overflow-x: clip;
   background-color: var(--background);
-  background-image: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.15), transparent),
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -39,35 +37,20 @@ body {
   position: relative;
 }
 
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: 
-    radial-gradient(circle 700px at 15% 25%, rgba(14, 165, 233, 0.045), transparent 80%),
-    radial-gradient(circle 800px at 85% 65%, rgba(103, 193, 238, 0.04), transparent 80%),
-    radial-gradient(circle 600px at 50% 90%, rgba(14, 165, 233, 0.03), transparent 80%);
-  pointer-events: none;
-  z-index: 0;
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0d1424;
+  background: #151619;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #33353a;
   border-radius: 9999px;
 }
 @media (hover: hover) {
   ::-webkit-scrollbar-thumb:hover {
-    background: #67c1ee;
+    background: #e8a33d;
   }
 }
 
@@ -79,8 +62,8 @@ a {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: #f3f6fa;
-  line-height: 1.2;
+  color: #f5f4f0;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -98,14 +81,6 @@ button {
   letter-spacing: -0.02em;
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #67c1ee 0%, #818cf8 50%, #0ea5e9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-
 /* Layout Utilities */
 .container {
   max-width: 1360px;
@@ -117,12 +92,48 @@ button {
   padding: 6rem 0;
 }
 
-.sectionTitle {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  text-align: center;
-  margin-bottom: 1rem;
+/* Section heading: plain, left-aligned, same everywhere */
+.sectionHead {
+  max-width: 46rem;
+  margin-bottom: 2.75rem;
+}
+
+.sectionHead h2 {
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.sectionHead p {
+  margin-top: 0.85rem;
+  font-size: 1.08rem;
+  color: var(--text-muted);
+}
+
+/* Read-more panels use native details, so they work without JavaScript */
+.readMore > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+  list-style: none;
+}
+
+.readMore > summary::-webkit-details-marker {
+  display: none;
+}
+
+.readMore > summary::after {
+  content: '+';
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.readMore[open] > summary::after {
+  content: '\2212';
 }
 
 /* UI Components */
@@ -152,23 +163,21 @@ button {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0c74b0 0%, #0369a1 100%);
-  color: white;
-  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.35);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 @media (hover: hover) {
   .btn-primary:hover {
-    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    background: var(--accent-hover);
     transform: translateY(-2px);
-    box-shadow: 0 6px 22px rgba(2, 132, 199, 0.5);
   }
 }
 
 .btn-outline {
   border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(22, 32, 53, 0.6);
-  color: #e2e8f0;
+  background: rgba(33, 34, 38, 0.6);
+  color: #ecebe7;
   backdrop-filter: blur(8px);
 }
 
@@ -187,7 +196,7 @@ section[id] {
 }
 
 :focus-visible {
-  outline: 2px solid #67c1ee;
+  outline: 2px solid #e8a33d;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -227,7 +236,7 @@ main:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(circle 260px at var(--gx, 50%) var(--gy, 50%), rgba(160, 210, 240, 0.12), transparent 75%);
+  background: radial-gradient(circle 260px at var(--gx, 50%) var(--gy, 50%), rgba(255, 226, 178, 0.12), transparent 75%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -258,6 +267,10 @@ main:focus-visible {
 
   .section {
     padding: 3.75rem 0;
+  }
+
+  .sectionHead {
+    margin-bottom: 1.75rem;
   }
 
   .btn {

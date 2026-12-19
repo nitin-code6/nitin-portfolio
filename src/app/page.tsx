@@ -1,8 +1,7 @@
 import MotionProvider from '@/components/MotionProvider';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import TechLogosStrip from '@/components/TechLogosStrip';
-import UnifiedProjectsCarousel from '@/components/UnifiedProjectsCarousel';
+import Projects from '@/components/Projects';
 import SystemDesign from '@/components/SystemDesign';
 import Skills from '@/components/Skills';
 import About from '@/components/About';
@@ -19,11 +18,8 @@ export default function Home() {
         {/* 1. Recruiter-Focused Hero with R3F 3D Distributed Systems Scene */}
         <Hero />
 
-        {/* Clean Tech Logos Row */}
-        <TechLogosStrip />
-
-        {/* 2. Unified Swipeable Projects Carousel */}
-        <UnifiedProjectsCarousel />
+        {/* 2. Featured projects on a 3D stage, then everything else */}
+        <Projects />
 
         {/* 3. Deep-Dive Systems Architecture Blueprints */}
         <SystemDesign />
@@ -31,7 +27,7 @@ export default function Home() {
         {/* 4. Grouped Technical Skills (Systems, Distributed, AI, Storage) */}
         <Skills />
 
-        {/* 5. Honest Engineering Story (3 paragraphs) */}
+        {/* 5. Engineering story */}
         <About />
 
         {/* 6. Education & Work Experience */}

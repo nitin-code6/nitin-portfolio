@@ -13,6 +13,9 @@ export interface ProjectItem {
   liveUrl?: string;
   githubUrl: string;
   verifiedBadge?: string;
+  /** Shown on the 3D stage, in data order. Everything else goes in the compact list. */
+  featured?: boolean;
+  image?: { src: string; alt: string };
 }
 
 export interface SkillGroup {
@@ -64,8 +67,8 @@ export interface PortfolioData {
 export const portfolioData: PortfolioData = {
   hero: {
     name: "Nitin Kumar",
-    role: "Backend & System Design Engineer | MERN Stack",
-    pitch: "I architect high-concurrency backend systems, scalable MERN stack applications, and distributed event-driven pipelines with Node.js, Express, Kafka, and Redis.",
+    role: "Backend and AI engineer",
+    pitch: "I cut CodeArena's submission latency from 4,748 ms to 176 ms by moving code execution onto a queue. I build backends and AI systems like that: designed for failure, then measured.",
     statusBadge: "Open to 2027 roles",
     location: "NIT Calicut, India",
     socials: {
@@ -77,27 +80,27 @@ export const portfolioData: PortfolioData = {
   },
   proofStrip: [
     {
-      label: "DSA Solved",
+      label: "DSA problems solved",
       value: "700+",
       detail: "LeetCode & GFG (1700+ Rating)",
       link: "https://github.com/nitin-code6"
     },
     {
-      label: "Passing Tests",
+      label: "Automated tests",
       value: "177+",
       detail: "86 ReelFinder + 69 RxGuard + 22 SupportDesk",
       link: "https://github.com/nitin-code6/reelfinder-ai"
     },
     {
-      label: "Deployed Apps",
-      value: "4 Live",
+      label: "Live apps",
+      value: "4",
       detail: "Rentora, SupportDesk, ReelFinder & FerryFlow",
       link: "#projects"
     },
     {
-      label: "System Design",
-      value: "Event-Driven",
-      detail: "Kafka, Bull & Node.js Microservices",
+      label: "Higher throughput",
+      value: "282x",
+      detail: "CodeArena submissions, 0.2 to 56.4 req/s",
       link: "#system-design"
     }
   ],
@@ -115,37 +118,9 @@ export const portfolioData: PortfolioData = {
       solution: "Submissions are deduplicated, queued, and acknowledged with 202 Accepted while workers run the code with retries and exponential backoff. Circuit breakers guard Judge0 and Gemini, and a separate service delivers Kafka-driven notifications over SSE.",
       tech: ["Node.js", "Express", "Redis", "Bull", "Apache Kafka", "Judge0", "SSE", "MongoDB"],
       githubUrl: "https://github.com/nitin-code6/codearena",
-      verifiedBadge: "Bull Queue + Kafka"
-    },
-    {
-      id: "autoapply",
-      title: "AutoApply",
-      role: "AI Job Search & Application Automation",
-      category: "ai",
-      tagline: "Scores jobs against your resume, fills Easy Apply forms, and tracks recruiter replies.",
-      whyItMatters: "Job seekers lose hours to listings that never fit and to retyping the same answers into every application form.",
-      measurableOutcome: "Scores every role 0–100 against multiple resumes, applies through the user's own Chrome session without storing LinkedIn credentials, and moves Kanban cards when a recruiter replies.",
-      problem: "Finding, filtering, applying, and following up happen in separate tools, with nothing linking a listing to its eventual reply.",
-      architecture: "Public Job Search &rarr; Rules Filter + Gemini Scorer &rarr; Per-User SQLite &rarr; Chrome MV3 Extension (Easy Apply) &rarr; Gmail Outreach & Reply Detection &rarr; Kanban Tracker.",
-      solution: "A FastAPI scheduler queues strong matches for a Manifest V3 extension that fills the forms. Unseen questions are asked once, in the app or over Telegram, then reused. Per-user API keys are encrypted and the database keeps rolling backups.",
-      tech: ["Python", "FastAPI", "Playwright", "Chrome MV3", "Gemini", "Gmail API", "SQLite", "Docker"],
-      githubUrl: "https://github.com/nitin-code6/AutoApply",
-      verifiedBadge: "Chrome MV3 • CI Tested"
-    },
-    {
-      id: "citeflow",
-      title: "CiteFlow",
-      role: "Multi-Tenant Hybrid RAG Engine",
-      category: "ai",
-      tagline: "Dense and BM25 search fused by rank, with every citation checked by an LLM judge.",
-      whyItMatters: "A RAG answer is only useful if its sources really support it, and most pipelines never check.",
-      measurableOutcome: "Verifies each [N] citation against its source text, and answers \"I don't know\" before generation when retrieval confidence falls below 0.35. CI enforces an 80% coverage gate.",
-      problem: "Vector search misses exact terms, keyword search misses meaning, and generators still answer when retrieval finds nothing relevant.",
-      architecture: "Document Ingestion (SHA-256 dedup) &rarr; Pluggable Chunking &rarr; Dense + BM25 Retrieval &rarr; Reciprocal Rank Fusion (k=60) &rarr; Reranker &rarr; Grounded Generation &rarr; LLM-as-Judge.",
-      solution: "Rank-based fusion avoids calibrating scores across two retrievers. Results are filtered by user before top-K selection for tenant isolation, and new document versions are fully indexed before an atomic swap.",
-      tech: ["Python", "FastAPI", "PostgreSQL", "BM25", "RRF", "OpenAI Embeddings", "Docker", "pytest"],
-      githubUrl: "https://github.com/nitin-code6/CiteFlow",
-      verifiedBadge: "Hybrid RAG • 80%+ Coverage"
+      verifiedBadge: "Bull Queue + Kafka",
+      featured: true,
+      image: { src: "/projects/codearena.webp", alt: "Chart of the CodeArena submission endpoint: latency fell from 4,748 ms to 176 ms, throughput rose from 0.2 to 56.4 requests per second" }
     },
     {
       id: "rentora",
@@ -161,7 +136,26 @@ export const portfolioData: PortfolioData = {
       tech: ["React 19", "Node.js", "Express 5", "MongoDB", "Redis", "Socket.IO", "Tailwind CSS", "Cloudinary"],
       liveUrl: "https://rentora231.netlify.app/",
       githubUrl: "https://github.com/nitin-code6/rentora",
-      verifiedBadge: "Socket.IO • Netlify Live"
+      verifiedBadge: "Socket.IO • Netlify Live",
+      featured: true,
+      image: { src: "/projects/rentora.webp", alt: "Rentora home page" }
+    },
+    {
+      id: "citeflow",
+      title: "CiteFlow",
+      role: "Multi-Tenant Hybrid RAG Engine",
+      category: "ai",
+      tagline: "Dense and BM25 search fused by rank, with every citation checked by an LLM judge.",
+      whyItMatters: "A RAG answer is only useful if its sources really support it, and most pipelines never check.",
+      measurableOutcome: "Verifies each [N] citation against its source text, and answers \"I don't know\" before generation when retrieval confidence falls below 0.35. CI enforces an 80% coverage gate.",
+      problem: "Vector search misses exact terms, keyword search misses meaning, and generators still answer when retrieval finds nothing relevant.",
+      architecture: "Document Ingestion (SHA-256 dedup) &rarr; Pluggable Chunking &rarr; Dense + BM25 Retrieval &rarr; Reciprocal Rank Fusion (k=60) &rarr; Reranker &rarr; Grounded Generation &rarr; LLM-as-Judge.",
+      solution: "Rank-based fusion avoids calibrating scores across two retrievers. Results are filtered by user before top-K selection for tenant isolation, and new document versions are fully indexed before an atomic swap.",
+      tech: ["Python", "FastAPI", "PostgreSQL", "BM25", "RRF", "OpenAI Embeddings", "Docker", "pytest"],
+      githubUrl: "https://github.com/nitin-code6/CiteFlow",
+      verifiedBadge: "Hybrid RAG • 80%+ Coverage",
+      featured: true,
+      image: { src: "/projects/citeflow.webp", alt: "CiteFlow pipeline: dense and BM25 search, rank fusion, a grounded answer, and an LLM judge that audits each citation" }
     },
     {
       id: "supportdesk",
@@ -177,7 +171,9 @@ export const portfolioData: PortfolioData = {
       tech: ["FastAPI", "Python", "React 18", "TypeScript", "Tailwind CSS", "Docker", "Gemini AI", "Groq API"],
       liveUrl: "https://supportdesk-frontend-ecgs.onrender.com/",
       githubUrl: "https://github.com/nitin-code6/SupportDesk",
-      verifiedBadge: "22 PyTests • Render Live"
+      verifiedBadge: "22 PyTests • Render Live",
+      featured: true,
+      image: { src: "/projects/supportdesk.webp", alt: "SupportDesk dashboard showing the team support queue" }
     },
     {
       id: "reelfinder",
@@ -193,7 +189,26 @@ export const portfolioData: PortfolioData = {
       tech: ["Python", "FastAPI", "React 19", "PostgreSQL", "SQLAlchemy", "Tailwind", "LLMs"],
       liveUrl: "https://reelfinder-frontend.onrender.com/",
       githubUrl: "https://github.com/nitin-code6/reelfinder-ai",
-      verifiedBadge: "86 Tests • Render Live"
+      verifiedBadge: "86 Tests • Render Live",
+      featured: true,
+      image: { src: "/projects/reelfinder.webp", alt: "ReelFinder AI ranking promotional moments from a screenplay" }
+    },
+    {
+      id: "autoapply",
+      title: "AutoApply",
+      role: "AI Job Search & Application Automation",
+      category: "ai",
+      tagline: "Scores jobs against your resume, fills Easy Apply forms, and tracks recruiter replies.",
+      whyItMatters: "Job seekers lose hours to listings that never fit and to retyping the same answers into every application form.",
+      measurableOutcome: "Scores every role 0–100 against multiple resumes, applies through the user's own Chrome session without storing LinkedIn credentials, and moves Kanban cards when a recruiter replies.",
+      problem: "Finding, filtering, applying, and following up happen in separate tools, with nothing linking a listing to its eventual reply.",
+      architecture: "Public Job Search &rarr; Rules Filter + Gemini Scorer &rarr; Per-User SQLite &rarr; Chrome MV3 Extension (Easy Apply) &rarr; Gmail Outreach & Reply Detection &rarr; Kanban Tracker.",
+      solution: "A FastAPI scheduler queues strong matches for a Manifest V3 extension that fills the forms. Unseen questions are asked once, in the app or over Telegram, then reused. Per-user API keys are encrypted and the database keeps rolling backups.",
+      tech: ["Python", "FastAPI", "Playwright", "Chrome MV3", "Gemini", "Gmail API", "SQLite", "Docker"],
+      githubUrl: "https://github.com/nitin-code6/AutoApply",
+      verifiedBadge: "Chrome MV3 • CI Tested",
+      featured: true,
+      image: { src: "/projects/autoapply.webp", alt: "AutoApply landing page with scored job matches" }
     },
     {
       id: "hirepilot-ai",

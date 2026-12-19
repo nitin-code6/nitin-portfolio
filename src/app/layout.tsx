@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+
 export const viewport: Viewport = {
-  themeColor: "#0d1424",
+  themeColor: "#151619",
   width: "device-width",
   initialScale: 1
 };
@@ -34,26 +38,17 @@ export const metadata: Metadata = {
   creator: "Nitin Kumar",
   openGraph: {
     title: "Nitin Kumar | Backend & System Design Engineer",
-    description: "I build high-concurrency backend architectures, scalable MERN applications, and distributed event-driven systems with Node.js, Express, Kafka, and Redis.",
+    description: "Backend and AI engineer at NIT Calicut. I cut CodeArena's submission latency from 4,748 ms to 176 ms, and build systems I can measure.",
     url: "https://nitincode.vercel.app",
     siteName: "Nitin Kumar Portfolio",
     locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/profile.png",
-        width: 800,
-        height: 800,
-        alt: "Nitin Kumar — Backend & System Design Engineer"
-      }
-    ]
+    type: "website"
   },
   twitter: {
     card: "summary_large_image",
     title: "Nitin Kumar | Backend & AI Systems Engineer",
-    description: "I build distributed backends and AI pipelines, from Kafka-powered code judges to a B+ tree database engine in C++.",
-    creator: "@Nitin_5432",
-    images: ["/profile.png"]
+    description: "Backend and AI engineer at NIT Calicut. I cut CodeArena's submission latency from 4,748 ms to 176 ms, and build systems I can measure.",
+    creator: "@Nitin_5432"
   },
   robots: {
     index: true,
@@ -67,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" style={{ scrollBehavior: 'smooth' }}>
+    <html lang="en" className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
       <body>
         {children}
       </body>

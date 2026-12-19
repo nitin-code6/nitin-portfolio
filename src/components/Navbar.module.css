@@ -3,8 +3,8 @@
   position: absolute;
   top: -100px;
   left: 1.5rem;
-  background: #67c1ee;
-  color: #080d1a;
+  background: #e8a33d;
+  color: #151619;
   padding: 0.6rem 1.2rem;
   font-weight: 700;
   border-radius: 8px;
@@ -23,7 +23,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #0c74b0 0%, #67c1ee 50%, #818cf8 100%);
+  background: linear-gradient(90deg, #e8a33d 0%, #e8a33d 50%, #e8a33d 100%);
   transform-origin: 0%;
   z-index: 1000;
 }
@@ -41,7 +41,7 @@
 
 .header.scrolled {
   padding: 0.75rem 0;
-  background: rgba(13, 20, 36, 0.88);
+  background: rgba(21, 22, 25, 0.88);
   backdrop-filter: blur(20px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
@@ -71,15 +71,15 @@
 
 @media (hover: hover) {
   .logo:hover {
-    background: rgba(14, 165, 233, 0.12);
-    border-color: rgba(103, 193, 238, 0.35);
-    box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+    background: rgba(232, 163, 61, 0.12);
+    border-color: rgba(232, 163, 61, 0.35);
+    box-shadow: 0 0 15px rgba(232, 163, 61, 0.2);
   }
 }
 
 .logoPrefix,
 .logoSuffix {
-  color: #67c1ee;
+  color: #e8a33d;
   font-weight: 600;
 }
 
@@ -104,7 +104,7 @@
 .navLink {
   font-size: 0.88rem;
   font-weight: 500;
-  color: #abb8ca;
+  color: #b7b5ae;
   position: relative;
   padding: 0.25rem 0.1rem;
   transition: color 0.2s ease;
@@ -127,16 +127,16 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #67c1ee;
+  background: #e8a33d;
   border-radius: 9999px;
-  box-shadow: 0 0 8px #67c1ee;
+  box-shadow: 0 0 8px #e8a33d;
 }
 
 .mobileToggle {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #cfd9e6;
+  color: #d8d6cf;
   width: 44px;
   height: 44px;
   border-radius: 10px;
@@ -154,7 +154,7 @@
   top: 100%;
   left: 0;
   width: 100%;
-  background: rgba(13, 20, 36, 0.98);
+  background: rgba(21, 22, 25, 0.98);
   backdrop-filter: blur(24px);
   padding: 1.5rem 2rem 2rem;
   display: flex;
@@ -167,14 +167,14 @@
 .mobileNavLink {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #cfd9e6;
+  color: #d8d6cf;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 @media (hover: hover) {
   .mobileNavLink:hover {
-    color: #67c1ee;
+    color: #e8a33d;
   }
 }
 

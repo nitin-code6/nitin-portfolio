@@ -1,287 +1,30 @@
-.skillsSection {
-  background: transparent;
-  position: relative;
-  overflow: hidden;
-  padding: 6rem 0;
+.row {
+  display: grid;
+  gap: 0.4rem 2.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
 }
 
-.header {
-  text-align: center;
-  margin-bottom: 2.75rem;
-  max-width: 750px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.header p {
-  color: #abb8ca;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  margin-top: 0.75rem;
-}
-
-/* Single-Row Circular Carousel Container */
-.carouselContainer {
-  position: relative;
-  width: 100vw;
-  left: 50%;
-  right: 50%;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  overflow: hidden;
-  padding: 1rem 0 1.5rem;
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 6%,
-    black 94%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 6%,
-    black 94%,
-    transparent 100%
-  );
-}
-
-.track {
-  display: flex;
-  gap: 1.5rem;
-  width: max-content;
-  animation: circularMove 90s linear infinite;
-  will-change: transform;
-}
-
-@media (hover: hover) {
-  .track:hover {
-    animation-play-state: paused;
-  }
-}
-
-.group {
-  display: flex;
-  gap: 1.5rem;
-}
-
-@keyframes circularMove {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-50% - 0.75rem));
-  }
-}
-
-/* Category Card: Compact, Fixed Width in Single Row */
-.categoryCard {
-  width: 290px;
-  flex-shrink: 0;
-  background: rgba(22, 32, 53, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 1.25rem 1.35rem;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex;
-  flex-direction: column;
-}
-
-@media (hover: hover) {
-  .categoryCard:hover {
-    border-color: rgba(103, 193, 238, 0.45);
-    box-shadow: 0 16px 36px -10px rgba(14, 165, 233, 0.25);
-    background: rgba(22, 32, 53, 0.9);
-  }
-}
-
-/* Active Exploration Card Highlight */
-.exploringCard {
-  border-color: rgba(103, 193, 238, 0.35);
-  background: linear-gradient(135deg, rgba(22, 32, 53, 0.8) 0%, rgba(13, 20, 36, 0.92) 100%);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(103, 193, 238, 0.2);
-}
-
-.cardHeaderRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-}
-
-.categoryTitle {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: -0.01em;
-}
-
-.exploringCardPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 9999px;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(103, 193, 238, 0.35);
-  font-size: 0.8rem;
+.name {
   font-weight: 600;
-  color: #67c1ee;
-  white-space: nowrap;
+  color: var(--text-muted);
 }
 
-.cardPulseDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #67c1ee;
-  box-shadow: 0 0 6px #67c1ee;
-  animation: pulseDot 2s infinite ease-in-out;
-}
-
-@keyframes pulseDot {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.4;
-    transform: scale(0.85);
-  }
-}
-
-.groupDesc {
-  font-size: 0.8rem;
-  color: #abb8ca;
-  margin-bottom: 0.85rem;
-  line-height: 1.4;
-}
-
-.skillTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.tag {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 0.38rem 0.75rem;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  color: #cfd9e6;
+.skills {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.2vw, 1.6rem);
   font-weight: 500;
-  transition: all 0.2s ease;
-  font-family: monospace;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
 }
 
-@media (hover: hover) {
-  .tag:hover {
-    background: rgba(14, 165, 233, 0.18);
-    border-color: #67c1ee;
-    color: #67c1ee;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
-  }
-}
-
-.highlightTag {
-  background: rgba(14, 165, 233, 0.15) !important;
-  border-color: rgba(103, 193, 238, 0.4) !important;
-  color: #67c1ee !important;
-  font-weight: 700 !important;
-}
-
-/* Micro-Interaction Hint */
-.hintRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  margin-top: 1.5rem;
-  font-size: 0.82rem;
-  color: #8d9db3;
-}
-
-.hintDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #67c1ee;
-  box-shadow: 0 0 8px #67c1ee;
-}
-
-/* Reduced Motion Support */
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-    overflow-x: auto;
-    width: 100%;
-    padding-bottom: 1rem;
-  }
-}
-
-.cardSlot,
-.copy {
-  flex-shrink: 0;
-}
-
-.hintTouch {
-  display: none;
-}
-
-/* Touch screens get a swipeable row instead of a moving strip */
-@media (max-width: 768px), (hover: none) {
-  .skillsSection {
-    padding: 3.5rem 0;
+@media (min-width: 860px) {
+  .row {
+    grid-template-columns: 17rem 1fr;
   }
 
-  .header {
-    margin-bottom: 1.25rem;
-  }
-
-  .carouselContainer {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 1.15rem;
-    scrollbar-width: none;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .track {
-    animation: none;
-    padding-inline: 1.15rem;
-  }
-
-  .group {
-    gap: 0.85rem;
-  }
-
-  .copy {
-    display: none;
-  }
-
-  .cardSlot {
-    scroll-snap-align: start;
-  }
-
-  .categoryCard {
-    width: min(290px, 78vw);
-  }
-
-  .hintRow {
-    margin-top: 0.5rem;
-  }
-
-  .hintMouse {
-    display: none;
-  }
-
-  .hintTouch {
-    display: inline;
+  .name {
+    padding-top: 0.45rem;
   }
 }

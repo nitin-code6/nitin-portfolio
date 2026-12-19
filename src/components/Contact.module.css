@@ -22,11 +22,11 @@
   gap: 0.45rem;
   padding: 0.35rem 0.95rem;
   border-radius: 9999px;
-  background: rgba(14, 165, 233, 0.1);
-  border: 1px solid rgba(14, 165, 233, 0.25);
+  background: rgba(232, 163, 61, 0.1);
+  border: 1px solid rgba(232, 163, 61, 0.25);
   font-size: 0.8rem;
   font-weight: 600;
-  color: #67c1ee;
+  color: #e8a33d;
   margin-bottom: 1rem;
   backdrop-filter: blur(8px);
 }
@@ -40,7 +40,7 @@
 }
 
 .subtitle {
-  color: #abb8ca;
+  color: #b7b5ae;
   font-size: 1.05rem;
   line-height: 1.6;
 }
@@ -49,8 +49,6 @@
 .grid {
   display: grid;
   gap: 2.5rem;
-  max-width: 1100px;
-  margin: 0 auto;
 }
 
 @media (min-width: 900px) {
@@ -63,12 +61,12 @@
 /* Info Column with 3D Depth */
 .infoCol {
   position: relative;
-  background: linear-gradient(135deg, rgba(22, 32, 53, 0.97) 0%, rgba(15, 23, 41, 0.98) 100%);
-  border: 1px solid rgba(103, 193, 238, 0.22);
+  background: linear-gradient(135deg, rgba(33, 34, 38, 0.97) 0%, rgba(27, 28, 31, 0.98) 100%);
+  border: 1px solid rgba(232, 163, 61, 0.22);
   border-radius: 24px;
   padding: 2.25rem;
   backdrop-filter: blur(20px);
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(14, 165, 233, 0.08);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(232, 163, 61, 0.08);
   display: flex;
   flex-direction: column;
   transform-style: preserve-3d;
@@ -78,8 +76,8 @@
 
 @media (hover: hover) {
   .infoCol:hover {
-    border-color: rgba(103, 193, 238, 0.45);
-    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.18);
+    border-color: rgba(232, 163, 61, 0.45);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(232, 163, 61, 0.18);
   }
 }
 
@@ -94,7 +92,7 @@
   gap: 0.45rem;
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
-  background: rgba(22, 32, 53, 0.95);
+  background: rgba(33, 34, 38, 0.95);
   border: 1px solid rgba(16, 185, 129, 0.4);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
   font-size: 0.8rem;
@@ -127,7 +125,7 @@
 }
 
 .infoText {
-  color: #abb8ca;
+  color: #b7b5ae;
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 2rem;
@@ -145,7 +143,7 @@
   align-items: center;
   gap: 1rem;
   padding: 0.85rem 1.15rem;
-  background: rgba(13, 20, 36, 0.65);
+  background: rgba(21, 22, 25, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   transition: all 0.2s ease;
@@ -153,8 +151,8 @@
 
 @media (hover: hover) {
   .contactItem:hover {
-    background: rgba(14, 165, 233, 0.08);
-    border-color: rgba(103, 193, 238, 0.3);
+    background: rgba(232, 163, 61, 0.08);
+    border-color: rgba(232, 163, 61, 0.3);
   }
 }
 
@@ -162,9 +160,9 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(14, 165, 233, 0.25);
-  color: #67c1ee;
+  background: rgba(232, 163, 61, 0.12);
+  border: 1px solid rgba(232, 163, 61, 0.25);
+  color: #e8a33d;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -182,19 +180,19 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #8d9db3;
+  color: #9b9992;
 }
 
 .itemVal {
   font-size: 0.92rem;
   font-weight: 600;
-  color: #f1f5f9;
+  color: #f1f0ec;
   transition: color 0.2s ease;
 }
 
 @media (hover: hover) {
   a.itemVal:hover {
-    color: #67c1ee;
+    color: #e8a33d;
   }
 }
 
@@ -208,7 +206,7 @@
   display: block;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #abb8ca;
+  color: #b7b5ae;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.75rem;
@@ -228,15 +226,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #abb8ca;
+  color: #b7b5ae;
   transition: all 0.25s ease;
 }
 
 @media (hover: hover) {
   .socialBtn:hover {
-    background: rgba(14, 165, 233, 0.15);
-    border-color: rgba(14, 165, 233, 0.4);
-    color: #67c1ee;
+    background: rgba(232, 163, 61, 0.15);
+    border-color: rgba(232, 163, 61, 0.4);
+    color: #e8a33d;
     transform: translateY(-2px);
   }
 }
@@ -244,19 +242,19 @@
 /* Form Column with 3D Depth */
 .formCol {
   position: relative;
-  background: linear-gradient(135deg, rgba(22, 32, 53, 0.97) 0%, rgba(15, 23, 41, 0.98) 100%);
-  border: 1px solid rgba(103, 193, 238, 0.22);
+  background: linear-gradient(135deg, rgba(33, 34, 38, 0.97) 0%, rgba(27, 28, 31, 0.98) 100%);
+  border: 1px solid rgba(232, 163, 61, 0.22);
   border-radius: 24px;
   padding: 2.25rem;
   backdrop-filter: blur(20px);
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(14, 165, 233, 0.08);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(232, 163, 61, 0.08);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 @media (hover: hover) {
   .formCol:hover {
-    border-color: rgba(103, 193, 238, 0.45);
-    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.18);
+    border-color: rgba(232, 163, 61, 0.45);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(232, 163, 61, 0.18);
   }
 }
 
@@ -286,17 +284,17 @@
 .label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #cfd9e6;
+  color: #d8d6cf;
 }
 
 .input,
 .textarea {
   width: 100%;
   padding: 0.75rem 1rem;
-  background: rgba(13, 20, 36, 0.7);
+  background: rgba(21, 22, 25, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
-  color: #f8fafc;
+  color: #f5f4f0;
   font-size: 0.92rem;
   font-family: inherit;
   transition: all 0.2s ease;
@@ -305,9 +303,9 @@
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #67c1ee;
-  box-shadow: 0 0 15px rgba(103, 193, 238, 0.25);
-  background: rgba(13, 20, 36, 0.9);
+  border-color: #e8a33d;
+  box-shadow: 0 0 15px rgba(232, 163, 61, 0.25);
+  background: rgba(21, 22, 25, 0.9);
 }
 
 .textarea {
@@ -329,18 +327,18 @@
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
-  background: #0c74b0;
-  border: 1px solid rgba(103, 193, 238, 0.3);
+  background: #e8a33d;
+  border: 1px solid rgba(232, 163, 61, 0.3);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.15);
   border-radius: 10px;
-  color: #fff;
+  color: #1b1406;
   transition: all 0.2s ease;
 }
 
 @media (hover: hover) {
   .submitBtn:hover {
-    background: #0369a1;
-    border-color: rgba(103, 193, 238, 0.5);
+    background: #f2b555;
+    border-color: rgba(232, 163, 61, 0.5);
     transform: translateY(-1px);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
   }
@@ -406,4 +404,10 @@
     width: 46px;
     height: 46px;
   }
+}
+
+a.itemVal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
 }

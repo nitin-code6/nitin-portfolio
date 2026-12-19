@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(13, 20, 36, 0.78);
+  background: rgba(21, 22, 25, 0.78);
   backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
@@ -14,10 +14,10 @@
   position: relative;
   width: 100%;
   max-width: 560px;
-  background: linear-gradient(135deg, rgba(22, 32, 53, 0.95) 0%, rgba(13, 20, 36, 0.98) 100%);
-  border: 1px solid rgba(103, 193, 238, 0.28);
+  background: linear-gradient(135deg, rgba(33, 34, 38, 0.95) 0%, rgba(21, 22, 25, 0.98) 100%);
+  border: 1px solid rgba(232, 163, 61, 0.28);
   border-radius: 20px;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(14, 165, 233, 0.12);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 40px rgba(232, 163, 61, 0.12);
   padding: 1.75rem;
   overflow: hidden;
 }
@@ -34,8 +34,8 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(103, 193, 238, 0.3);
+  background: rgba(232, 163, 61, 0.12);
+  border: 1px solid rgba(232, 163, 61, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -43,7 +43,7 @@
 }
 
 .headerIcon {
-  color: #67c1ee;
+  color: #e8a33d;
 }
 
 .headerText {
@@ -53,14 +53,14 @@
 .title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #f5f4f0;
   letter-spacing: -0.02em;
   margin-bottom: 0.25rem;
 }
 
 .subtitle {
   font-size: 0.85rem;
-  color: #abb8ca;
+  color: #b7b5ae;
 }
 
 .closeBtn {
@@ -72,7 +72,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #abb8ca;
+  color: #b7b5ae;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -80,7 +80,7 @@
 @media (hover: hover) {
   .closeBtn:hover {
     background: rgba(255, 255, 255, 0.12);
-    color: #f8fafc;
+    color: #f5f4f0;
   }
 }
 
@@ -92,7 +92,7 @@
 }
 
 .optionCard {
-  background: rgba(22, 32, 53, 0.65);
+  background: rgba(33, 34, 38, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
   padding: 1.25rem;
@@ -104,8 +104,8 @@
 
 @media (hover: hover) {
   .optionCard:hover {
-    border-color: rgba(103, 193, 238, 0.35);
-    background: rgba(22, 32, 53, 0.85);
+    border-color: rgba(232, 163, 61, 0.35);
+    background: rgba(33, 34, 38, 0.85);
     box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
   }
 }
@@ -129,7 +129,7 @@
 }
 
 .sdeIcon {
-  color: #67c1ee;
+  color: #e8a33d;
 }
 
 .analyticsIcon {
@@ -151,15 +151,15 @@
 .roleTitle {
   font-size: 0.98rem;
   font-weight: 700;
-  color: #f1f5f9;
+  color: #f1f0ec;
 }
 
 .roleBadgeSde {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #67c1ee;
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(103, 193, 238, 0.3);
+  color: #e8a33d;
+  background: rgba(232, 163, 61, 0.12);
+  border: 1px solid rgba(232, 163, 61, 0.3);
   padding: 0.12rem 0.5rem;
   border-radius: 6px;
 }
@@ -176,7 +176,7 @@
 
 .roleDesc {
   font-size: 0.82rem;
-  color: #abb8ca;
+  color: #b7b5ae;
   line-height: 1.5;
 }
 
@@ -198,7 +198,7 @@
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cfd9e6;
+  color: #d8d6cf;
   font-size: 0.82rem;
   font-weight: 600;
   transition: all 0.2s ease;
@@ -219,9 +219,9 @@
   gap: 0.45rem;
   padding: 0.55rem 1rem;
   border-radius: 8px;
-  background: #0c74b0;
-  border: 1px solid rgba(103, 193, 238, 0.4);
-  color: #fff;
+  background: #e8a33d;
+  border: 1px solid rgba(232, 163, 61, 0.4);
+  color: #1b1406;
   font-size: 0.82rem;
   font-weight: 600;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
@@ -230,8 +230,8 @@
 
 @media (hover: hover) {
   .downloadBtn:hover {
-    background: #0369a1;
-    border-color: rgba(103, 193, 238, 0.6);
+    background: #f2b555;
+    border-color: rgba(232, 163, 61, 0.6);
     transform: translateY(-1px);
   }
 }
@@ -241,5 +241,5 @@
   margin-top: 1.25rem;
   text-align: center;
   font-size: 0.8rem;
-  color: #8d9db3;
+  color: #9b9992;
 }

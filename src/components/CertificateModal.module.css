@@ -5,15 +5,15 @@
   max-width: none;
   max-height: 94vh;
   overflow: auto;
-  color: #f8fafc;
-  background: linear-gradient(135deg, rgb(15, 23, 42) 0%, rgb(2, 6, 23) 100%);
+  color: #f5f4f0;
+  background: linear-gradient(135deg, #202125 0%, #17181b 100%);
   border: 1px solid rgba(245, 158, 11, 0.38);
   border-radius: 18px;
   box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
 }
 
 .dialog::backdrop {
-  background: rgba(13, 20, 36, 0.8);
+  background: rgba(21, 22, 25, 0.8);
   backdrop-filter: blur(10px);
 }
 
@@ -37,7 +37,7 @@
 
 .issuer {
   font-size: 0.82rem;
-  color: #abb8ca;
+  color: #b7b5ae;
 }
 
 .closeBtn {
@@ -47,7 +47,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #cfd9e6;
+  color: #d8d6cf;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 10px;
@@ -75,7 +75,7 @@
   margin-top: 1rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: #67c1ee;
+  color: #e8a33d;
 }
 
 @media (hover: hover) {

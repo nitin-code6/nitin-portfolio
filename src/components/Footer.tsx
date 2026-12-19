@@ -27,9 +27,9 @@ export default function Footer() {
             <Link href="/" className={styles.brandTitle}>
               Nitin Kumar
             </Link>
-            <p className={styles.roleSubtitle}>Backend &amp; System Design Engineer</p>
+            <p className={styles.roleSubtitle}>Backend and AI engineer</p>
             <p className={styles.statement}>
-              Focused on high-concurrency event-driven backends, Kafka pipelines, and scalable distributed architectures.
+              Queues, event pipelines, and AI systems that keep working when parts of them fail.
             </p>
           </div>
 
@@ -42,6 +42,7 @@ export default function Footer() {
                 <Link href="#system-design" className={styles.linkItem}>System Design</Link>
                 <Link href="#skills" className={styles.linkItem}>Skills</Link>
                 <Link href="#about" className={styles.linkItem}>About</Link>
+                <Link href="#experience" className={styles.linkItem}>Experience</Link>
                 <Link href="#contact" className={styles.linkItem}>Contact</Link>
               </nav>
             </div>

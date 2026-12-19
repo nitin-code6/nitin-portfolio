@@ -8,7 +8,7 @@ import styles from './Navbar.module.css';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('projects');
+  const [activeSection, setActiveSection] = useState('');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const { scrollYProgress } = useScroll();
@@ -18,7 +18,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 40);
 
       // Simple, robust scroll-spy
-      const sections = ['projects', 'system-design', 'skills', 'about', 'contact'];
+      const sections = ['projects', 'system-design', 'skills', 'about', 'experience', 'contact'];
       const scrollPos = window.scrollY + 200;
 
       for (const section of sections) {
@@ -43,6 +43,7 @@ export default function Navbar() {
     { name: 'System Design', href: '#system-design', id: 'system-design' },
     { name: 'Skills', href: '#skills', id: 'skills' },
     { name: 'About', href: '#about', id: 'about' },
+    { name: 'Experience', href: '#experience', id: 'experience' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
@@ -77,7 +78,7 @@ export default function Navbar() {
                   key={link.name} 
                   href={link.href} 
                   className={`${styles.navLink} ${isActive ? styles.navActive : ''}`}
-                  aria-current={isActive ? 'page' : undefined}
+                  aria-current={isActive ? 'location' : undefined}
                 >
                   {link.name}
                   {isActive && (

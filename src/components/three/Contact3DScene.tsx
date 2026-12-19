@@ -96,7 +96,7 @@ function NetworkGlobe() {
       <mesh ref={outerSphereRef}>
         <icosahedronGeometry args={[2.05, 2]} />
         <meshBasicMaterial
-          color="#0284c7"
+          color="#8a6a35"
           wireframe
           transparent
           opacity={0.09}
@@ -107,9 +107,9 @@ function NetworkGlobe() {
       <mesh>
         <sphereGeometry args={[1.7, 24, 24]} />
         <meshStandardMaterial
-          color="#030712"
-          emissive="#0284c7"
-          emissiveIntensity={0.15}
+          color="#17181b"
+          emissive="#8a6a35"
+          emissiveIntensity={0.08}
           roughness={0.8}
           metalness={0.2}
           transparent
@@ -123,8 +123,8 @@ function NetworkGlobe() {
           <mesh key={`b-${i}`} position={pos}>
             <sphereGeometry args={[0.045, 12, 12]} />
             <meshStandardMaterial
-              color="#38bdf8"
-              emissive="#0ea5e9"
+              color="#e8a33d"
+              emissive="#c98523"
               emissiveIntensity={1.3}
               roughness={0.1}
               metalness={0.9}
@@ -135,7 +135,7 @@ function NetworkGlobe() {
 
       {/* Dynamic Signal Connection Pathways */}
       <lineSegments geometry={connectionLines}>
-        <lineBasicMaterial color="#38bdf8" transparent opacity={0.12} depthWrite={false} />
+        <lineBasicMaterial color="#e8a33d" transparent opacity={0.12} depthWrite={false} />
       </lineSegments>
 
       {/* Floating Constellation Dust */}
@@ -148,7 +148,7 @@ function NetworkGlobe() {
         </bufferGeometry>
         <pointsMaterial
           size={0.028}
-          color="#818cf8"
+          color="#b9b6ad"
           transparent
           opacity={0.6}
           blending={THREE.AdditiveBlending}
@@ -181,9 +181,9 @@ export default function Contact3DScene() {
       >
         <ambientLight intensity={0.4} />
         <directionalLight position={[4, 5, 4]} intensity={0.9} color="#ffffff" />
-        <pointLight position={[-3, -2, -2]} intensity={0.8} color="#0ea5e9" />
-        <pointLight position={[3, 2, 2]} intensity={0.9} color="#6366f1" />
-        <fog attach="fog" args={['#050814', 3.2, 7.0]} />
+        <pointLight position={[-3, -2, -2]} intensity={0.8} color="#c98523" />
+        <pointLight position={[3, 2, 2]} intensity={0.9} color="#b9b6ad" />
+        <fog attach="fog" args={['#151619', 3.2, 7.0]} />
 
         {/* Positioned centrally with high depth */}
         <group position={[0, -0.1, -0.3]}>
