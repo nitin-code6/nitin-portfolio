@@ -1,7 +1,8 @@
 'use client';
 import { useState, FormEvent, ChangeEvent } from 'react';
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import styles from './Contact.module.css';
 
 export default function Contact() {
@@ -58,7 +59,7 @@ export default function Contact() {
           <div className={styles.socials}>
             <a href="https://github.com/nitin-code6" target="_blank" rel="noopener noreferrer"><FaGithub size={18} /> GitHub</a>
             <a href="https://www.linkedin.com/in/nitbit07/" target="_blank" rel="noopener noreferrer"><FaLinkedin size={18} /> LinkedIn</a>
-            <a href="https://x.com/Nitin_5432" target="_blank" rel="noopener noreferrer"><FaTwitter size={18} /> X</a>
+            <a href="https://x.com/Nitin_5432" target="_blank" rel="noopener noreferrer"><FaXTwitter size={18} /> X</a>
           </div>
         </div>
 

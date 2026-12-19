@@ -6,14 +6,14 @@
   max-height: 94vh;
   overflow: auto;
   color: var(--foreground);
-  background: linear-gradient(135deg, #202125 0%, #17181b 100%);
-  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: var(--surface);
+  border: 1px solid rgba(31, 79, 224, 0.38);
   border-radius: var(--radius-md);
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 25px 60px -15px rgba(11, 27, 51, 0.22);
 }
 
 .dialog::backdrop {
-  background: rgba(21, 22, 25, 0.8);
+  background: rgba(11, 27, 51, 0.6);
   backdrop-filter: blur(10px);
 }
 
@@ -48,8 +48,8 @@
   align-items: center;
   justify-content: center;
   color: var(--text-soft);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
@@ -57,7 +57,7 @@
 @media (hover: hover) {
   .closeBtn:hover {
     color: var(--foreground);
-    background: rgba(255, 255, 255, 0.14);
+    background: var(--surface-raised);
   }
 }
 

@@ -6,14 +6,14 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-disp
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 
 export const viewport: Viewport = {
-  themeColor: "#151619",
+  themeColor: "#dbe6fa",
   width: "device-width",
   initialScale: 1
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nitincode.vercel.app"),
-  title: "Nitin Kumar | Backend & AI Systems Engineer",
+  title: "Nitin Kumar | Backend & AI Engineer",
   description: "Portfolio of Nitin Kumar, an engineering student at NIT Calicut building distributed backends and AI pipelines, from a queue-backed code judge to RAG that checks its own citations.",
   keywords: [
     "Nitin Kumar",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Nitin Kumar", url: "https://github.com/nitin-code6" }],
   creator: "Nitin Kumar",
   openGraph: {
-    title: "Nitin Kumar | Backend & System Design Engineer",
+    title: "Nitin Kumar | Backend & AI Engineer",
     description: "Backend and AI engineer at NIT Calicut. I cut CodeArena's submission latency from 4,748 ms to 176 ms, and build systems I can measure.",
     url: "https://nitincode.vercel.app",
     siteName: "Nitin Kumar Portfolio",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nitin Kumar | Backend & AI Systems Engineer",
+    title: "Nitin Kumar | Backend & AI Engineer",
     description: "Backend and AI engineer at NIT Calicut. I cut CodeArena's submission latency from 4,748 ms to 176 ms, and build systems I can measure.",
     creator: "@Nitin_5432"
   },

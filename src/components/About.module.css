@@ -22,7 +22,12 @@
   margin-top: 1rem;
 }
 
-/* A real sequence, so it reads as a line with stops */
+.photos {
+  display: flex;
+  justify-content: center;
+}
+
+/* A real sequence, so it reads as a line with stops: downwards on phones, across on wider screens */
 .steps {
   list-style: none;
   border-left: 2px solid var(--line);
@@ -30,7 +35,7 @@
 
 .steps li {
   position: relative;
-  padding: 0 0 2rem 1.75rem;
+  padding: 0 0 1.75rem 1.75rem;
 }
 
 .steps li:last-child {
@@ -41,10 +46,10 @@
   content: '';
   position: absolute;
   top: 0.4rem;
-  left: -7px;
-  width: 12px;
-  height: 12px;
-  background: var(--background);
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  background: var(--surface-raised);
   border: 2px solid var(--text-faint);
   border-radius: var(--radius-full);
 }
@@ -61,52 +66,33 @@
 
 .steps p {
   margin-top: 0.3rem;
-  font-size: var(--text-base);
   color: var(--text-muted);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 700px) {
   .grid {
-    grid-template-columns: 1.2fr 1fr;
-    gap: 5rem;
-  }
-
-  .steps {
-    margin-top: 0.75rem;
-  }
-}
-
-.side {
-  display: grid;
-  gap: 2.5rem;
-}
-
-/* Same brass frame as the one on the desk */
-.photoWrap {
-  width: min(60vw, 16rem);
-}
-
-.photo {
-  overflow: hidden;
-  border: 0.5rem solid #b98a45;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 2rem 3rem -1.5rem #000;
-}
-
-.photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (min-width: 600px) {
-  .side {
-    grid-template-columns: auto 1fr;
-    align-items: start;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
     gap: 3rem;
   }
 
-  .photoWrap {
-    width: clamp(10rem, 18vw, 16rem);
+  .steps {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+    border-left: 0;
+  }
+
+  .steps li,
+  .steps li:last-child {
+    padding: 1.75rem 0 0;
+    border-top: 2px solid var(--line);
+  }
+
+  .steps li::before {
+    top: -8px;
+    left: 0;
   }
 }

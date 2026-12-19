@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { RoundedBox, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { photos } from '@/data/photos';
 import { portfolioData } from '@/data/portfolioData';
 
 const AMBER = '#e8a33d';
@@ -31,13 +32,13 @@ function makeCanvas(width: number, height: number, draw: (ctx: CanvasRenderingCo
 // Long, slightly wavy grain lines over a warm base
 function woodTexture() {
   return makeCanvas(1024, 512, (ctx) => {
-    ctx.fillStyle = '#6a5240';
+    ctx.fillStyle = '#c69a6b';
     ctx.fillRect(0, 0, 1024, 512);
     for (let i = 0; i < 190; i++) {
       const y = (i * 137.5) % 512;
       const shade = (i * 53) % 100;
       ctx.strokeStyle =
-        shade > 50 ? `rgba(38, 20, 9, ${0.08 + shade / 700})` : `rgba(205, 172, 138, ${0.05 + shade / 900})`;
+        shade > 50 ? `rgba(110, 68, 34, ${0.08 + shade / 700})` : `rgba(240, 208, 168, ${0.05 + shade / 900})`;
       ctx.lineWidth = 0.6 + (i % 5) * 0.55;
       ctx.beginPath();
       for (let x = 0; x <= 1024; x += 32) {
@@ -131,24 +132,48 @@ export function Keyboard() {
   );
 }
 
-export function PhotoFrame() {
-  const photo = useTexture(sized('/profile.png', 640));
+const PHOTO_SECONDS = 5;
+
+// Every few seconds the frame spins once, and the photo changes while its back is turned
+export function PhotoFrame({ animate }: { animate: boolean }) {
+  const textures = useTexture(photos.map((p) => sized(p.src, 640)));
+  const [index, setIndex] = useState(0);
+  const spinner = useRef<THREE.Group>(null);
+  const spin = useRef({ waited: 0, progress: 0, swapped: false });
+
+  useFrame((_, delta) => {
+    if (!animate || !spinner.current) return;
+    const s = spin.current;
+    const step = Math.min(delta, 0.05);
+    s.waited += step;
+    if (s.waited < PHOTO_SECONDS) return;
+    s.progress = Math.min(1, s.progress + step / 1.3);
+    if (!s.swapped && s.progress >= 0.5) {
+      s.swapped = true;
+      setIndex((i) => (i + 1) % photos.length);
+    }
+    spinner.current.rotation.y = THREE.MathUtils.smootherstep(s.progress, 0, 1) * Math.PI * 2;
+    if (s.progress === 1) spin.current = { waited: 0, progress: 0, swapped: false };
+  });
+
   return (
     <group position={[-3.15, 0, 0.35]} rotation={[0, 0.36, 0]}>
-      <group position={[0, 0.96, 0]} rotation={[-0.12, 0, 0]}>
-        <RoundedBox args={[1.5, 1.86, 0.1]} radius={0.04} castShadow>
-          <meshStandardMaterial color="#c9954a" metalness={0.75} roughness={0.3} />
-        </RoundedBox>
-        <mesh position={[0, 0, 0.052]}>
-          <planeGeometry args={[1.32, 1.652]} />
-          <meshStandardMaterial
-            map={photo}
-            roughness={0.45}
-            emissive="#ffffff"
-            emissiveMap={photo}
-            emissiveIntensity={0.28}
-          />
-        </mesh>
+      <group ref={spinner}>
+        <group position={[0, 0.96, 0]} rotation={[-0.12, 0, 0]}>
+          <RoundedBox args={[1.5, 1.86, 0.1]} radius={0.04} castShadow>
+            <meshStandardMaterial color="#c9954a" metalness={0.75} roughness={0.3} />
+          </RoundedBox>
+          <mesh position={[0, 0, 0.052]}>
+            <planeGeometry args={[1.32, 1.652]} />
+            <meshStandardMaterial
+              map={textures[index]}
+              roughness={0.45}
+              emissive="#ffffff"
+              emissiveMap={textures[index]}
+              emissiveIntensity={0.28}
+            />
+          </mesh>
+        </group>
       </group>
     </group>
   );
@@ -193,12 +218,12 @@ export function ServerRack({ animate }: { animate: boolean }) {
   return (
     <group position={[3.2, 0, -0.6]} rotation={[0, -0.26, 0]}>
       <RoundedBox args={[1.5, 2.95, 1.4]} radius={0.06} position={[0, 1.475, 0]} castShadow receiveShadow>
-        <meshStandardMaterial color="#4a4d55" metalness={0.55} roughness={0.42} />
+        <meshStandardMaterial color="#33415e" metalness={0.5} roughness={0.42} />
       </RoundedBox>
       {Array.from({ length: BLADES }, (_, i) => (
         <group key={i} position={[0, 0.4 + i * 0.42, 0.7]}>
           <RoundedBox args={[1.32, 0.34, 0.05]} radius={0.02} castShadow>
-            <meshStandardMaterial color="#70747e" metalness={0.6} roughness={0.36} />
+            <meshStandardMaterial color="#7183a6" metalness={0.5} roughness={0.36} />
           </RoundedBox>
           <mesh position={[0.43, 0, 0.03]}>
             <boxGeometry args={[0.3, 0.2, 0.02]} />
@@ -413,10 +438,10 @@ export function Room() {
         <meshStandardMaterial map={wood} roughness={0.48} metalness={0.05} />
       </RoundedBox>
       <RoundedBox args={[9.4, 5.5, 0.2]} radius={0.07} position={[0, 2.45, -2.05]} receiveShadow>
-        <meshStandardMaterial color="#48453f" roughness={0.92} />
+        <meshStandardMaterial color="#4a72cf" roughness={0.92} />
       </RoundedBox>
       <RoundedBox args={[3.6, 0.02, 1.4]} radius={0.01} position={[-0.1, 0.01, 0.95]} receiveShadow>
-        <meshStandardMaterial color="#26272c" roughness={0.95} />
+        <meshStandardMaterial color="#1c2f57" roughness={0.95} />
       </RoundedBox>
     </group>
   );

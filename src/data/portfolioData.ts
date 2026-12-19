@@ -16,6 +16,8 @@ export interface ProjectItem {
   /** Shown on the 3D stage, in data order. Everything else goes in the compact list. */
   featured?: boolean;
   image?: { src: string; alt: string };
+  /** Unfinished, or the code isn't public yet. Labelled in the list and shown last. */
+  inProgress?: boolean;
 }
 
 export interface SkillGroup {
@@ -120,7 +122,7 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/nitin-code6/codearena",
       verifiedBadge: "Bull Queue + Kafka",
       featured: true,
-      image: { src: "/projects/codearena.webp", alt: "Chart of the CodeArena submission endpoint: latency fell from 4,748 ms to 176 ms, throughput rose from 0.2 to 56.4 requests per second" }
+      image: { src: "/projects/codearena-light.webp", alt: "Chart of the CodeArena submission endpoint: latency fell from 4,748 ms to 176 ms, throughput rose from 0.2 to 56.4 requests per second" }
     },
     {
       id: "rentora",
@@ -155,7 +157,7 @@ export const portfolioData: PortfolioData = {
       githubUrl: "https://github.com/nitin-code6/CiteFlow",
       verifiedBadge: "Hybrid RAG • 80%+ Coverage",
       featured: true,
-      image: { src: "/projects/citeflow.webp", alt: "CiteFlow pipeline: dense and BM25 search, rank fusion, a grounded answer, and an LLM judge that audits each citation" }
+      image: { src: "/projects/citeflow-light.webp", alt: "CiteFlow pipeline: dense and BM25 search, rank fusion, a grounded answer, and an LLM judge that audits each citation" }
     },
     {
       id: "supportdesk",
@@ -351,15 +353,16 @@ export const portfolioData: PortfolioData = {
       title: "NovaDB Engine",
       role: "Relational Storage Engine in C++",
       category: "systems",
-      tagline: "From-scratch disk-backed database engine with B+ tree indexing and 4KB paging.",
+      tagline: "Relational storage engine in C++, with B+ tree indexing over paged files. Code not on GitHub yet.",
       whyItMatters: "Understanding memory-to-disk hierarchies, cache eviction, and logarithmic tree balancing is the foundation of high-performance database engineering.",
-      measurableOutcome: "Implements logarithmic key lookups O(log_B N), buffer pool LRU paging, and atomic 4KB sector-aligned binary block storage from first principles.",
+      measurableOutcome: "In progress. The design covers a B+ tree index, a buffer pool, and block-level storage; the code is not public yet.",
       problem: "In-memory maps do not survive process crashes, and naive file appending causes unindexed O(N) scan bottlenecks on disk.",
       architecture: "Key Evaluator &rarr; Templated B+ Tree Index Layer (Node Split / Merge) &rarr; Buffer Pool Manager (LRU Page Frames) &rarr; Block-Level Disk Storage Manager (4KB Paged Files).",
       solution: "Engineered a layered C++ architecture with frame pinning to prevent eviction of active traversal paths and disk-backed B+ tree index pages for efficient range queries.",
       tech: ["C++20", "B+ Tree", "Buffer Pool", "Disk Storage", "Systems Programming"],
       githubUrl: "https://github.com/nitin-code6/novadb-engine",
-      verifiedBadge: "C++ B+ Tree"
+      verifiedBadge: "C++ B+ Tree",
+      inProgress: true
     },
     {
       id: "cpulab",
@@ -404,22 +407,24 @@ export const portfolioData: PortfolioData = {
       solution: "Built courses, lessons, progress tracking, and admin routes first, with development and production Docker Compose files, so the MCP layer can reuse the same API and permissions.",
       tech: ["React", "Node.js", "Express", "PostgreSQL", "Prisma", "Docker", "JWT Auth"],
       githubUrl: "https://github.com/nitin-code6/LearnFlow-MCP",
-      verifiedBadge: "In Progress • Docker"
+      verifiedBadge: "In Progress • Docker",
+      inProgress: true
     },
     {
       id: "doculens",
       title: "DocuLens",
       role: "AI Document Intelligence & RAG Analyzer",
       category: "ai",
-      tagline: "High-accuracy document ingestion and question-answering system using vector search.",
+      tagline: "Question answering over documents using embeddings and vector search. Code not on GitHub yet.",
       whyItMatters: "Parsing complex PDF layouts, tables, and dense documentation requires reliable OCR and semantic chunking to avoid information loss.",
-      measurableOutcome: "Delivers sub-second semantic retrieval across multi-page technical documents with precise contextual citations.",
+      measurableOutcome: "In progress. The plan covers document ingestion, semantic search, and answers grounded in the source; the code is not public yet.",
       problem: "Keyword-based search fails on complex technical questions that require conceptual synthesis across disparate pages.",
       architecture: "PDF Parser &rarr; Hierarchical Text Chunking &rarr; Vector Embeddings Store &rarr; Top-K Similarity Search &rarr; Contextual LLM Response.",
       solution: "Engineered a semantic RAG analyzer with overlap-aware chunking and cosine similarity retrieval for deep document QA.",
       tech: ["Python", "RAG", "Embeddings", "Vector DB", "LLMs", "LangChain"],
       githubUrl: "https://github.com/nitin-code6/DocuLens",
-      verifiedBadge: "RAG Analyzer"
+      verifiedBadge: "RAG Analyzer",
+      inProgress: true
     },
     {
       id: "parkinglot-lld",
@@ -441,42 +446,44 @@ export const portfolioData: PortfolioData = {
       title: "FoodCart LLD",
       role: "Scalable Food Delivery Architecture in C++",
       category: "systems",
-      tagline: "Low-level design of an order dispatch and restaurant cart engine using Strategy & Factory patterns.",
+      tagline: "Low-level design of a food delivery system in C++. Code not on GitHub yet.",
       whyItMatters: "Handling complex order states, cart modifications, and dynamic delivery dispatch requires clean architectural decoupling.",
-      measurableOutcome: "Supports instant and scheduled delivery workflows, polymorphic cart discounts, and restaurant discovery through modular interfaces.",
+      measurableOutcome: "In progress. The design uses Strategy, Factory, and Singleton patterns for instant and scheduled orders; the code is not public yet.",
       problem: "Coupling order management with delivery scheduling leads to fragile code that cannot adapt to new payment or dispatch strategies.",
       architecture: "Restaurant Catalog &rarr; Cart State Machine &rarr; Pricing Strategy Engine &rarr; Order Dispatch Factory &rarr; Modular Notification Layer.",
       solution: "Implemented a layered LLD system in modern C++ utilizing clean abstractions, RAII, and object-oriented design patterns.",
       tech: ["C++", "STL", "Design Patterns", "Factory Pattern", "Strategy Pattern", "Systems LLD"],
       githubUrl: "https://github.com/nitin-code6/foodcart-lld",
-      verifiedBadge: "C++ LLD • Strategy Pattern"
+      verifiedBadge: "C++ LLD • Strategy Pattern",
+      inProgress: true
     },
     {
       id: "algocore",
       title: "AlgoCore",
       role: "Modular Data Structures & Algorithms Engine in C++",
       category: "systems",
-      tagline: "High-performance implementations of core data structures and algorithmic paradigms with interactive CLI.",
+      tagline: "C++ data structures library. Linked lists and an LRU cache so far.",
       whyItMatters: "Writing clean, tested, pointer-safe implementations of trees, graphs, and dynamic programming algorithms builds fundamental systems intuition.",
-      measurableOutcome: "700+ problems benchmarked; modular CLI for step-by-step algorithmic visualization and performance profiling.",
+      measurableOutcome: "In progress. Singly and doubly linked lists and an LRU cache are implemented so far.",
       problem: "Standard algorithm libraries hide internal memory mechanics and execution trade-offs from engineers.",
       architecture: "Core Data Structures (Trie, Segment Tree, Disjoint Set) &rarr; Graph Algorithms (Dijkstra, Tarjan) &rarr; Interactive Execution CLI.",
       solution: "Built a structured C++ engine featuring templated data structures, comprehensive edge-case handling, and runtime telemetry.",
       tech: ["C++20", "Data Structures", "Graph Algorithms", "Dynamic Programming", "CLI", "Systems"],
       githubUrl: "https://github.com/nitin-code6/AlgoCore",
-      verifiedBadge: "700+ DSA • C++20"
+      verifiedBadge: "700+ DSA • C++20",
+      inProgress: true
     }
   ],
   skills: [
     {
       name: "Exploring: DevOps & Agentic AI",
       description: "Cloud automation & autonomous agent architectures.",
-      skills: ["DevOps", "Agentic AI", "Kubernetes", "CI/CD Actions", "FastMCP", "Multi-Agent Workflows", "Docker"]
+      skills: ["DevOps", "Agentic AI", "Kubernetes", "CI/CD Actions", "FastMCP", "Multi-Agent Workflows"]
     },
     {
       name: "Backend & Distributed Systems",
       description: "High-concurrency microservices & event streaming.",
-      skills: ["Node.js", "Express.js", "Apache Kafka", "Redis", "Bull", "Socket.IO", "Docker", "SSE", "Judge0"]
+      skills: ["Node.js", "Express.js", "Apache Kafka", "Redis", "Bull", "Socket.IO", "SSE", "Judge0"]
     },
     {
       name: "Core Languages & Systems",

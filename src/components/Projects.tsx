@@ -11,7 +11,10 @@ import styles from './Projects.module.css';
 type Category = 'all' | ProjectItem['category'];
 
 const featured = portfolioData.projects.filter((p) => p.featured);
-const others = portfolioData.projects.filter((p) => !p.featured);
+// Finished work first
+const others = portfolioData.projects
+  .filter((p) => !p.featured)
+  .sort((a, b) => Number(!!a.inProgress) - Number(!!b.inProgress));
 
 const FILTERS: { id: Category; label: string }[] = [
   { id: 'all', label: 'All' },
@@ -208,7 +211,10 @@ export default function Projects() {
             <li key={p.id} className="reveal">
               <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={styles.item}>
                 <span className={styles.itemTitle}>
-                  {p.title}
+                  <span>
+                    {p.title}
+                    {p.inProgress && <span className={styles.itemStatus}> In progress</span>}
+                  </span>
                   <ArrowUpRight size={16} className={styles.itemArrow} aria-hidden="true" />
                 </span>
                 <span className={styles.itemText}>{p.tagline}</span>

@@ -131,22 +131,22 @@ export default function DeskScene({ active, onReady }: { active: boolean; onRead
       <PerformanceMonitor onDecline={() => setDpr(1)} />
       <CameraRig still={still} />
 
-      {/* Warm lamp against a cool room, plus studio panels for believable reflections */}
-      <ambientLight intensity={0.5} />
+      {/* Daylight from the right, the lamp for warmth, plus studio panels for believable reflections */}
+      <ambientLight intensity={1.1} />
       <spotLight
         position={[-3.1, 5.6, 2.6]}
         angle={0.95}
         penumbra={0.75}
         decay={1.1}
-        intensity={46}
-        color="#ffdcb4"
+        intensity={44}
+        color="#fff0dc"
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.03}
       />
       <pointLight position={[-2.8, 2.7, 0.1]} intensity={7} distance={5} color="#ffcb91" />
-      <directionalLight position={[6, 5, 8]} intensity={1.35} color="#dfe3f2" />
+      <directionalLight position={[6, 5, 8]} intensity={1.9} color="#ffffff" />
       <Environment resolution={128} frames={1} environmentIntensity={1.35}>
         <Lightformer intensity={2.2} position={[0, 5, 4]} scale={[9, 3, 1]} color="#fff0dc" />
         <Lightformer intensity={1.6} position={[7, 2, 2]} scale={[3, 6, 1]} color="#c3cff5" />
@@ -158,7 +158,7 @@ export default function DeskScene({ active, onReady }: { active: boolean; onRead
         <Monitor animate={!still} />
       </Hotspot>
       <Hotspot label="About me" target="about" labelAt={[-3.15, 2.2, 0.35]}>
-        <PhotoFrame />
+        <PhotoFrame animate={!still} />
       </Hotspot>
       <Hotspot label="How the systems work" target="system-design" labelAt={[3.2, 3.3, -0.4]}>
         <ServerRack animate={!still} />

@@ -14,7 +14,13 @@ export async function POST(req: Request) {
 
     if (!resend || !process.env.CONTACT_EMAIL) {
       console.warn("Contact form submitted but Resend is not configured.");
-      // In development/testing without API keys, we simulate success
+      // Never tell a real visitor their message was sent when it wasn't
+      if (process.env.NODE_ENV === 'production') {
+        return NextResponse.json(
+          { error: 'The form is unavailable right now. Please email nitbit710@gmail.com instead.' },
+          { status: 503 }
+        );
+      }
       return NextResponse.json({ success: true, simulated: true });
     }
 

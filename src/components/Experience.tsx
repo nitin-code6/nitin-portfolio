@@ -17,11 +17,16 @@ interface TimelineItem {
 
 const timeline: TimelineItem[] = [
   {
-    title: 'Software Engineering Intern (Web Systems)',
+    title: 'DevOps Intern',
+    place: 'Youth Dreamers Foundation (YDF)',
+    date: 'Sep 2026 to now',
+    summary: 'Prototyping an MCP server that connects LLM clients and AI agents to Moodle LMS through structured tools.'
+  },
+  {
+    title: 'Web Development Intern',
     place: 'Unified Mentor, remote',
-    date: '2026',
-    summary:
-      'Engineered core modules for the FerryFlow operations platform and built the Rentora rental platform.',
+    date: 'May to Jul 2026',
+    summary: 'Built and deployed the FerryFlow ferry operations platform, and built the Rentora rental platform.',
     points: [
       'Real-time state synchronization across ferry scheduling screens using Socket.IO.',
       'RESTful APIs in Express.js for booking management and route tracking.',
@@ -30,7 +35,7 @@ const timeline: TimelineItem[] = [
     ]
   },
   {
-    title: 'B.Tech. in Civil Engineering',
+    title: 'B.Tech. in Civil Engineering, minor in Entrepreneurship and Business Analytics',
     place: 'National Institute of Technology, Calicut',
     date: '2023 to 2027',
     note: 'CGPA: 8',

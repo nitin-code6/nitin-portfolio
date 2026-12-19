@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUp, Mail, FileText } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import ResumeModal from './ResumeModal';
 import styles from './Footer.module.css';
 
@@ -78,7 +79,7 @@ export default function Footer() {
                   aria-label="Twitter / X"
                   title="Twitter / X"
                 >
-                  <FaTwitter size={18} />
+                  <FaXTwitter size={18} />
                 </a>
                 <a
                   href="mailto:nitbit710@gmail.com"

@@ -2,7 +2,8 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowDown, Mail } from 'lucide-react';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import DeskSceneWrapper from './three/DeskSceneWrapper';
 import CountUp from './CountUp';
 import { portfolioData } from '@/data/portfolioData';
@@ -20,7 +21,7 @@ export default function Hero() {
   const socials = [
     { href: hero.socials.github, label: 'GitHub profile', icon: <FaGithub size={19} /> },
     { href: hero.socials.linkedin, label: 'LinkedIn profile', icon: <FaLinkedin size={19} /> },
-    { href: hero.socials.twitter, label: 'X profile', icon: <FaTwitter size={19} /> },
+    { href: hero.socials.twitter, label: 'X profile', icon: <FaXTwitter size={19} /> },
     { href: hero.socials.email, label: 'Send email', icon: <Mail size={19} /> }
   ];
 

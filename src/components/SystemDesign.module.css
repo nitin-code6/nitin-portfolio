@@ -231,7 +231,7 @@
   }
 
   .tab {
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
     white-space: nowrap;
   }
 }
