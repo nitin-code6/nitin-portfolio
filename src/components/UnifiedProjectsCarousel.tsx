@@ -290,7 +290,7 @@ export default function UnifiedProjectsCarousel() {
           {/* Controls Bar */}
           <div className={styles.carouselControls}>
             <div className={styles.progressCounter}>
-              Project <span className={styles.activeNum}>0{activeIndex + 1}</span> of 0{filtered.length}
+              Project <span className={styles.activeNum}>{String(activeIndex + 1).padStart(2, '0')}</span> of {String(filtered.length).padStart(2, '0')}
             </div>
 
             <div className={styles.navButtons}>
@@ -347,7 +347,7 @@ export default function UnifiedProjectsCarousel() {
           {/* Direct GitHub All Repositories Link */}
           <div className={styles.githubStrip}>
             <p className={styles.githubStripText}>
-              Want to see more? Explore all 20+ open-source repositories, system architectures, and algorithmic benchmarks.
+              Want to see more? Explore all 30+ open-source repositories, system architectures, and algorithmic benchmarks.
             </p>
             <a 
               href="https://github.com/nitin-code6?tab=repositories" 
@@ -355,7 +355,7 @@ export default function UnifiedProjectsCarousel() {
               rel="noopener noreferrer" 
               className={`btn btn-outline ${styles.githubStripBtn}`}
             >
-              <FaGithub size={16} /> View All 20+ Repositories on GitHub
+              <FaGithub size={16} /> View All 30+ Repositories on GitHub
             </a>
           </div>
         </div>

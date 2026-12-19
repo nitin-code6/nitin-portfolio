@@ -167,7 +167,7 @@ export default function Hero() {
               {/* Floating Meta Tag: Deployed apps */}
               <div className={styles.floatingTagBottom}>
                 <span className={styles.liveIndicator} />
-                <span>5+ Deployed Apps</span>
+                <span>4 Live Apps</span>
               </div>
             </div>
           </motion.div>

@@ -32,47 +32,47 @@ interface SystemArchitecture {
 const systems: SystemArchitecture[] = [
   {
     id: 'codearena',
-    title: 'CodeArena: Distributed Asynchronous Online Judge',
-    subtitle: 'Event-driven evaluation engine processing concurrent untrusted code submissions.',
+    title: 'CodeArena: Asynchronous Online Judge',
+    subtitle: 'Queue-backed code execution and an event-driven social feed, kept off the request path.',
     badge: 'Distributed Systems & Queues',
     icon: 'network',
-    problemStatement: 'Directly running untrusted code on a web server blocks the event loop, introduces arbitrary code execution vulnerabilities, and causes catastrophic denial of service under concurrent user submissions.',
-    highLevelArchitecture: 'A distributed producer-consumer architecture. The API Gateway acts as a non-blocking queue producer. Submissions are pushed to Redis-backed BullMQ queues and dispatched across isolated sandboxed worker containers, while evaluation verdicts stream back over Server-Sent Events (SSE).',
+    problemStatement: 'Waiting for a sandbox inside the HTTP request kept each submission open for several seconds. The measured baseline was 0.2 req/s at 4,748 ms, and slow submissions held back unrelated API traffic.',
+    highLevelArchitecture: 'The API validates, deduplicates, and queues each submission, then returns 202 Accepted. Bull workers run the code through Judge0 and verdicts stream back over SSE. Ingestion now measures 56.4 req/s at 176 ms. Social actions take a separate path through Kafka.',
     flowSteps: [
       {
-        name: '1. API Gateway',
+        name: '1. Main API',
         role: 'Ingestion & Validation',
-        detail: 'Validates source code, checks rate limits, and creates a submission record in MongoDB with status PENDING.',
+        detail: 'Checks the JWT, applies an atomic Redis Lua rate limit, and compares the idempotency key and SHA-256 payload hash before queueing.',
         tech: 'Express.js / Node.js',
-        invariant: 'Non-blocking I/O; returns 202 Accepted in < 15ms'
+        invariant: 'A reused key with a different payload returns 409 Conflict'
       },
       {
-        name: '2. BullMQ Queue',
-        role: 'Job Buffering & Priority',
-        detail: 'Serializes execution payload into Redis. Enforces FIFO queueing with concurrency limits per worker to prevent CPU starvation.',
-        tech: 'BullMQ + Redis',
-        invariant: 'At-least-once job delivery with exponential backoff'
+        name: '2. Bull Queue',
+        role: 'Durable Job Buffering',
+        detail: 'Persists jobs in Redis so a process restart does not lose them. Failed jobs retry up to 3 times, starting with a 2-second backoff.',
+        tech: 'Bull + Redis',
+        invariant: 'Deterministic job IDs prevent duplicate execution'
       },
       {
-        name: '3. Worker Sandboxes',
-        role: 'Isolated Execution',
-        detail: 'Dispatches payload to isolated Judge0 Docker containers with strict cgroup limits: 256MB RAM, 2s CPU timeout, and disabled socket networking.',
-        tech: 'Judge0 / Docker Cgroups',
-        invariant: 'Zero host compromise; hard timeouts on infinite loops'
+        name: '3. Submission Workers',
+        role: 'Sandboxed Execution',
+        detail: 'Workers fetch the hidden test cases, submit them to Judge0 as a batch, and combine the results into a verdict with runtime and memory.',
+        tech: 'Judge0 / Node.js Workers',
+        invariant: 'Concurrency capped at 5 by default; untrusted code never runs on the API host'
       },
       {
-        name: '4. Kafka Event Stream',
-        role: 'Verdict Publishing',
-        detail: 'Execution metrics (wall time, memory consumed, standard out/error) are emitted into the submission-verdicts Kafka topic for analytics and persistence.',
+        name: '4. SSE Verdict Stream',
+        role: 'Real-Time Results',
+        detail: 'Results are stored in MongoDB, cached in Redis for an hour, and published over Redis Pub/Sub to the open SSE connection.',
+        tech: 'Server-Sent Events / Redis Pub/Sub',
+        invariant: 'Status polling endpoint remains available as a fallback'
+      },
+      {
+        name: '5. Kafka Social Events',
+        role: 'Feed & Notifications',
+        detail: 'Votes, comments, and posts are published as events. Separate feed and notification consumer groups process the same stream independently.',
         tech: 'Apache Kafka',
-        invariant: 'Immutable audit log of all evaluation runs'
-      },
-      {
-        name: '5. SSE Dispatcher',
-        role: 'Real-Time Client Streaming',
-        detail: 'Streams live status transitions (QUEUED -> RUNNING -> ACCEPTED/WRONG_ANSWER) directly into the browser over a persistent SSE connection.',
-        tech: 'Server-Sent Events',
-        invariant: 'Zero polling overhead; real-time feedback'
+        invariant: 'Notifications are deduplicated and saved for offline users'
       }
     ],
     engineeringTradeoffs: [
@@ -82,15 +82,15 @@ const systems: SystemArchitecture[] = [
         alternativeRejected: 'Full duplex WebSockets (unnecessary protocol overhead for evaluation updates)'
       },
       {
-        decision: 'BullMQ + Redis over Direct Execution',
-        reason: 'Prevents CPU saturation and drops submission spikes during live coding contests without failing incoming HTTP requests.',
-        alternativeRejected: 'In-memory process spawns (crashes host on memory spikes)'
+        decision: 'Bull + Redis over an In-Memory Queue',
+        reason: 'Jobs survive a crash or restart, and retries, backoff, and worker limits come built in. The cost is Redis as an extra dependency.',
+        alternativeRejected: 'In-memory queue (pending submissions are lost on restart)'
       }
     ],
     resilienceMechanisms: [
-      'Dead-letter queues (DLQ) for malformed compiler outputs',
-      'Process timeout kills with SIGKILL after 2.5 seconds',
-      'Automatic fallback to polling if client disconnects SSE'
+      'Circuit breakers around Judge0 and Gemini',
+      'Retries with exponential backoff on failed execution jobs',
+      'Fallback to status polling if the SSE connection drops'
     ]
   },
   {

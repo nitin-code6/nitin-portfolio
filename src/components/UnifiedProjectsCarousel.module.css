@@ -359,6 +359,7 @@
 /* Dot Indicators */
 .dotIndicators {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
   margin-top: 1.75rem;
@@ -411,4 +412,14 @@
   font-size: 0.88rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .githubStripBtn {
+    width: 100%;
+    padding-inline: 0.75rem;
+    font-size: 0.85rem;
+    white-space: normal;
+    text-align: center;
+  }
 }

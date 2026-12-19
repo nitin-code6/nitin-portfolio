@@ -29,14 +29,15 @@ const experiences: ExperienceItem[] = [
     company: "Unified Mentor",
     location: "Remote",
     date: "2026",
-    summary: "Engineered core modules for the FerryFlow operations platform, handling real-time synchronization, backend API services, and responsive client interfaces.",
+    summary: "Engineered core modules for the FerryFlow operations platform and built the Rentora rental platform, handling real-time synchronization, backend API services, and responsive client interfaces.",
     contributions: [
       "Engineered real-time state synchronization across ferry scheduling interfaces using Socket.IO.",
       "Designed and integrated RESTful APIs in Express.js for booking management and route tracking.",
+      "Built Rentora, a property rental platform with four user roles, live chat, and maintenance SLA tracking.",
       "Implemented modular, reusable React UI components ensuring sub-second rendering performance.",
       "Collaborated on database query optimization and event error-handling to prevent scheduling race conditions."
     ],
-    tech: ["React.js", "Node.js", "Express.js", "Socket.IO", "REST APIs", "JavaScript", "Git"]
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Redis", "Socket.IO", "REST APIs", "JavaScript", "Git"]
   }
 ];
 
@@ -61,10 +62,17 @@ const education: EducationItem[] = [
 
 const honorsList = [
   {
-    title: "Introduction to Algorithm and Analysis",
-    issuer: "NPTEL • Ministry of Education & IITs",
+    title: "Introduction to Algorithms and Analysis",
+    issuer: "NPTEL • IIT Kharagpur",
     badge: "Top 1% in India • Elite + Gold",
-    detail: "Ranked in the top 1% percentile nationwide across premier institutes in rigorous algorithmic analysis, asymptotic bounds, and dynamic programming.",
+    detail: "Scored 92% in the 12-week course (Jul–Oct 2026), including 70.5/75 in the proctored exam. Top 1% of 450 registered candidates.",
+    isFeatured: true
+  },
+  {
+    title: "Foundations of Machine Learning",
+    issuer: "NPTEL • IIT Hyderabad",
+    badge: "Only 18 Certified",
+    detail: "Only 18 candidates were certified out of 1500+ registered across India in this 12-week course (Jul–Oct 2026).",
     isFeatured: true
   },
   {

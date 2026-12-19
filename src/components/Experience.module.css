@@ -267,11 +267,26 @@
   .honorsGrid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* 7 cards: the first spans both columns so the last row stays full */
+  .honorCard:first-child {
+    grid-column: span 2;
+  }
 }
 
 @media (min-width: 1024px) {
+  /* 7 cards: a row of 3, then a row of 4 */
   .honorsGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .honorCard,
+  .honorCard:first-child {
+    grid-column: span 4;
+  }
+
+  .honorCard:nth-child(n + 4) {
+    grid-column: span 3;
   }
 }
 

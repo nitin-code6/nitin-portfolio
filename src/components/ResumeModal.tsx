@@ -80,7 +80,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                       <span className={styles.roleBadgeSde}>SDE Track</span>
                     </div>
                     <p className={styles.roleDesc}>
-                      Backend infrastructure, distributed event streaming (Kafka, BullMQ, Redis), C++ database engine, and 700+ DSA.
+                      Backend infrastructure, distributed event streaming (Kafka, Bull, Redis), C++ database engine, and 700+ DSA.
                     </p>
                   </div>
                 </div>
