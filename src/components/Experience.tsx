@@ -1,7 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, GraduationCap, CheckCircle2, Calendar, MapPin, Building2, Trophy, Star } from 'lucide-react';
+import { Briefcase, GraduationCap, CheckCircle2, Calendar, MapPin, Building2, Trophy, Star, Award } from 'lucide-react';
+import CertificateModal, { type Certificate } from './CertificateModal';
 import styles from './Experience.module.css';
 
 interface ExperienceItem {
@@ -60,20 +62,41 @@ const education: EducationItem[] = [
   }
 ];
 
-const honorsList = [
+interface HonorItem {
+  title: string;
+  issuer: string;
+  badge: string;
+  detail: string;
+  isFeatured: boolean;
+  certificate?: Certificate;
+}
+
+const honorsList: HonorItem[] = [
   {
     title: "Introduction to Algorithms and Analysis",
     issuer: "NPTEL • IIT Kharagpur",
     badge: "Top 1% in India • Elite + Gold",
     detail: "Scored 92% in the 12-week course (Jul–Oct 2026), including 70.5/75 in the proctored exam. Top 1% of 450 registered candidates.",
-    isFeatured: true
+    isFeatured: true,
+    certificate: {
+      image: "/certificates/nptel-algorithms-and-analysis.jpg",
+      pdf: "/certificates/nptel-algorithms-and-analysis.pdf",
+      width: 1600,
+      height: 1132
+    }
   },
   {
     title: "Foundations of Machine Learning",
     issuer: "NPTEL • IIT Hyderabad",
     badge: "Only 18 Certified",
     detail: "Only 18 candidates were certified out of 1500+ registered across India in this 12-week course (Jul–Oct 2026).",
-    isFeatured: true
+    isFeatured: true,
+    certificate: {
+      image: "/certificates/nptel-foundations-of-machine-learning.jpg",
+      pdf: "/certificates/nptel-foundations-of-machine-learning.pdf",
+      width: 1600,
+      height: 1132
+    }
   },
   {
     title: "Foundation For Excellence (FFE) Scholar",
@@ -113,6 +136,8 @@ const honorsList = [
 ];
 
 export default function Experience() {
+  const [openHonor, setOpenHonor] = useState<HonorItem | null>(null);
+
   return (
     <section id="experience" className={`section ${styles.experienceSection}`} aria-label="Experience, Education and Honors">
       <div className="container">
@@ -249,11 +274,30 @@ export default function Experience() {
 
                 <h4 className={styles.honorTitle}>{item.title}</h4>
                 <p className={styles.honorDetail}>{item.detail}</p>
+                {item.certificate && (
+                  <button
+                    type="button"
+                    className={styles.certificateBtn}
+                    onClick={() => setOpenHonor(item)}
+                    aria-label={`View certificate: ${item.title}`}
+                  >
+                    <Award size={14} /> View certificate
+                  </button>
+                )}
               </motion.div>
             ))}
           </div>
         </div>
       </div>
+
+      {openHonor?.certificate && (
+        <CertificateModal
+          title={openHonor.title}
+          issuer={openHonor.issuer}
+          certificate={openHonor.certificate}
+          onClose={() => setOpenHonor(null)}
+        />
+      )}
     </section>
   );
 }
