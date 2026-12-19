@@ -157,59 +157,66 @@ const systems: SystemArchitecture[] = [
     ]
   },
   {
-    id: 'novadb',
-    title: 'NovaDB: Relational Storage Engine Internals (C++)',
-    subtitle: 'From-scratch disk storage manager with B+ Tree indexing and buffer pool paging.',
-    badge: 'Core Systems Programming',
+    id: 'citeflow',
+    title: 'CiteFlow: Hybrid RAG with Verified Citations',
+    subtitle: 'Multi-tenant retrieval that checks its own citations and refuses weak answers.',
+    badge: 'Retrieval & Applied AI',
     icon: 'database',
-    problemStatement: 'Standard in-memory hash tables lose all data on crash and cannot scale beyond RAM. Designing a disk-backed storage engine requires handling raw 4KB page alignment, dirty write-back, and logarithmic index search without memory leaks.',
-    highLevelArchitecture: 'A layered storage system built in C++. Block-level storage manages paged files on disk. A Buffer Pool Manager coordinates an in-memory frame cache with LRU eviction. A disk-backed B+ Tree maintains index ordering with automatic node splitting and merging.',
+    problemStatement: 'Vector search misses exact terms and keyword search misses meaning. Most RAG pipelines also generate an answer when retrieval found nothing useful, and never check whether the cited passage supports the claim.',
+    highLevelArchitecture: 'Dense and BM25 searches run over only the chunks a user may see, then merge by rank. If retrieval confidence is below 0.35, the system answers "I don\'t know" without calling the generator. Otherwise an LLM judge scores every citation against its source.',
     flowSteps: [
       {
-        name: '1. Query / Key Evaluator',
-        role: 'Execution Layer',
-        detail: 'Receives key-value lookup, range scan, or insertion commands and delegates to the B+ Tree index interface.',
-        tech: 'C++ Modern OOP',
-        invariant: 'Clean abstraction decoupling storage from query evaluation'
+        name: '1. Ingestion',
+        role: 'Chunking & Dedup',
+        detail: 'Loads PDF, HTML, Markdown, or text, splits it with a fixed, recursive, or semantic chunker, and drops near-duplicate chunks at 0.95 cosine similarity or above.',
+        tech: 'Python / OpenAI Embeddings',
+        invariant: 'Identical re-uploads are skipped by SHA-256 hash'
       },
       {
-        name: '2. B+ Tree Index Layer',
-        role: 'Logarithmic Indexing',
-        detail: 'Navigates internal index nodes to locate target leaf node. Handles split operations when a leaf overflows capacity and borrow/merge on underflow.',
-        tech: 'C++ Templated B+ Tree',
-        invariant: 'Logarithmic search O(log_B N); all leaf nodes sequentially linked'
+        name: '2. Tenant Filter',
+        role: 'Access Control',
+        detail: 'Works out which chunks the caller may see before any search runs, so another user\'s documents can never take up a place in the results.',
+        tech: 'FastAPI / JWT',
+        invariant: 'Filtering happens before top-K, not after'
       },
       {
-        name: '3. Buffer Pool Manager',
-        role: 'Page Frame Caching',
-        detail: 'Maintains an in-memory pool of disk pages. Pins active pages to prevent eviction and implements Clock / LRU replacement for unpinned frames.',
-        tech: 'C++ Memory Paging',
-        invariant: 'Disk reads avoided on cached hot pages; pin-count safety'
+        name: '3. Hybrid Search',
+        role: 'Retrieval & Fusion',
+        detail: 'Takes the top 20 from dense cosine search and the top 20 from BM25, then merges them with Reciprocal Rank Fusion and an optional reranker.',
+        tech: 'RRF / BM25 + NumPy',
+        invariant: 'Ranks are fused, so raw scores never need calibrating'
       },
       {
-        name: '4. Disk Storage Manager',
-        role: 'Block-Level Disk I/O',
-        detail: 'Allocates and reads/writes 4096-byte pages directly to binary database files using posix/win32 raw file offsets.',
-        tech: 'Low-Level Binary File I/O',
-        invariant: '4KB hardware sector alignment for atomic page writes'
+        name: '4. Confidence Gate',
+        role: 'Refusal',
+        detail: 'Combines the top score with the average of the results. Below the threshold, the request stops here and no generation tokens are spent.',
+        tech: 'Python',
+        invariant: 'Confidence under 0.35 always returns "I don\'t know"'
+      },
+      {
+        name: '5. Citation Judge',
+        role: 'Verification',
+        detail: 'The generator marks claims with [N]. A separate LLM call compares each citation with its passage, and the share supported becomes part of the final confidence score.',
+        tech: 'LLM-as-Judge / OpenAI',
+        invariant: 'A judge error counts as unsupported, never as a pass'
       }
     ],
     engineeringTradeoffs: [
       {
-        decision: 'B+ Tree over B-Tree',
-        reason: 'Storing records strictly in leaf nodes maximizes fan-out in internal nodes (fewer disk seeks) and allows high-speed sequential range scans.',
-        alternativeRejected: 'B-Tree (stores keys in internal nodes, hurting fan-out and range scans)'
+        decision: 'Rank Fusion over Score Blending',
+        reason: 'Cosine scores and BM25 scores sit on different scales. Using only the rank avoids tuning a normalizer for each query.',
+        alternativeRejected: 'Min-max or z-score normalization (unstable across queries)'
       },
       {
-        decision: 'Buffer Pool Pinning over Direct mmap',
-        reason: 'Gives explicit control over dirty page flush ordering and write-ahead synchronization, which OS mmap cannot guarantee reliably.',
-        alternativeRejected: 'mmap file mapping (uncontrolled OS paging spikes)'
+        decision: 'In-Process Index over a Vector Database',
+        reason: 'Exact cosine search in NumPy suits a single node with tens of thousands of chunks and needs no extra service. It would need replacing for millions of vectors.',
+        alternativeRejected: 'A hosted vector database (more to run than this scale needs)'
       }
     ],
     resilienceMechanisms: [
-      'Dirty page tracking with explicit disk sync on eviction',
-      'Pin-count guards preventing eviction of active traversal pages',
-      'Strict 4KB binary serialization invariants'
+      'LLM calls retry with exponential backoff on timeouts and network errors',
+      'Index files are written to a temp file, then swapped in atomically',
+      'A corrupt index file is set aside for inspection instead of overwritten'
     ]
   }
 ];

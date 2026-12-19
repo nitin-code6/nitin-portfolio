@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://nitincode.vercel.app"),
   title: "Nitin Kumar | Backend & AI Systems Engineer",
-  description: "Portfolio of Nitin Kumar, an engineering student at NIT Calicut building distributed backends and AI pipelines, from Kafka-powered code judges to a B+ tree database engine in C++.",
+  description: "Portfolio of Nitin Kumar, an engineering student at NIT Calicut building distributed backends and AI pipelines, from a queue-backed code judge to RAG that checks its own citations.",
   keywords: [
     "Nitin Kumar",
     "Backend Engineer",
