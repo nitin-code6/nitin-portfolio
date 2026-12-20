@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Atkinson_Hyperlegible_Next } from "next/font/google";
 import "./globals.css";
 
-// Variable width, so one family covers both reading text and condensed headings
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-body" });
+// Condensed Archivo for headings; Atkinson Hyperlegible, drawn for legibility, for everything you read
+const heading = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
+const body = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-body" });
+
+// Runs before the first paint, so a visitor who chose dark never sees a flash of light
+const applyTheme = `try{if(localStorage.theme==="dark")document.documentElement.dataset.theme="dark"}catch{}`;
 
 export const viewport: Viewport = {
-  themeColor: "#2146d8",
+  themeColor: "#2b4fbe",
   width: "device-width",
   initialScale: 1
 };
@@ -105,8 +109,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={`${heading.variable} ${body.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: applyTheme }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

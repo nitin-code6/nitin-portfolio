@@ -1,5 +1,5 @@
 .intro {
-  padding-bottom: 5.5rem;
+  padding-bottom: var(--space-6);
 }
 
 .hero {
@@ -25,6 +25,23 @@
   translate: -0.042em 0;
 }
 
+/* The name falls behind the desk a little slower than the page scrolls */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .name {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(9vh);
+  }
+}
+
 /* Pulled up over the lower part of the letters */
 .scene {
   position: relative;
@@ -32,12 +49,6 @@
   flex: 1 1 22rem;
   min-height: 20rem;
   margin-top: -8.5vw;
-  opacity: 0;
-  transition: opacity 0.7s ease;
-}
-
-.scene[data-ready='true'] {
-  opacity: 1;
 }
 
 .foot {

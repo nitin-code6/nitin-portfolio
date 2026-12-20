@@ -1,11 +1,18 @@
 :root {
-  /* The palette comes from the 3D desk: wall, lamp, ball, plant, sky outside, and the server rack */
-  --cobalt: #2146d8;
-  --lamp: #ffc93c;
-  --ball: #c43a22;
-  --leaf: #bfe5cd;
-  --sky: #cfdcff;
-  --ink: #0d1630;
+  /* One calm colour per section, taken from the 3D desk */
+  --hero: #2b4fbe;
+  --work: #fbf1d6;
+  --paper: #fbfaf7;
+  --system: #1b2745;
+  --skills: #d5ebdd;
+  --about: #dfe7fb;
+  --contact: #f8dfd3;
+  --on-sheet: var(--ink);
+
+  /* Soft stand-ins for pure black and pure white */
+  --ink: #17213b;
+  --cloud: #f6f7fb;
+  --lamp: #ffd47a;
 
   /* Every text size on the site */
   --text-sm: 0.9375rem;
@@ -13,14 +20,24 @@
   --text-lg: 1.1875rem;
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
-  --text-3xl: clamp(3rem, 8.2vw, 7rem);
+  --text-3xl: clamp(2.9rem, 7.4vw, 6.25rem);
+
+  /* Every large gap on the site */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
 
   --radius-sm: 12px;
   --radius-md: 28px;
   --radius-full: 9999px;
 
   --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-heading: var(--font-body), system-ui, sans-serif;
+  --font-heading: var(--font-display), system-ui, sans-serif;
+
+  color-scheme: light;
 }
 
 /* Every section reads its colours from the same names, so a section changes look by changing these.
@@ -28,87 +45,131 @@
 :root,
 .paper,
 #experience {
-  --background: #ffffff;
+  --background: var(--paper);
   --surface: #ffffff;
-  --surface-raised: #eef1f8;
+  --surface-raised: #eef1f7;
   --foreground: var(--ink);
-  --text-soft: #25304d;
-  --text-muted: #46516b;
-  --text-faint: #5c6780;
-  --accent: var(--cobalt);
+  --text-soft: #2a3551;
+  --text-muted: #4a546c;
+  --text-faint: #5d677e;
+  --accent: #2b4fbe;
   --accent-hover: var(--ink);
-  --on-accent: #ffffff;
-  --line: rgba(13, 22, 48, 0.16);
+  --on-accent: var(--cloud);
+  --line: rgba(23, 33, 59, 0.16);
   --control-line: #76819a;
   --positive: #0f7a4d;
   --negative: #b3261e;
 }
 
 #top {
-  --background: var(--cobalt);
-  --foreground: #ffffff;
-  --text-muted: #e3e9ff;
+  --background: var(--hero);
+  --foreground: var(--cloud);
+  --text-muted: #e2e8fb;
   --accent: var(--lamp);
-  --accent-hover: #ffffff;
+  --accent-hover: var(--cloud);
   --on-accent: var(--ink);
-  --line: rgba(255, 255, 255, 0.3);
+  --line: rgba(246, 247, 251, 0.3);
 }
 
 #projects {
-  --background: var(--lamp);
-  --text-muted: #3d3a2c;
-  --text-faint: #4d4935;
+  --background: var(--work);
+  --text-muted: #474b58;
   --accent: var(--ink);
-  --accent-hover: var(--cobalt);
-  --line: rgba(13, 22, 48, 0.2);
+  --accent-hover: #2b4fbe;
 }
 
 #experience {
-  --accent: var(--ball);
+  --accent: #a8391f;
 }
 
 #system-design {
-  --background: var(--ink);
-  --surface-raised: #1b2748;
-  --foreground: #ffffff;
-  --text-soft: #e6eafa;
-  --text-muted: #c5cde3;
-  --text-faint: #a4aeca;
+  --background: var(--system);
+  --surface-raised: #26345a;
+  --foreground: var(--cloud);
+  --text-soft: #e4e8f5;
+  --text-muted: #c4cce0;
+  --text-faint: #a7b1ca;
   --accent: var(--lamp);
-  --accent-hover: #ffffff;
+  --accent-hover: var(--cloud);
   --on-accent: var(--ink);
-  --line: rgba(255, 255, 255, 0.24);
+  --line: rgba(246, 247, 251, 0.22);
 }
 
 #skills {
-  --background: var(--leaf);
-  --foreground: #0c3323;
-  --text-muted: #28513d;
-  --text-faint: #35604a;
-  --line: rgba(12, 51, 35, 0.3);
+  --background: var(--skills);
+  --foreground: #143728;
+  --text-muted: #35594a;
+  --line: rgba(20, 55, 40, 0.28);
 }
 
 #about {
-  --background: var(--sky);
-  --surface-raised: var(--sky);
-  --text-muted: #33405f;
-  --text-faint: #46537a;
+  --background: var(--about);
+  --surface-raised: var(--about);
+  --text-muted: #3c4762;
+  --text-faint: #4f5b7b;
 }
 
 #contact {
-  --background: var(--ball);
-  --surface: rgba(255, 255, 255, 0.1);
-  --foreground: #ffffff;
-  --text-soft: #ffffff;
-  --text-muted: #ffeae5;
-  --text-faint: #ffe1da;
-  --accent: #ffffff;
-  --accent-hover: var(--lamp);
+  --background: var(--contact);
+  --surface: #fffaf7;
+  --text-muted: #55454a;
+  --accent: #a13319;
+  --line: rgba(23, 33, 59, 0.2);
+  --control-line: #946a5c;
+}
+
+/* Dark: the same hues, turned down */
+[data-theme='dark'] {
+  --hero: #1d2f6f;
+  --work: #1c2438;
+  --paper: #141b2c;
+  --system: #0f1524;
+  --skills: #17302a;
+  --about: #1d2a4c;
+  --contact: #38232b;
+  --on-sheet: var(--cloud);
+  color-scheme: dark;
+}
+
+[data-theme='dark'],
+[data-theme='dark'] .paper,
+[data-theme='dark'] :is(#projects, #experience, #skills, #about, #contact) {
+  --surface: #1f2942;
+  --surface-raised: #263150;
+  --foreground: #edf0f7;
+  --text-soft: #dbe1ee;
+  --text-muted: #b9c2d6;
+  --text-faint: #a3adc4;
+  --accent: #a9bdff;
+  --accent-hover: var(--cloud);
   --on-accent: var(--ink);
-  --line: rgba(255, 255, 255, 0.35);
-  --control-line: rgba(255, 255, 255, 0.75);
-  --positive: #ffffff;
-  --negative: #ffffff;
+  --line: rgba(237, 240, 247, 0.2);
+  --control-line: #8a95b0;
+  --positive: #7fd6ab;
+  --negative: #ffaba1;
+}
+
+[data-theme='dark'] :is(#projects, #experience) {
+  --accent: var(--lamp);
+}
+
+[data-theme='dark'] #skills {
+  --foreground: #d5ebdd;
+}
+
+[data-theme='dark'] #about {
+  --surface-raised: var(--about);
+}
+
+[data-theme='dark'] #contact {
+  --surface: #4a313a;
+  --accent: #ffbca6;
+  --control-line: #b08f95;
+}
+
+/* Bright screenshots and photos are eased down as well */
+[data-theme='dark'] main img:not([data-framed] *) {
+  filter: brightness(0.88);
 }
 
 /* 16px up to a laptop, then grows with the window so large monitors aren't left half empty */
@@ -147,7 +208,7 @@ body {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #b4c0d2;
+  background: var(--control-line);
   border-radius: var(--radius-full);
 }
 @media (hover: hover) {
@@ -195,7 +256,8 @@ button {
 }
 
 .section {
-  padding: 8rem 0 9rem;
+  /* the extra at the bottom is covered by the next sheet */
+  padding: var(--space-6) 0 calc(var(--space-6) + 2.5rem);
 }
 
 /* Sections are sheets of colour, each lapping over the one before */
@@ -214,7 +276,7 @@ main + footer {
 /* Section heading: plain, left-aligned, same everywhere */
 .sectionHead {
   max-width: 60rem;
-  margin-bottom: 3.25rem;
+  margin-bottom: var(--space-4);
 }
 
 .sectionHead h2 {
@@ -224,7 +286,7 @@ main + footer {
 
 .sectionHead p {
   max-width: 46rem;
-  margin-top: 1.1rem;
+  margin-top: var(--space-2);
   text-wrap: pretty;
   font-size: var(--text-lg);
   color: var(--text-muted);
@@ -349,7 +411,7 @@ main:focus-visible {
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: perspective(70rem) translateY(4rem) rotateX(var(--tip, -20deg)) scale(0.96);
+    transform: perspective(70rem) translateY(2.25rem) rotateX(var(--tip, -7deg));
   }
 }
 
@@ -421,11 +483,11 @@ main:focus-visible {
   }
 
   .section {
-    padding: 5.5rem 0 6.5rem;
+    padding: 5.5rem 0 var(--space-6);
   }
 
   .sectionHead {
-    margin-bottom: 1.75rem;
+    margin-bottom: var(--space-3);
   }
 
 }

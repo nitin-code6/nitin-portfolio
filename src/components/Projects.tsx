@@ -28,7 +28,7 @@ function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: () => 
   return (
     <Tilt className={styles.card} max={5}>
       {project.image && (
-        <div className={`${styles.shot} ${project.liveUrl || project.id === 'autoapply' ? '' : styles.diagram}`}>
+        <div className={`${styles.shot} ${project.liveUrl || project.id === 'autoapply' ? '' : styles.diagram}`} data-framed>
           <Image
             src={project.image.src}
             alt={project.image.alt}
@@ -47,7 +47,7 @@ function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: () => 
               Open live app <ArrowUpRight size={17} />
             </a>
           )}
-          <button type="button" onClick={onOpen} className={`btn btn-outline ${styles.action}`} aria-label={`How ${project.title} works`}>
+          <button type="button" onClick={onOpen} className={`btn btn-outline ${styles.action}`} aria-label={`How it works: ${project.title}`}>
             How it works
           </button>
           <a

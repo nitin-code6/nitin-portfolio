@@ -73,6 +73,13 @@
   border-radius: var(--radius-full);
 }
 
+/* Nothing to pause. Hidden here rather than left out, so the server and browser agree on the markup. */
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none;
+  }
+}
+
 @media (min-width: 600px) {
   .carousel {
     --width: clamp(13rem, 25vw, 20rem);

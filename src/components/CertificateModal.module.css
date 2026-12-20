@@ -7,7 +7,7 @@
   overflow: auto;
   color: var(--foreground);
   background: var(--surface);
-  border: 1px solid rgba(31, 79, 224, 0.38);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   border-radius: var(--radius-md);
   box-shadow: 0 25px 60px -15px rgba(11, 27, 51, 0.22);
 }

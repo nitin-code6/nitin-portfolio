@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { RoundedBox, useTexture } from '@react-three/drei';
+import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { photos } from '@/data/photos';
+import { usePictures } from './deskAssets';
 
 const AMBER = '#e8a33d';
 
@@ -16,16 +17,6 @@ const SCREENS = ['rentora', 'supportdesk', 'reelfinder', 'autoapply'].map((id) =
 const screenUrls = () => (window.innerWidth < 700 ? SCREENS.map((src) => sized(src, 1080)) : SCREENS);
 
 /* ---------- pictures ---------- */
-
-// Every picture needs its colour space set here. React Three Fiber only does it for the first one a
-// material shows, so pictures swapped in later came out pale. Anisotropy keeps detail at an angle.
-function prepare(textures: THREE.Texture | THREE.Texture[]) {
-  for (const texture of [textures].flat()) {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 16;
-    texture.needsUpdate = true;
-  }
-}
 
 // Sample a slightly larger mipmap than the default, which is tuned soft
 function crisp(shader: { fragmentShader: string }) {
@@ -96,7 +87,7 @@ function spineTexture(label: string, background: string, color: string) {
 
 export function Monitor({ animate }: { animate: boolean }) {
   const [urls] = useState(screenUrls);
-  const screens = useTexture(urls, prepare);
+  const screens = usePictures(urls);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -106,7 +97,7 @@ export function Monitor({ animate }: { animate: boolean }) {
   }, [animate]);
 
   return (
-    <group position={[-0.35, 0, -0.75]}>
+    <group position={[-0.35, 0, -0.75]} userData={{ pictures: screens }}>
       <RoundedBox args={[1.5, 0.07, 0.85]} radius={0.03} position={[0, 0.035, 0]} castShadow receiveShadow>
         <meshStandardMaterial color="#8d8f96" metalness={0.9} roughness={0.32} />
       </RoundedBox>
@@ -162,8 +153,10 @@ export function Keyboard() {
 const PHOTO_SECONDS = 5;
 
 // Every few seconds the frame spins once, and the photo changes while its back is turned
+const PHOTOS = photos.map((p) => sized(p.src, 1080));
+
 export function PhotoFrame({ animate }: { animate: boolean }) {
-  const textures = useTexture(photos.map((p) => sized(p.src, 1080)), prepare);
+  const textures = usePictures(PHOTOS);
   const [index, setIndex] = useState(0);
   const spinner = useRef<THREE.Group>(null);
   const spin = useRef({ waited: 0, progress: 0, swapped: false });
@@ -184,7 +177,7 @@ export function PhotoFrame({ animate }: { animate: boolean }) {
   });
 
   return (
-    <group position={[-3.15, 0, 0.35]} rotation={[0, 0.36, 0]}>
+    <group position={[-3.15, 0, 0.35]} rotation={[0, 0.36, 0]} userData={{ pictures: textures }}>
       <group ref={spinner}>
         <group position={[0, 0.96, 0]} rotation={[-0.12, 0, 0]}>
           <RoundedBox args={[1.5, 1.86, 0.1]} radius={0.04} castShadow>
@@ -406,8 +399,10 @@ export function Lamp() {
   );
 }
 
+const CERTIFICATE = ['/certificates/nptel-algorithms-and-analysis.jpg'];
+
 export function WallCertificate() {
-  const certificate = useTexture('/certificates/nptel-algorithms-and-analysis.jpg', prepare);
+  const [certificate] = usePictures(CERTIFICATE);
   return (
     <group position={[3.2, 2.83, -0.45]} rotation={[-0.1, -0.26, 0]}>
       <RoundedBox args={[2.05, 1.5, 0.08]} radius={0.03} castShadow>

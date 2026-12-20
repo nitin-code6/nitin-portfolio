@@ -63,16 +63,14 @@ export default function PhotoCarousel() {
             onClick={() => setStep(step + ((i - current + photos.length) % photos.length))}
           />
         ))}
-        {!reduced && (
-          <button
-            type="button"
-            className={styles.pause}
-            onClick={() => setPaused(!paused)}
-            aria-label={paused ? 'Start rotating photos' : 'Pause rotating photos'}
-          >
-            {paused ? <Play size={16} /> : <Pause size={16} />}
-          </button>
-        )}
+        <button
+          type="button"
+          className={styles.pause}
+          onClick={() => setPaused(!paused)}
+          aria-label={paused ? 'Start rotating photos' : 'Pause rotating photos'}
+        >
+          {paused ? <Play size={16} /> : <Pause size={16} />}
+        </button>
       </div>
     </div>
   );

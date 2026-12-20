@@ -1,6 +1,6 @@
 .footer {
   position: relative;
-  background: var(--ink);
+  background: var(--system);
   padding: 3.5rem 1.5rem 2.5rem;
   border-top: 1px solid var(--line);
   overflow: hidden;
@@ -13,12 +13,12 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(31, 79, 224, 0.3) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--accent) 30%, transparent) 50%, transparent 100%);
 }
 
 .container {
   /* Light text on the navy footer. Set here, not on .footer, so the resume dialog keeps the page colours */
-  --foreground: #ffffff;
+  --foreground: var(--cloud);
   --text-muted: #c6d1e2;
   --text-faint: #a9b7cc;
   --accent: #a9c0ff;
@@ -159,8 +159,8 @@
 
 @media (hover: hover) {
   .iconBtn:hover {
-    background: rgba(31, 79, 224, 0.12);
-    border-color: rgba(31, 79, 224, 0.4);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
     color: var(--accent);
     transform: translateY(-2px);
   }
@@ -183,8 +183,8 @@
 
 @media (hover: hover) {
   .resumePill:hover {
-    background: rgba(31, 79, 224, 0.12);
-    border-color: rgba(31, 79, 224, 0.4);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
     color: var(--accent);
     transform: translateY(-2px);
   }
@@ -247,8 +247,8 @@
 
 @media (hover: hover) {
   .backToTopBtn:hover {
-    background: rgba(31, 79, 224, 0.12);
-    border-color: rgba(31, 79, 224, 0.35);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
     color: var(--accent);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(11, 27, 51, 0.11);

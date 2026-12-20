@@ -2,7 +2,7 @@
 .work {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 1.5rem;
+  gap: var(--space-3);
   list-style: none;
 }
 
@@ -21,16 +21,36 @@
   flex-direction: column;
   height: 100%;
   padding: 0.85rem;
-  background: var(--surface);
+  background: var(--card);
   border-radius: var(--radius-md);
 }
+
+/* Each project has its own colour */
+.work > li { --card: #dce6fb; }
+.work > li:nth-child(2) { --card: #e7e0f8; }
+.work > li:nth-child(3) { --card: #d3ebe2; }
+.work > li:nth-child(4) { --card: #cfe7ea; }
+.work > li:nth-child(5) { --card: #f7dccf; }
+.work > li:nth-child(6) { --card: #dfe3ee; }
+
+:global([data-theme='dark']) .work > li { --card: #24335f; }
+:global([data-theme='dark']) .work > li:nth-child(2) { --card: #352f5c; }
+:global([data-theme='dark']) .work > li:nth-child(3) { --card: #20423c; }
+:global([data-theme='dark']) .work > li:nth-child(4) { --card: #21414a; }
+:global([data-theme='dark']) .work > li:nth-child(5) { --card: #4d342f; }
+:global([data-theme='dark']) .work > li:nth-child(6) { --card: #303a56; }
 
 .shot {
   position: relative;
   height: clamp(15rem, 25vw, 25rem);
   overflow: hidden;
-  background: #e9edf5;
+  background: #f3f5fa;
   border-radius: calc(var(--radius-md) - 0.6rem);
+}
+
+/* Dimmed as one piece, so a chart still blends into its panel */
+:global([data-theme='dark']) .shot {
+  filter: brightness(0.88);
 }
 
 .shotImage {
@@ -159,7 +179,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin: 5rem 0 1.25rem;
+  margin: var(--space-6) 0 var(--space-3);
 }
 
 .moreHead h3 {
@@ -285,7 +305,7 @@
   }
 
   .moreHead {
-    margin-top: 3.25rem;
+    margin-top: var(--space-5);
   }
 
   .filters {

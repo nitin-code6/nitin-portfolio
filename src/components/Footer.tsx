@@ -93,7 +93,7 @@ export default function Footer() {
                   type="button"
                   onClick={() => setIsResumeModalOpen(true)}
                   className={styles.resumePill}
-                  aria-label="Select and Download Resume Version"
+                  aria-label="Resume, choose a version"
                   title="View Resume Options"
                   style={{ cursor: 'pointer', fontFamily: 'inherit' }}
                 >
@@ -117,7 +117,6 @@ export default function Footer() {
           <button
             onClick={scrollToTop}
             className={styles.backToTopBtn}
-            aria-label="Scroll to top of page"
           >
             <span>Back to top</span>
             <ArrowUp size={15} />

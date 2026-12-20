@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Download, Menu, X } from 'lucide-react';
+import { Download, Menu, Moon, Sun, X } from 'lucide-react';
 import ResumeModal from './ResumeModal';
 import styles from './Navbar.module.css';
 
@@ -13,6 +13,18 @@ const LINKS = [
   { name: 'About', id: 'about' },
   { name: 'Contact', id: 'contact' }
 ];
+
+function switchTheme() {
+  const root = document.documentElement;
+  const dark = root.dataset.theme !== 'dark';
+  if (dark) root.dataset.theme = 'dark';
+  else delete root.dataset.theme;
+  try {
+    localStorage.theme = dark ? 'dark' : 'light';
+  } catch {
+    // Private windows can refuse storage; the theme still applies to this visit
+  }
+}
 
 export default function Navbar() {
   const [active, setActive] = useState('');
@@ -58,7 +70,7 @@ export default function Navbar() {
 
       <header className={styles.header}>
         <div className={styles.bar}>
-          <Link href="/" className={styles.logo} aria-label="Nitin Kumar, home">NK</Link>
+          <Link href="/" className={styles.logo} aria-label="NK, Nitin Kumar home">NK</Link>
 
           <nav className={styles.links} aria-label="Primary Navigation">
             {LINKS.map((link) => (
@@ -73,12 +85,17 @@ export default function Navbar() {
             ))}
           </nav>
 
+          <button type="button" onClick={switchTheme} className={styles.theme} aria-label="Switch between light and dark">
+            <Moon size={19} className={styles.moon} />
+            <Sun size={19} className={styles.sun} />
+          </button>
+
           <button
             type="button"
             onClick={openResume}
             className={styles.resume}
             aria-haspopup="dialog"
-            aria-label="Select and Download Resume Version"
+            aria-label="Resume, choose a version"
           >
             <Download size={16} /> Resume
           </button>

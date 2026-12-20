@@ -128,7 +128,7 @@
 @media (min-width: 960px) {
   .grid {
     grid-template-columns: 1fr 1.1fr;
-    gap: 6rem;
+    gap: var(--space-6);
   }
 }
 
