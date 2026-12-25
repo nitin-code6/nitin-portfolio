@@ -230,6 +230,12 @@
   }
 }
 
+@media (max-width: 339px) {
+  .social {
+    width: 2rem;
+  }
+}
+
 /* Phones held sideways */
 @media (min-aspect-ratio: 21/20) and (max-height: 500px) {
   .hero {
@@ -291,6 +297,13 @@
       top: 0;
       height: 100svh;
       min-height: 0;
+    }
+
+    /* Held to the bottom edge, so on a short screen it reaches up into the space the name leaves
+       instead of being pushed off the bottom */
+    .body {
+      position: absolute;
+      inset: auto 0 0;
     }
 
     .nameWord,
@@ -426,6 +439,26 @@
 
     .cue {
       display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (max-height: 600px) and (max-aspect-ratio: 21/20) {
+  @supports (animation-timeline: view()) {
+    .hero {
+      --name: min(34vw, 15.5svh);
+    }
+
+    .portrait {
+      height: min(48svh, 125vw);
+    }
+
+    .actions {
+      margin-top: 0.9rem;
+    }
+
+    .meta {
+      margin-top: 0.35rem;
     }
   }
 }
