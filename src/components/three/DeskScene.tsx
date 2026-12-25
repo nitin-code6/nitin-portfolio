@@ -57,17 +57,17 @@ function Hotspot({ label, target, labelAt, children }: {
   );
 }
 
-const LOOK = new THREE.Vector3(0, 1.2, 0);
+const LOOK = new THREE.Vector3(0, 1.75, 0);
 const FOV = 28;
 
 // Extra pixels keep small details clean, even on ordinary screens. Slow devices step down, but never to blurry.
 const startingDpr = () => Math.min(2, Math.max(window.devicePixelRatio, 1.5));
 const LOWEST_DPR = 1.25;
 
-// Fits the desk to any canvas shape, sitting low so it stands in front of the name
+// Fits the desk and its wall to any canvas shape
 function CameraRig({ still }: { still: boolean }) {
   const pointer = useWindowPointer();
-  const view = useRef({ yaw: 0.3, pitch: 0.26, zoom: 1 });
+  const view = useRef({ yaw: 0.42, pitch: 0.3, zoom: 1 });
 
   useFrame(({ camera, size }, delta) => {
     const cam = camera as THREE.PerspectiveCamera;
@@ -79,13 +79,13 @@ function CameraRig({ still }: { still: boolean }) {
     const py = still ? 0 : pointer.current.y;
     const step = Math.min(delta, 0.05);
     const v = view.current;
-    v.yaw = THREE.MathUtils.damp(v.yaw, 0.3 - progress * 0.24 + px * 0.13, 3.5, step);
-    v.pitch = THREE.MathUtils.damp(v.pitch, 0.26 - progress * 0.1 - py * 0.06, 3.5, step);
+    v.yaw = THREE.MathUtils.damp(v.yaw, 0.42 - progress * 0.36 + px * 0.13, 3.5, step);
+    v.pitch = THREE.MathUtils.damp(v.pitch, 0.3 - progress * 0.14 - py * 0.07, 3.5, step);
     v.zoom = THREE.MathUtils.damp(v.zoom, 1 - progress * 0.18, 3.5, step);
 
     const half = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
-    const fitWidth = 10.6 / (landscape ? 0.78 : 1) / (2 * half * aspect);
-    const fitHeight = 6.3 / (2 * half);
+    const fitWidth = 11.6 / (landscape ? 0.78 : 1) / (2 * half * aspect);
+    const fitHeight = 8 / (2 * half);
     const distance = Math.max(fitWidth, fitHeight) * v.zoom;
 
     cam.aspect = aspect;
@@ -252,13 +252,13 @@ export default function DeskScene({ active, onReady }: { active: boolean; onRead
       <Hotspot label="About me" target="about" labelAt={[-3.15, 2.2, 0.35]}>
         <PhotoFrame animate={!still} />
       </Hotspot>
-      <Hotspot label="How the systems work" target="system-design" labelAt={[3.2, 1.1, 0.5]}>
+      <Hotspot label="How the systems work" target="system-design" labelAt={[3.2, 3.3, -0.4]}>
         <ServerRack animate={!still} />
       </Hotspot>
       <Hotspot label="What I work with" target="skills" labelAt={[1.8, 1.95, 0.95]}>
         <Books />
       </Hotspot>
-      <Hotspot label="Experience and certificates" target="experience" labelAt={[3.2, 3.8, -0.4]}>
+      <Hotspot label="Experience and certificates" target="experience" labelAt={[3.1, 5.2, -1.8]}>
         <WallCertificate />
       </Hotspot>
       <Keyboard />

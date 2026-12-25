@@ -33,10 +33,18 @@
 .hint {
   position: absolute;
   bottom: 2rem;
-  left: 24%;
+  /* lines up with the page's right edge, above the buttons */
+  right: max(2rem, calc((100% - 85rem) / 2 + 2rem));
   font-size: var(--text-sm);
   color: var(--text-muted);
   pointer-events: none;
+}
+
+/* Clear of the text, where the desk reaches down beside it (see .scene in Hero.module.css) */
+@media (min-width: 1200px) {
+  .hint {
+    bottom: 7.5rem;
+  }
 }
 
 /* Only where there is a mouse, and room beside the desk */

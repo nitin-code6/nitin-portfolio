@@ -190,7 +190,7 @@ export function PhotoFrame({ animate }: { animate: boolean }) {
   );
 }
 
-const BLADES = 4;
+const BLADES = 6;
 const LEDS = 8;
 const LED_ON = new THREE.Color(AMBER).multiplyScalar(2.4);
 const LED_OFF = new THREE.Color('#3a2c17');
@@ -228,7 +228,7 @@ export function ServerRack({ animate }: { animate: boolean }) {
 
   return (
     <group position={[3.2, 0, -0.6]} rotation={[0, -0.26, 0]}>
-      <RoundedBox args={[1.5, 2.1, 1.4]} radius={0.06} position={[0, 1.05, 0]} castShadow receiveShadow>
+      <RoundedBox args={[1.5, 2.95, 1.4]} radius={0.06} position={[0, 1.475, 0]} castShadow receiveShadow>
         <meshStandardMaterial color="#33415e" metalness={0.5} roughness={0.42} />
       </RoundedBox>
       {Array.from({ length: BLADES }, (_, i) => (
@@ -404,11 +404,11 @@ const CERTIFICATE = ['/certificates/nptel-algorithms-and-analysis.jpg'];
 export function WallCertificate() {
   const [certificate] = usePictures(CERTIFICATE);
   return (
-    <group position={[3.2, 2.83, -0.45]} rotation={[-0.1, -0.26, 0]}>
-      <RoundedBox args={[2.05, 1.5, 0.08]} radius={0.03} castShadow>
+    <group position={[3.1, 4.14, -1.88]}>
+      <RoundedBox args={[2.4, 1.75, 0.08]} radius={0.03} castShadow>
         <meshStandardMaterial color="#c9954a" metalness={0.7} roughness={0.32} />
       </RoundedBox>
-      <Picture map={certificate} size={[1.9, 1.344]} z={0.043} />
+      <Picture map={certificate} size={[2.24, 1.585]} z={0.043} />
     </group>
   );
 }
@@ -446,6 +446,9 @@ export function Room() {
     <group>
       <RoundedBox args={[9.4, 0.24, 4.3]} radius={0.07} position={[0, -0.12, 0]} castShadow receiveShadow>
         <meshStandardMaterial map={wood} roughness={0.48} metalness={0.05} />
+      </RoundedBox>
+      <RoundedBox args={[9.4, 5.5, 0.2]} radius={0.07} position={[0, 2.45, -2.05]} receiveShadow>
+        <meshStandardMaterial color="#4a72cf" roughness={0.92} />
       </RoundedBox>
       <RoundedBox args={[3.6, 0.02, 1.4]} radius={0.01} position={[-0.1, 0.01, 0.95]} receiveShadow>
         <meshStandardMaterial color="#1c2f57" roughness={0.95} />

@@ -42,13 +42,20 @@
   }
 }
 
-/* Pulled up over the lower part of the letters */
+/* The wall just touches the letters, so the name stays readable above it */
 .scene {
   position: relative;
   z-index: 1;
   flex: 1 1 22rem;
   min-height: 20rem;
-  margin-top: -8.5vw;
+  margin-top: -2.5vw;
+}
+
+/* On wide screens the desk reaches down between the text and the buttons */
+@media (min-aspect-ratio: 21/20) and (min-width: 1200px) {
+  .scene {
+    margin-bottom: -5.5rem;
+  }
 }
 
 .foot {
@@ -169,7 +176,7 @@
     flex: none;
     height: clamp(15rem, 74vw, 46svh);
     min-height: 0;
-    margin-top: -11vw;
+    margin-top: -4vw;
   }
 
   .foot {

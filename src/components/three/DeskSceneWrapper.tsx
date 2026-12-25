@@ -53,10 +53,10 @@ export default function DeskSceneWrapper({ className }: { className?: string }) 
   return (
     <div ref={ref} className={className} data-ready={ready}>
       <Image
-        src="/desk/desk.webp"
+        src="/desk/desk-with-wall.webp"
         alt="A 3D model of Nitin's desk: his apps on the monitor, a framed photo, a server rack, an NPTEL certificate, and books on DSA, system design and applied AI."
         width={2120}
-        height={1260}
+        height={1462}
         sizes="(min-aspect-ratio: 21/20) 60vw, 100vw"
         preload
         className={styles.picture}
