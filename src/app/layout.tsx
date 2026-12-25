@@ -10,7 +10,7 @@ const body = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-
 const applyTheme = `try{if(localStorage.theme==="dark")document.documentElement.dataset.theme="dark"}catch{}`;
 
 export const viewport: Viewport = {
-  themeColor: "#2b4fbe",
+  themeColor: "#34508f",
   width: "device-width",
   initialScale: 1
 };

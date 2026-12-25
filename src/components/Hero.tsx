@@ -26,20 +26,20 @@ export default function Hero() {
       {/* Taller than the screen: the hero holds still inside it while scrolling plays the next part */}
       <div className={styles.stage}>
         <div className={styles.hero}>
-          {/* The portrait stands in front of the letters */}
-          <h1 className={styles.name}>
-            {hero.name.split(' ').map((word, i) => (
-              <Fragment key={word}>
-                {i > 0 && ' '}
-                <span className={styles.nameWord}>
-                  <span className={styles.nameRise}>{word}</span>
-                </span>
-              </Fragment>
-            ))}
-          </h1>
           <Portrait className={styles.portrait} />
 
           <div className={`container ${styles.body}`}>
+            <h1 className={styles.name}>
+              {hero.name.split(' ').map((word, i) => (
+                <Fragment key={word}>
+                  {i > 0 && ' '}
+                  <span className={styles.nameWord}>
+                    <span className={styles.nameRise}>{word}</span>
+                  </span>
+                </Fragment>
+              ))}
+            </h1>
+
             <div className={styles.lead}>
               <p className={styles.role}>{hero.role}, {hero.location}</p>
               <div className={styles.actions}>

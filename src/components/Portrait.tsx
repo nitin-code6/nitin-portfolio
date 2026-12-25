@@ -31,8 +31,8 @@ export default function Portrait({ className }: { className: string }) {
       <div className={styles.glow} />
       <div className={styles.reveal}>
         <Image
-          src="/hero/portrait-faded.webp"
-          alt="Portrait of Nitin Kumar, lit in blue from one side and coral from the other"
+          src="/hero/portrait-dusk.webp"
+          alt="Portrait of Nitin Kumar, in soft evening light"
           width={1120}
           height={1400}
           sizes="(min-aspect-ratio: 21/20) 50vw, min(100vw, 60svh)"

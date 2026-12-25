@@ -1,31 +1,84 @@
-.row {
+.list {
   display: grid;
-  gap: 0.4rem 2.5rem;
-  padding: 1.6rem 0;
-  border-top: 2px solid var(--foreground);
+  gap: 2.75rem;
 }
 
-.name {
-  font-weight: 600;
+.row {
+  --tip: -4deg;
+  display: grid;
+  gap: 1rem 4rem;
+}
+
+.row h3 {
+  font-size: var(--text-xl);
+}
+
+.row p {
+  max-width: 22rem;
+  margin-top: 0.35rem;
   color: var(--text-muted);
 }
 
-.skills {
-  font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 3.1vw, 2.6rem);
-  font-stretch: 72%;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.012em;
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.75rem;
+}
+
+/* Each skill is a soft key: a top you could press, on a base you can see */
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  font-weight: 600;
   color: var(--foreground);
+  background: linear-gradient(#ffffff, #f5f7fb);
+  border-radius: 0.9rem;
+  box-shadow: 0 5px 0 #cdd6e4, 0 14px 18px -8px rgba(36, 52, 84, 0.28);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.key svg {
+  color: #46608f;
+}
+
+:global([data-theme='dark']) .key {
+  background: linear-gradient(#2b3858, #26324f);
+  box-shadow: 0 5px 0 #121828, 0 14px 18px -8px rgba(0, 0, 0, 0.5);
+}
+
+:global([data-theme='dark']) .key svg {
+  color: #a9bdff;
 }
 
 @media (min-width: 860px) {
   .row {
-    grid-template-columns: 17rem 1fr;
+    grid-template-columns: 19rem 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .keys {
+    gap: 0.7rem 0.55rem;
   }
 
-  .name {
-    padding-top: 0.45rem;
+  .key {
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    font-size: var(--text-sm);
+  }
+}
+
+@media (hover: hover) {
+  .key:hover {
+    box-shadow: 0 1px 0 #cdd6e4, 0 5px 8px -5px rgba(36, 52, 84, 0.3);
+    transform: translateY(4px);
+  }
+
+  :global([data-theme='dark']) .key:hover {
+    box-shadow: 0 1px 0 #121828, 0 5px 8px -5px rgba(0, 0, 0, 0.5);
   }
 }

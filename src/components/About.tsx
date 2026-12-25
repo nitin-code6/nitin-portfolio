@@ -1,22 +1,23 @@
 import PhotoCarousel from './PhotoCarousel';
+import Words from './Words';
 import styles from './About.module.css';
 
 const steps = [
   {
     title: 'Algorithms',
-    detail: 'A coding workshop pulled me in. I solved a problem a day for 100 days in public, then kept going past 700.'
+    detail: 'A coding workshop pulled me in. I solved a problem a day for 100 days, in public, then kept going past 700.'
   },
   {
-    title: 'Full-stack and systems',
-    detail: 'I built MERN apps, broke them, debugged the event loop, and finished an internship shipping real features.'
+    title: 'Whole applications',
+    detail: 'I built complete web apps, broke them, fixed them, and finished an internship shipping real features.'
   },
   {
     title: 'Applied AI',
-    detail: 'RAG pipelines, agents, and MCP tools, with deterministic code checking what the model says.'
+    detail: 'Assistants that search, use tools and answer questions, with ordinary code checking what the AI says.'
   },
   {
-    title: 'DevOps and agentic AI',
-    detail: 'What I am learning now: Kubernetes, CI/CD, and multi-agent workflows.'
+    title: 'Learning now',
+    detail: 'Running software at scale with Kubernetes and CI/CD, and AI agents that work together.'
   }
 ];
 
@@ -25,12 +26,12 @@ export default function About() {
     <section id="about" className="section" aria-label="About">
       <div className={`container ${styles.grid}`}>
         <div>
-          <div className={`sectionHead ${styles.head}`}>
-            <h2>From civil engineering to backends</h2>
+          <div className={`sectionHead words ${styles.head}`}>
+            <h2><Words text={"From civil engineering to software"} /></h2>
           </div>
           <div className={`${styles.story} reveal`}>
-            <p className={styles.lead}>
-              When I joined NIT Calicut as a Civil Engineering student, I didn&apos;t know that coding would become my life&apos;s passion.
+            <p className={`${styles.lead} words`}>
+              <Words text={"When I joined NIT Calicut as a Civil Engineering student, I didn't know that coding would become my life's passion."} />
             </p>
             <p>
               It started with a coding workshop. I was captivated by how any problem, no matter how intimidating, could be broken down into small pieces through pure logic. That spark led me to C++, data structures, and algorithms.

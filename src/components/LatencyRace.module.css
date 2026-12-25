@@ -3,26 +3,6 @@
   gap: 1rem;
 }
 
-.title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-
-.again {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  white-space: nowrap;
-  color: var(--foreground);
-}
-
 .run {
   --done: 1;
   display: grid;
@@ -32,14 +12,8 @@
 }
 
 .name {
-  font-size: var(--text-sm);
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--text-muted);
-}
-
-.name strong {
-  margin-right: 0.35rem;
-  color: var(--foreground);
 }
 
 .time {
@@ -75,10 +49,4 @@
 
 .run:last-child[data-done='true'] .time {
   color: var(--lamp);
-}
-
-@media (hover: hover) {
-  .again:hover {
-    color: var(--lamp);
-  }
 }

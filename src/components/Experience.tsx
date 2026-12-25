@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Tilt from './Tilt';
 import CertificateModal, { type Certificate } from './CertificateModal';
+import Words from './Words';
 import styles from './Experience.module.css';
 
 interface TimelineItem {
@@ -20,13 +21,14 @@ const timeline: TimelineItem[] = [
     title: 'DevOps Intern',
     place: 'Youth Dreamers Foundation (YDF)',
     date: 'Sep 2026 to now',
-    summary: 'Prototyping an MCP server that connects LLM clients and AI agents to Moodle LMS through structured tools.'
+    summary: 'Building a bridge that lets AI assistants work inside Moodle, an online learning platform.',
+    points: ['Prototyping an MCP server that connects LLM clients and AI agents to Moodle LMS through structured tools.']
   },
   {
     title: 'Web Development Intern',
     place: 'Unified Mentor, remote',
     date: 'May to Jul 2026',
-    summary: 'Built and deployed the FerryFlow ferry operations platform, and built the Rentora rental platform.',
+    summary: 'Built and launched FerryFlow, which runs ferry schedules and bookings, and built Rentora, a home rental platform.',
     points: [
       'Real-time state synchronization across ferry scheduling screens using Socket.IO.',
       'RESTful APIs in Express.js for booking management and route tracking.',
@@ -40,7 +42,7 @@ const timeline: TimelineItem[] = [
     date: '2023 to 2027',
     note: 'CGPA: 8',
     summary:
-      'Final year. Moved into software through self-directed coursework in distributed computing, operating systems, networks, and databases.'
+      'Final year. Taught myself software alongside the degree: distributed computing, operating systems, networks, and databases.'
   },
   {
     title: 'Senior Secondary (12th Science), BSEB',
@@ -87,11 +89,11 @@ const certificates: CertificateItem[] = [
 ];
 
 const honors = [
-  { title: 'Foundation For Excellence (FFE) Scholar', detail: 'Merit-based nationwide engineering fellowship.' },
-  { title: '700+ DSA problems solved', detail: 'LeetCode and GeeksForGeeks.' },
-  { title: '1700+ rating on GeeksForGeeks', detail: 'Competitive problem solving.' },
-  { title: '100 Days of Code', detail: 'Daily public posts on X.' },
-  { title: 'LeetCode SQL 50 badge', detail: 'Joins, aggregations, and window queries.' }
+  { title: 'Foundation For Excellence (FFE) Scholar', detail: 'A nationwide, merit-based engineering fellowship.' },
+  { title: '700+ coding problems solved', detail: 'On LeetCode and GeeksForGeeks.' },
+  { title: '1700+ rating on GeeksForGeeks', detail: 'For competitive problem solving.' },
+  { title: '100 Days of Code', detail: 'One problem a day, shared publicly on X.' },
+  { title: 'LeetCode SQL 50 badge', detail: 'Fifty database challenges, from joins to window queries.' }
 ];
 
 export default function Experience() {
@@ -100,8 +102,8 @@ export default function Experience() {
   return (
     <section id="experience" className="section" aria-label="Experience, education and honors">
       <div className="container">
-        <div className="sectionHead">
-          <h2>Experience and education</h2>
+        <div className="sectionHead words">
+          <h2><Words text={"Experience and education"} /></h2>
         </div>
 
         <ol className={styles.timeline}>
@@ -116,7 +118,7 @@ export default function Experience() {
                 </p>
                 <p className={styles.summary}>{item.summary}</p>
                 {item.points && (
-                  <ul className={styles.points}>
+                  <ul className={`${styles.points} cascade`}>
                     {item.points.map((point) => <li key={point}>{point}</li>)}
                   </ul>
                 )}
@@ -154,7 +156,7 @@ export default function Experience() {
             ))}
           </div>
 
-          <ul className={`${styles.honors} reveal`}>
+          <ul className={`${styles.honors} cascade`}>
             {honors.map((h) => (
               <li key={h.title}>
                 <strong>{h.title}</strong>

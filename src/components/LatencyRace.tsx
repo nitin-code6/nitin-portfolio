@@ -1,18 +1,17 @@
 'use client';
 import { useCallback, useEffect, useRef } from 'react';
-import { RotateCcw } from 'lucide-react';
 import styles from './LatencyRace.module.css';
 
 // Measured on CodeArena's submission endpoint, in milliseconds
 const RUNS = [
-  { name: 'Before', how: 'code runs inside the request', ms: 4748 },
-  { name: 'After', how: 'code runs from a queue', ms: 176 }
+  { name: 'Before', ms: 4748 },
+  { name: 'After my redesign', ms: 176 }
 ];
 
 const format = (ms: number) => `${Math.round(ms).toLocaleString('en-US')} ms`;
 
 // Replays one request before and after the fix at real speed, so the difference is felt and not just read.
-// It plays each time it comes into view, and again from the button. The finished state is what the server sends.
+// It plays each time it comes into view. The finished state is what the server sends.
 export default function LatencyRace() {
   const ref = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
@@ -72,18 +71,10 @@ export default function LatencyRace() {
   }, [play, show]);
 
   return (
-    <div className={styles.race} ref={ref} role="group" aria-label="One CodeArena submission, before and after">
-      <p className={styles.title}>
-        The same request, at real speed
-        <button type="button" onClick={play} className={styles.again}>
-          <RotateCcw size={15} /> Run again
-        </button>
-      </p>
+    <div className={styles.race} ref={ref} role="group" aria-label="How long one CodeArena submission took, before and after the redesign">
       {RUNS.map((run) => (
         <div key={run.name} className={styles.run} data-ms={run.ms} data-done="true">
-          <p className={styles.name}>
-            <strong>{run.name}</strong> {run.how}
-          </p>
+          <p className={styles.name}>{run.name}</p>
           <p className={styles.time}>
             <span className="sr-only">{format(run.ms)}</span>
             <span aria-hidden="true" data-time>{format(run.ms)}</span>

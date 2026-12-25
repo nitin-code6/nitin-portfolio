@@ -70,7 +70,7 @@ export const portfolioData: PortfolioData = {
   hero: {
     name: "Nitin Kumar",
     role: "Backend and AI engineer",
-    pitch: "I cut CodeArena's submission latency from 4,748 ms to 176 ms by moving code execution onto a queue. I build backends and AI systems like that: designed for failure, then measured.",
+    pitch: "I build the part of software you never see, the part that keeps it fast and working. On CodeArena, my coding platform, a submission used to take 4.7 seconds to go through. Now it takes 0.2.",
     statusBadge: "Open to 2027 roles",
     location: "NIT Calicut, India",
     socials: {
@@ -82,27 +82,27 @@ export const portfolioData: PortfolioData = {
   },
   proofStrip: [
     {
-      label: "DSA problems solved",
+      label: "Coding problems solved",
       value: "700+",
-      detail: "LeetCode & GFG (1700+ Rating)",
+      detail: "On LeetCode and GeeksForGeeks, rated 1700+",
       link: "https://github.com/nitin-code6"
     },
     {
-      label: "Automated tests",
+      label: "Automated tests written",
       value: "177+",
-      detail: "86 ReelFinder + 69 RxGuard + 22 SupportDesk",
+      detail: "Across ReelFinder, RxGuard and SupportDesk",
       link: "https://github.com/nitin-code6/reelfinder-ai"
     },
     {
-      label: "Live apps",
+      label: "Live apps you can open",
       value: "4",
-      detail: "Rentora, SupportDesk, ReelFinder & FerryFlow",
+      detail: "Rentora, SupportDesk, ReelFinder and FerryFlow",
       link: "#projects"
     },
     {
-      label: "Higher throughput",
+      label: "More submissions handled",
       value: "282x",
-      detail: "CodeArena submissions, 0.2 to 56.4 req/s",
+      detail: "CodeArena, from 0.2 to 56.4 every second",
       link: "#system-design"
     }
   ],
@@ -112,7 +112,7 @@ export const portfolioData: PortfolioData = {
       title: "CodeArena",
       role: "Asynchronous Online Judge & Developer Platform",
       category: "distributed",
-      tagline: "Queue-backed code judge and developer feed, with live verdicts over SSE.",
+      tagline: "A platform where people practise coding problems and see their results live.",
       whyItMatters: "Running sandboxed execution inside the HTTP request keeps every submission open for seconds and slows unrelated API traffic.",
       measurableOutcome: "Moving submissions to an async queue cut endpoint latency from 4,748 ms to 176 ms and raised ingestion throughput from 0.2 to 56.4 req/s (autocannon). Code execution itself continues in background workers.",
       problem: "The original design waited on Judge0 inside the submission request, so each request stayed open for the whole compile-and-run cycle.",
@@ -129,7 +129,7 @@ export const portfolioData: PortfolioData = {
       title: "Rentora",
       role: "Real-Time Property Rental Platform",
       category: "distributed",
-      tagline: "Rentals, amenity booking, and maintenance tracking with live chat for four user roles.",
+      tagline: "Rent a home, book shared spaces and follow repairs, with live chat for everyone involved.",
       whyItMatters: "Tenants, landlords, and maintenance staff usually work across disconnected channels, so repairs stall and shared amenities get double-booked.",
       measurableOutcome: "Live on Netlify. Prevents overlapping bookings on the server and tracks maintenance against a 48-hour resolution target and a 90% completion KPI.",
       problem: "Hourly amenity slots and property rentals both need overlap checks, while repair progress stays invisible to the tenant who reported it.",
@@ -147,7 +147,7 @@ export const portfolioData: PortfolioData = {
       title: "CiteFlow",
       role: "Multi-Tenant Hybrid RAG Engine",
       category: "ai",
-      tagline: "Dense and BM25 search fused by rank, with every citation checked by an LLM judge.",
+      tagline: "Ask your documents a question and get an answer whose sources have been checked.",
       whyItMatters: "A RAG answer is only useful if its sources really support it, and most pipelines never check.",
       measurableOutcome: "Verifies each [N] citation against its source text, and answers \"I don't know\" before generation when retrieval confidence falls below 0.35. CI enforces an 80% coverage gate.",
       problem: "Vector search misses exact terms, keyword search misses meaning, and generators still answer when retrieval finds nothing relevant.",
@@ -164,7 +164,7 @@ export const portfolioData: PortfolioData = {
       title: "SupportDesk",
       role: "AI Support Operations Platform",
       category: "ai",
-      tagline: "Intelligent support triage and automated engineering escalation engine.",
+      tagline: "Reads customer support tickets, sorts them by urgency and hands engineers a clear summary.",
       whyItMatters: "Engineers lose hours reviewing raw support tickets with missing reproduction steps, ambiguous logs, and manual context retrieval.",
       measurableOutcome: "22 passing PyTests; deployed live on Render with automated triage, root-cause diagnosis, and structured 1-click engineering escalations.",
       problem: "Unstructured customer tickets create communication friction between front-line support and core engineering teams, inflating MTTR.",
@@ -182,7 +182,7 @@ export const portfolioData: PortfolioData = {
       title: "ReelFinder AI",
       role: "Screenplay Viral Moment Extraction",
       category: "ai",
-      tagline: "AI screenplay analyzer ranking 20–60s viral hooks and climax timestamps.",
+      tagline: "Reads a screenplay and finds the 20 to 60 second moments most likely to hook viewers.",
       whyItMatters: "Content teams manually parse hundreds of screenplay pages to identify promotional cuts for short-form social campaigns.",
       measurableOutcome: "86 passing unit & integration tests; deployed live on Render with automated narrative tension scoring and timestamped cut exports.",
       problem: "Locating high-engagement moments across multi-episode episodic screenplays requires significant manual editorial review.",
@@ -200,7 +200,7 @@ export const portfolioData: PortfolioData = {
       title: "AutoApply",
       role: "AI Job Search & Application Automation",
       category: "ai",
-      tagline: "Scores jobs against your resume, fills Easy Apply forms, and tracks recruiter replies.",
+      tagline: "Finds jobs that fit your resume, fills in the forms and keeps track of recruiter replies.",
       whyItMatters: "Job seekers lose hours to listings that never fit and to retyping the same answers into every application form.",
       measurableOutcome: "Scores every role 0–100 against multiple resumes, applies through the user's own Chrome session without storing LinkedIn credentials, and moves Kanban cards when a recruiter replies.",
       problem: "Finding, filtering, applying, and following up happen in separate tools, with nothing linking a listing to its eventual reply.",
@@ -476,29 +476,29 @@ export const portfolioData: PortfolioData = {
   ],
   skills: [
     {
-      name: "Exploring: DevOps & Agentic AI",
-      description: "Cloud automation & autonomous agent architectures.",
-      skills: ["DevOps", "Agentic AI", "Kubernetes", "CI/CD Actions", "FastMCP", "Multi-Agent Workflows"]
-    },
-    {
-      name: "Backend & Distributed Systems",
-      description: "High-concurrency microservices & event streaming.",
+      name: "Backend and live systems",
+      description: "The engine room: many people using an app at once, all kept in step.",
       skills: ["Node.js", "Express.js", "Apache Kafka", "Redis", "Bull", "Socket.IO", "SSE", "Judge0"]
     },
     {
-      name: "Core Languages & Systems",
-      description: "Compiled systems programming & algorithmic depth.",
-      skills: ["C++20", "TypeScript", "JavaScript", "Python", "Data Structures", "LLD & Patterns"]
-    },
-    {
-      name: "Applied AI & GenAI",
-      description: "Production RAG & deep sequence modeling.",
+      name: "Applied AI",
+      description: "Search, assistants and predictions built on AI models.",
       skills: ["Hybrid RAG", "LangGraph", "MCP", "pgvector", "Playwright Agents", "PyTorch", "LSTM-VAE"]
     },
     {
-      name: "Databases & Infrastructure",
-      description: "Persistent storage, caching & cloud pipelines.",
+      name: "Languages and foundations",
+      description: "What I write in, and the thinking underneath.",
+      skills: ["C++20", "TypeScript", "JavaScript", "Python", "Data Structures", "LLD & Patterns"]
+    },
+    {
+      name: "Data and infrastructure",
+      description: "Where information is kept, and how an app gets online.",
       skills: ["MongoDB", "PostgreSQL", "SQLite", "Redis", "Docker", "Linux CLI", "Git", "Render PaaS"]
+    },
+    {
+      name: "Learning right now",
+      description: "Running software at scale, and AI that works in teams.",
+      skills: ["DevOps", "Agentic AI", "Kubernetes", "CI/CD Actions", "FastMCP", "Multi-Agent Workflows"]
     }
   ],
   about: {

@@ -1,0 +1,258 @@
+.gallery {
+  --card: min(78vw, 42rem, 64svh);
+}
+
+/* As wide as the window, so the curve runs off into the mist on both sides */
+.stage {
+  --x: 0;
+  --y: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: calc(var(--card) * 0.625 + 2.5rem);
+  margin-left: calc(50% - 50vw);
+  overflow-x: clip;
+  perspective: 90rem;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+/* The gallery leans gently towards the mouse */
+.curve {
+  position: relative;
+  width: var(--card);
+  aspect-ratio: 16 / 10;
+  transform: rotateX(calc(var(--y) * -2.5deg)) rotateY(calc(var(--x) * 4deg));
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #f7f9fb;
+  border-radius: 1.25rem;
+  box-shadow: 0 2.5rem 4rem -2.25rem rgba(36, 52, 84, 0.45), 0 0 0 1px rgba(36, 52, 84, 0.07);
+  cursor: inherit;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--work);
+  opacity: var(--mist);
+}
+
+.card:focus-visible {
+  outline-offset: 6px;
+}
+
+.shot {
+  object-fit: cover;
+  object-position: top left;
+  pointer-events: none;
+}
+
+.diagram {
+  padding: 1.25rem;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
+/* A pool of soft light under the card at the front */
+.floor {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--card) * 1.3);
+  height: 5rem;
+  background: radial-gradient(closest-side, rgba(74, 98, 146, 0.24), transparent);
+  translate: -50% 55%;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.arrow {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--foreground);
+  background: var(--surface);
+  border-radius: var(--radius-full);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.names {
+  display: flex;
+  list-style: none;
+}
+
+.name {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: var(--radius-full);
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.name[aria-current='true'] {
+  color: var(--foreground);
+  background: var(--surface);
+}
+
+.captions {
+  display: grid;
+  margin-top: 1rem;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  justify-self: center;
+  max-width: 38rem;
+  text-align: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
+
+.caption[data-front='true'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease 0.25s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+}
+
+.caption h3 {
+  font-size: var(--text-2xl);
+}
+
+.caption p {
+  margin: 0.4rem 0 1.25rem;
+  color: var(--text-muted);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.action {
+  gap: 0.4rem;
+}
+
+.code {
+  width: 3rem;
+  padding: 0;
+}
+
+:global([data-theme='dark']) .shot {
+  filter: brightness(0.86);
+}
+
+/* A chart takes the card's own colour, so the card is dimmed instead of the picture */
+:global([data-theme='dark']) .card {
+  background: #d9dee6;
+}
+
+:global([data-theme='dark']) .diagram {
+  filter: none;
+}
+
+:global([data-theme='dark']) .floor {
+  background: radial-gradient(closest-side, rgba(150, 175, 230, 0.2), transparent);
+}
+
+@media (hover: hover) {
+  .arrow:hover {
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+
+  .name:hover {
+    color: var(--foreground);
+  }
+}
+
+/* Phones swipe the gallery itself; dots would repeat what the caption says */
+@media (max-width: 759px) {
+  .stage {
+    height: calc(var(--card) * 0.625 + 1.5rem);
+    perspective: 60rem;
+  }
+
+  .card {
+    border-radius: 0.9rem;
+  }
+
+  .controls {
+    margin-top: 1rem;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+  }
+
+  .actions > * {
+    padding-inline: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .actions > .code {
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  .names {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .name {
+    width: 1.5rem;
+    min-height: 44px;
+    padding: 0;
+    overflow: hidden;
+    font-size: 0;
+    background: none !important;
+  }
+
+  .name::before {
+    content: '';
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: auto;
+    background: var(--control-line);
+    border-radius: var(--radius-full);
+    transition: scale 0.3s ease, background-color 0.3s ease;
+  }
+
+  .name[aria-current='true']::before {
+    background: var(--foreground);
+    scale: 1.5;
+  }
+}

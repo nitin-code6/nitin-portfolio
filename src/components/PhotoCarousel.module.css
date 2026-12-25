@@ -25,7 +25,7 @@
   inset: 0;
   overflow: hidden;
   background: #dbe6fa;
-  border: 0.5rem solid #b98a45;
+  border: 0.5rem solid #ffffff;
   border-radius: var(--radius-sm);
   box-shadow: 0 1.5rem 2.5rem -1.25rem rgba(11, 27, 51, 0.45);
   backface-visibility: hidden;
@@ -95,4 +95,8 @@
     color: var(--accent);
     background: var(--surface);
   }
+}
+
+:global([data-theme='dark']) .face {
+  border-color: #2a3654;
 }

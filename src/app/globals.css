@@ -1,12 +1,12 @@
 :root {
   /* One calm colour per section, taken from the 3D desk */
-  --hero: #2b4fbe;
-  --work: #fbf1d6;
-  --paper: #fbfaf7;
-  --system: #1b2745;
-  --skills: #d5ebdd;
-  --about: #dfe7fb;
-  --contact: #f8dfd3;
+  --hero: #34508f;
+  --work: #e6ebf2;
+  --paper: #faf9f7;
+  --system: #2b3c69;
+  --skills: #e6ebf2;
+  --about: #faf9f7;
+  --contact: #34508f;
   --on-sheet: var(--ink);
 
   /* Soft stand-ins for pure black and pure white */
@@ -20,7 +20,7 @@
   --text-lg: 1.1875rem;
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
-  --text-3xl: clamp(2.9rem, 7.4vw, 6.25rem);
+  --text-3xl: clamp(2.6rem, 5.2vw, 4.5rem);
 
   /* Every large gap on the site */
   --space-1: 0.5rem;
@@ -52,7 +52,7 @@
   --text-soft: #2a3551;
   --text-muted: #4a546c;
   --text-faint: #5d677e;
-  --accent: #2b4fbe;
+  --accent: #34508f;
   --accent-hover: var(--ink);
   --on-accent: var(--cloud);
   --line: rgba(23, 33, 59, 0.16);
@@ -61,79 +61,75 @@
   --negative: #b3261e;
 }
 
-#top {
-  --background: var(--hero);
+/* The three dusk sections share one light: blue from one side, rose from the other */
+#top,
+#system-design,
+#contact {
   --foreground: var(--cloud);
-  --text-muted: #e2e8fb;
+  --text-soft: #eef1fa;
+  --text-muted: #dde4f4;
+  --text-faint: #c9d3ea;
   --accent: var(--lamp);
   --accent-hover: var(--cloud);
   --on-accent: var(--ink);
-  --line: rgba(246, 247, 251, 0.3);
+  --surface: rgba(246, 247, 251, 0.1);
+  --surface-raised: rgba(246, 247, 251, 0.18);
+  --line: rgba(246, 247, 251, 0.24);
+  --control-line: rgba(246, 247, 251, 0.62);
+  --positive: var(--cloud);
+  --negative: #ffd9d0;
 }
 
-#projects {
-  --background: var(--work);
-  --text-muted: #474b58;
-  --accent: var(--ink);
-  --accent-hover: #2b4fbe;
-}
-
-#experience {
-  --accent: #a8391f;
+#top {
+  --background: var(--hero);
 }
 
 #system-design {
   --background: var(--system);
-  --surface-raised: #26345a;
-  --foreground: var(--cloud);
-  --text-soft: #e4e8f5;
-  --text-muted: #c4cce0;
-  --text-faint: #a7b1ca;
-  --accent: var(--lamp);
-  --accent-hover: var(--cloud);
-  --on-accent: var(--ink);
-  --line: rgba(246, 247, 251, 0.22);
+  --backdrop: radial-gradient(70rem 46rem at 96% 108%, rgb(160 92 96 / 0.5), transparent 70%);
+}
+
+#contact {
+  --background: var(--contact);
+  --backdrop: radial-gradient(64rem 44rem at 2% 104%, rgb(172 96 88 / 0.55), transparent 70%);
+}
+
+#projects {
+  --background: var(--work);
+  --text-muted: #48536b;
+  --accent: #34508f;
+  --accent-hover: var(--ink);
+}
+
+#experience {
+  --accent: #8f4a42;
 }
 
 #skills {
   --background: var(--skills);
-  --foreground: #143728;
-  --text-muted: #35594a;
-  --line: rgba(20, 55, 40, 0.28);
 }
 
 #about {
   --background: var(--about);
   --surface-raised: var(--about);
-  --text-muted: #3c4762;
-  --text-faint: #4f5b7b;
-}
-
-#contact {
-  --background: var(--contact);
-  --surface: #fffaf7;
-  --text-muted: #55454a;
-  --accent: #a13319;
-  --line: rgba(23, 33, 59, 0.2);
-  --control-line: #946a5c;
 }
 
 /* Dark: the same hues, turned down */
 [data-theme='dark'] {
-  --hero: #1d2f6f;
+  --hero: #22325c;
   --work: #1c2438;
   --paper: #141b2c;
-  --system: #0f1524;
-  --skills: #17302a;
-  --about: #1d2a4c;
-  --contact: #38232b;
+  --system: #1a2542;
+  --skills: #1c2438;
+  --about: #141b2c;
+  --contact: #22325c;
   --on-sheet: var(--cloud);
   color-scheme: dark;
 }
 
 [data-theme='dark'],
 [data-theme='dark'] .paper,
-[data-theme='dark'] :is(#projects, #experience, #skills, #about, #contact) {
+[data-theme='dark'] :is(#projects, #experience, #skills, #about) {
   --surface: #1f2942;
   --surface-raised: #263150;
   --foreground: #edf0f7;
@@ -153,22 +149,12 @@
   --accent: var(--lamp);
 }
 
-[data-theme='dark'] #skills {
-  --foreground: #d5ebdd;
-}
-
 [data-theme='dark'] #about {
   --surface-raised: var(--about);
 }
 
-[data-theme='dark'] #contact {
-  --surface: #4a313a;
-  --accent: #ffbca6;
-  --control-line: #b08f95;
-}
-
 /* Bright screenshots and photos are eased down as well */
-[data-theme='dark'] main img:not([data-framed] *) {
+[data-theme='dark'] main img:not(#top img, #projects img) {
   filter: brightness(0.88);
 }
 
@@ -264,7 +250,7 @@ button {
 main > section {
   position: relative;
   color: var(--foreground);
-  background: var(--background);
+  background: var(--backdrop, none) var(--background);
 }
 
 main > section + section,
@@ -389,8 +375,7 @@ main:focus-visible {
 /* One quiet entrance, driven by scroll position. Browsers without support simply show the content. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .reveal,
-    .sectionHead {
+    .reveal {
       transform-origin: 50% 100%;
       animation: reveal linear both;
       animation-timeline: view();
@@ -405,6 +390,54 @@ main:focus-visible {
     .reveal:nth-child(3n + 3) {
       animation-range: entry 4rem entry 15rem;
     }
+  }
+}
+
+/* Words arrive one after another, and groups marked .cascade bring in their items the same way */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .words {
+      view-timeline: --words;
+    }
+
+    .word {
+      display: inline-block;
+      animation-name: settle;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --words;
+      animation-range: cover calc(5% + var(--i) * 1.1%) cover calc(15% + var(--i) * 1.1%);
+    }
+
+    .cascade {
+      view-timeline: --cascade;
+    }
+
+    .cascade > * {
+      animation-name: settle;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --cascade;
+      animation-range: cover calc(4% + var(--i, 0) * 2.2%) cover calc(15% + var(--i, 0) * 2.2%);
+    }
+
+    .cascade > :nth-child(2) { --i: 1; }
+    .cascade > :nth-child(3) { --i: 2; }
+    .cascade > :nth-child(4) { --i: 3; }
+    .cascade > :nth-child(5) { --i: 4; }
+    .cascade > :nth-child(6) { --i: 5; }
+    .cascade > :nth-child(7) { --i: 6; }
+    .cascade > :nth-child(n + 8) { --i: 7; }
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(1.1rem);
   }
 }
 

@@ -3,7 +3,7 @@
 }
 
 .hero {
-  --name: min(22.9vw, 50svh);
+  --name: clamp(3.5rem, min(7.4vw, 16.5svh), 8rem);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -13,20 +13,26 @@
 }
 
 .name {
-  position: relative;
-  z-index: 0;
+  grid-area: name;
   font-size: var(--name);
-  font-weight: 800;
-  line-height: 0.78;
-  text-align: center;
-  white-space: nowrap;
-  letter-spacing: -0.035em;
-  word-spacing: 0.03em;
-  /* balances the letters' uneven side spacing so the name looks centred */
-  translate: -0.042em 0;
+  line-height: 0.88;
 }
 
-.nameWord,
+/* The glow settles into the plain colour the numbers below stand on */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 12rem;
+  background: linear-gradient(transparent, var(--hero));
+  pointer-events: none;
+}
+
+.nameWord {
+  display: block;
+}
+
 .nameRise {
   display: inline-block;
 }
@@ -34,7 +40,7 @@
 .portrait {
   bottom: -9svh;
   left: 50%;
-  height: min(84svh, 60vw);
+  height: min(94svh, 62vw);
   translate: -50% 0;
   transform-origin: 50% 100%;
 }
@@ -44,7 +50,7 @@
   z-index: 2;
   display: grid;
   flex: 1;
-  grid-template: 'pitch race' auto 'lead race' auto / minmax(0, 24rem) minmax(0, 23rem);
+  grid-template: 'name race' auto 'pitch race' auto 'lead race' auto / minmax(0, 24rem) minmax(0, 23rem);
   align-content: end;
   justify-content: space-between;
   gap: 1.75rem 2rem;
@@ -162,21 +168,15 @@
   color: var(--text-muted);
 }
 
-/* Upright screens: the name stacks, the portrait sits under it, the text comes last */
+/* Upright screens: the portrait first, then the name and the text */
 @media (max-aspect-ratio: 21/20) {
   .hero {
-    --name: min(40.5vw, 30svh);
+    --name: clamp(3rem, 15.5vw, 7rem);
     min-height: 0;
   }
 
-  .name {
-    line-height: 0.74;
-    white-space: normal;
-  }
-
-  /* one word to a line */
   .nameWord {
-    display: block;
+    display: inline-block;
   }
 
   .portrait {
@@ -184,11 +184,11 @@
     bottom: auto;
     width: min(100%, 60svh);
     height: auto;
-    margin: -15vw 0 -30%;
+    margin: 0 0 -26%;
   }
 
   .body {
-    grid-template: 'lead' auto 'pitch' auto 'race' auto / 1fr;
+    grid-template: 'name' auto 'lead' auto 'pitch' auto 'race' auto / 1fr;
     gap: 2.25rem;
   }
 }
@@ -304,6 +304,14 @@
     .body {
       position: absolute;
       inset: auto 0 0;
+      grid-template: 'name race' auto 'lead race' auto / minmax(0, 24rem) minmax(0, 23rem);
+    }
+
+    /* The pitch takes the place the name leaves */
+    .name,
+    .pitch {
+      grid-area: name;
+      align-self: end;
     }
 
     .nameWord,
@@ -321,11 +329,11 @@
 
     .nameWord {
       animation-name: part;
-      animation-range: contain 4% contain 38%;
+      animation-range: contain 4% contain 20%;
     }
 
     .nameWord:first-child {
-      --away: -34vw;
+      --away: -4rem;
     }
 
     .portrait {
@@ -335,7 +343,7 @@
 
     .pitchWord {
       animation-name: word;
-      animation-range: contain calc(10% + var(--i) * 1.15%) contain calc(17% + var(--i) * 1.15%);
+      animation-range: contain calc(16% + var(--i) * 1.05%) contain calc(23% + var(--i) * 1.05%);
     }
 
     .race {
@@ -372,21 +380,29 @@
     }
 
     .hero {
-      --name: min(40.5vw, 21svh);
+      --name: min(17.5vw, 13svh);
+    }
+
+    .name {
+      align-self: start;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .portrait {
-      --lift: -13svh;
+      --lift: -5svh;
       position: absolute;
-      top: calc(6.5rem + var(--name) * 1.48 - var(--name) * 0.33);
+      top: calc(6rem + var(--name) * 0.95);
       width: auto;
-      height: min(66svh, 125vw);
+      height: min(72svh, 132vw);
       margin: 0;
     }
 
     .body {
-      grid-template: 'panel' 1fr / 1fr;
+      inset: 0;
+      grid-template: 'name' auto 'panel' 1fr / 1fr;
       align-items: end;
+      padding-top: 6rem;
       padding-bottom: 3rem;
     }
 
@@ -424,13 +440,9 @@
 /* Small phones: a smaller start keeps the text clear of the face */
 @media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (max-height: 720px) and (max-aspect-ratio: 21/20) {
   @supports (animation-timeline: view()) {
-    .hero {
-      --name: min(38vw, 18svh);
-    }
-
     .portrait {
-      --grow: 1.22;
-      height: min(56svh, 125vw);
+      --grow: 1.15;
+      height: min(64svh, 125vw);
     }
 
     .body {
@@ -445,12 +457,8 @@
 
 @media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (max-height: 600px) and (max-aspect-ratio: 21/20) {
   @supports (animation-timeline: view()) {
-    .hero {
-      --name: min(34vw, 15.5svh);
-    }
-
     .portrait {
-      height: min(48svh, 125vw);
+      height: min(57svh, 125vw);
     }
 
     .actions {
@@ -466,7 +474,7 @@
 @keyframes part {
   to {
     opacity: 0;
-    transform: translateX(var(--away, 34vw));
+    transform: translateX(var(--away, 4rem));
   }
 }
 

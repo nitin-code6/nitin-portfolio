@@ -178,5 +178,5 @@
   .menuLink[data-section='system-design'] { color: var(--cloud); background: var(--system); }
   .menuLink[data-section='skills'] { background: var(--skills); }
   .menuLink[data-section='about'] { background: var(--about); }
-  .menuLink[data-section='contact'] { background: var(--contact); }
+  .menuLink[data-section='contact'] { color: var(--cloud); background: var(--contact); }
 }

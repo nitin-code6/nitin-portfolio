@@ -7,11 +7,11 @@
   pointer-events: none;
 }
 
-/* Coral light behind the shoulder, the other half of the light on the face */
+/* Dusk light behind the shoulder, the other half of the light on the face */
 .glow {
   position: absolute;
   inset: -30% -110% -25% -10%;
-  background: radial-gradient(closest-side, rgb(190 66 54 / 0.95), rgb(168 58 78 / 0.72) 38%, rgb(120 62 130 / 0.34) 70%, transparent);
+  background: radial-gradient(closest-side, rgb(172 96 88 / 0.8), rgb(146 92 112 / 0.6) 38%, rgb(100 88 142 / 0.32) 70%, transparent);
   transform: translate(calc(var(--x) * -1.4rem), calc(var(--y) * -0.8rem));
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }

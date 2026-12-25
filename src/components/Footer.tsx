@@ -17,9 +17,6 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
-      {/* Subtle top hairline divider with cyan center highlight */}
-      <div className={styles.topDivider} />
-
       <div className={styles.container}>
         {/* Main Footer Content */}
         <div className={styles.mainContent}>
@@ -30,14 +27,14 @@ export default function Footer() {
             </Link>
             <p className={styles.roleSubtitle}>Backend and AI engineer</p>
             <p className={styles.statement}>
-              Queues, event pipelines, and AI systems that keep working when parts of them fail.
+              Software that stays fast, and keeps working when parts of it fail.
             </p>
           </div>
 
           {/* Clean Navigation & Actions */}
           <div className={styles.linksBlock}>
             <div className={styles.navGroup}>
-              <span className={styles.groupLabel}>Navigation</span>
+              <span className={styles.groupLabel}>Pages</span>
               <nav className={styles.navLinks} aria-label="Footer Navigation">
                 <Link href="#projects" className={styles.linkItem}>Work</Link>
                 <Link href="#experience" className={styles.linkItem}>Experience</Link>
@@ -49,7 +46,7 @@ export default function Footer() {
             </div>
 
             <div className={styles.socialGroup}>
-              <span className={styles.groupLabel}>Connect</span>
+              <span className={styles.groupLabel}>Find me</span>
               <div className={styles.socialIcons}>
                 <a
                   href="https://github.com/nitin-code6"
@@ -109,7 +106,7 @@ export default function Footer() {
         <div className={styles.bottomBar}>
           <div className={styles.copyrightBlock}>
             <p className={styles.copyrightText}>
-              &copy; {new Date().getFullYear()} Nitin Kumar. Built with Next.js, React &amp; Three.js.
+              &copy; {new Date().getFullYear()} Nitin Kumar. Built with Next.js and React.
             </p>
             <span className={styles.metaText}>NIT Calicut, Kerala, India</span>
           </div>

@@ -1,10 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { ArrowUpRight, X } from 'lucide-react';
-import { FaGithub } from 'react-icons/fa';
 import { portfolioData, type ProjectItem } from '@/data/portfolioData';
-import Tilt from './Tilt';
+import ProjectGallery from './ProjectGallery';
+import Words from './Words';
 import styles from './Projects.module.css';
 
 type Category = 'all' | ProjectItem['category'];
@@ -23,47 +22,6 @@ const FILTERS: { id: Category; label: string }[] = [
 ];
 
 const FIRST_VISIBLE = 6;
-
-function ProjectCard({ project, onOpen }: { project: ProjectItem; onOpen: () => void }) {
-  return (
-    <Tilt className={styles.card} max={5}>
-      {project.image && (
-        <div className={`${styles.shot} ${project.liveUrl || project.id === 'autoapply' ? '' : styles.diagram}`} data-framed>
-          <Image
-            src={project.image.src}
-            alt={project.image.alt}
-            fill
-            sizes="(max-width: 759px) 84vw, 52vw"
-            className={styles.shotImage}
-          />
-        </div>
-      )}
-      <div className={styles.cardText}>
-        <h3 className={styles.cardTitle}>{project.title}</h3>
-        <p className={styles.tagline}>{project.tagline}</p>
-        <div className={styles.actions}>
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={`btn btn-primary ${styles.action}`}>
-              Open live app <ArrowUpRight size={17} />
-            </a>
-          )}
-          <button type="button" onClick={onOpen} className={`btn btn-outline ${styles.action}`} aria-label={`How it works: ${project.title}`}>
-            How it works
-          </button>
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`btn btn-outline ${styles.codeLink}`}
-            aria-label={`${project.title} code on GitHub`}
-          >
-            <FaGithub size={18} />
-          </a>
-        </div>
-      </div>
-    </Tilt>
-  );
-}
 
 // The native dialog handles focus, Escape and stacking
 function ProjectSheet({ project, onClose }: { project: ProjectItem; onClose: () => void }) {
@@ -99,8 +57,12 @@ function ProjectSheet({ project, onClose }: { project: ProjectItem; onClose: () 
             <X size={20} />
           </button>
         </div>
-        <p className={styles.outcome}>{project.measurableOutcome}</p>
+        <p className={styles.outcome}>{project.tagline}</p>
         <dl className={styles.details}>
+          <div>
+            <dt>Result</dt>
+            <dd>{project.measurableOutcome}</dd>
+          </div>
           <div>
             <dt>Problem</dt>
             <dd>{project.problem}</dd>
@@ -134,18 +96,12 @@ export default function Projects() {
   return (
     <section id="projects" className="section" aria-label="Projects">
       <div className="container">
-        <div className="sectionHead">
-          <h2>Selected work</h2>
-          <p>Six projects that show how I build. Open a live app, or see how each one works.</p>
+        <div className="sectionHead words">
+          <h2><Words text={"Selected work"} /></h2>
+          <p><Words from={2} text={"Six projects to explore. Drag to look around, then open one."} /></p>
         </div>
 
-        <ul className={styles.work}>
-          {featured.map((project) => (
-            <li key={project.id} className="reveal">
-              <ProjectCard project={project} onOpen={() => setOpen(project)} />
-            </li>
-          ))}
-        </ul>
+        <ProjectGallery projects={featured} onOpen={setOpen} />
 
         <div className={styles.moreHead}>
           <h3>More projects</h3>
@@ -164,7 +120,7 @@ export default function Projects() {
           </div>
         </div>
 
-        <ul className={styles.list}>
+        <ul className={`${styles.list} cascade`}>
           {listed.map((p) => (
             <li key={p.id}>
               <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={styles.item}>
