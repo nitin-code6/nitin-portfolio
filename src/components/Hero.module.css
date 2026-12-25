@@ -1,8 +1,9 @@
-.intro {
+.section {
   padding-bottom: var(--space-6);
 }
 
 .hero {
+  --name: min(22.9vw, 50svh);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -14,7 +15,7 @@
 .name {
   position: relative;
   z-index: 0;
-  font-size: min(22.9vw, 50svh);
+  font-size: var(--name);
   font-weight: 800;
   line-height: 0.78;
   text-align: center;
@@ -25,64 +26,62 @@
   translate: -0.042em 0;
 }
 
-/* The name falls behind the desk a little slower than the page scrolls */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .name {
-      animation: drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-  }
+.nameWord,
+.nameRise {
+  display: inline-block;
 }
 
-@keyframes drift {
-  to {
-    transform: translateY(9vh);
-  }
+.portrait {
+  bottom: -9svh;
+  left: 50%;
+  height: min(84svh, 60vw);
+  translate: -50% 0;
+  transform-origin: 50% 100%;
 }
 
-/* The wall just touches the letters, so the name stays readable above it */
-.scene {
-  position: relative;
-  z-index: 1;
-  flex: 1 1 22rem;
-  min-height: 20rem;
-  margin-top: -2.5vw;
-}
-
-/* On wide screens the desk reaches down between the text and the buttons */
-@media (min-aspect-ratio: 21/20) and (min-width: 1200px) {
-  .scene {
-    margin-bottom: -5.5rem;
-  }
-}
-
-.foot {
+.body {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 34rem) auto;
-  align-items: end;
+  flex: 1;
+  grid-template: 'pitch race' auto 'lead race' auto / minmax(0, 24rem) minmax(0, 23rem);
+  align-content: end;
   justify-content: space-between;
-  gap: 1.5rem 4rem;
+  gap: 1.75rem 2rem;
   width: 100%;
-  padding-bottom: 2.25rem;
+  padding-bottom: 2.75rem;
+}
+
+.lead {
+  grid-area: lead;
+}
+
+.race {
+  grid-area: race;
+  align-self: end;
 }
 
 .role {
   font-size: var(--text-lg);
   font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
 .pitch {
-  margin-top: 0.4rem;
-  line-height: 1.5;
-  color: var(--text-muted);
+  grid-area: pitch;
+  font-size: clamp(1.3rem, 1.75vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.pitchWord {
+  display: inline-block;
 }
 
 .actions {
   display: flex;
+  margin-top: 1.5rem;
   gap: 0.6rem;
 }
 
@@ -93,9 +92,9 @@
 .meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.5rem;
+  gap: 0.25rem 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
 }
 
 .status {
@@ -105,7 +104,6 @@
 
 .socials {
   display: flex;
-  margin-right: -0.7rem;
 }
 
 .social {
@@ -121,6 +119,10 @@
     color: var(--on-accent);
     background: var(--accent);
   }
+}
+
+.cue {
+  display: none;
 }
 
 .numbers {
@@ -160,33 +162,39 @@
   color: var(--text-muted);
 }
 
-/* Upright screens: the name stacks and gets even bigger. DeskScene.tsx uses the same query for the camera. */
+/* Upright screens: the name stacks, the portrait sits under it, the text comes last */
 @media (max-aspect-ratio: 21/20) {
   .hero {
+    --name: min(40.5vw, 30svh);
     min-height: 0;
   }
 
   .name {
-    font-size: min(40.5vw, 30svh);
     line-height: 0.74;
     white-space: normal;
   }
 
-  .scene {
-    flex: none;
-    height: clamp(15rem, 74vw, 46svh);
-    min-height: 0;
-    margin-top: -4vw;
+  /* one word to a line */
+  .nameWord {
+    display: block;
   }
 
-  .foot {
-    grid-template-columns: 1fr;
-    padding-top: 0.5rem;
+  .portrait {
+    position: relative;
+    bottom: auto;
+    width: min(100%, 60svh);
+    height: auto;
+    margin: -15vw 0 -30%;
+  }
+
+  .body {
+    grid-template: 'lead' auto 'pitch' auto 'race' auto / 1fr;
+    gap: 2.25rem;
   }
 }
 
 @media (max-width: 699px) {
-  .intro {
+  .section {
     padding-bottom: 4.5rem;
   }
 
@@ -201,14 +209,276 @@
   }
 }
 
+/* Narrow phones: keep the buttons and the links on one line each */
+@media (max-width: 379px) {
+  .role {
+    font-size: var(--text-base);
+  }
+
+  .cta {
+    padding: 0 0.75rem;
+    white-space: nowrap;
+  }
+
+  .meta {
+    gap: 0.25rem;
+    font-size: var(--text-sm);
+  }
+
+  .social {
+    width: 2.35rem;
+  }
+}
+
 /* Phones held sideways */
 @media (min-aspect-ratio: 21/20) and (max-height: 500px) {
   .hero {
     padding-top: 5.5rem;
   }
 
-  .scene {
-    flex-basis: 15rem;
-    min-height: 15rem;
+  .body {
+    padding-top: 2rem;
+  }
+}
+
+/* Opening: the portrait lights up first (see Portrait.module.css), then the name, then the rest */
+@media (prefers-reduced-motion: no-preference) {
+  .nameRise {
+    animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s backwards;
+  }
+
+  .nameWord + .nameWord .nameRise {
+    animation-delay: 1.1s;
+  }
+
+  .lead > * {
+    animation: arrive 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.7s backwards;
+  }
+
+  .lead > :nth-child(2) {
+    animation-delay: 1.85s;
+  }
+
+  .lead > :nth-child(3) {
+    animation-delay: 2s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(45%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Scrolling: the hero holds still while the name parts, the pitch arrives word by word, then the race */
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  @supports (animation-timeline: view()) {
+    .stage {
+      height: 250svh;
+      view-timeline: --stage;
+    }
+
+    .hero {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      min-height: 0;
+    }
+
+    .nameWord,
+    .portrait,
+    .pitchWord,
+    .race,
+    .cue {
+      /* written out in full: the build drops the fill mode from the shorthand */
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-delay: 0s;
+      animation-fill-mode: both;
+      animation-timeline: --stage;
+    }
+
+    .nameWord {
+      animation-name: part;
+      animation-range: contain 4% contain 38%;
+    }
+
+    .nameWord:first-child {
+      --away: -34vw;
+    }
+
+    .portrait {
+      animation-name: approach;
+      animation-range: contain 0% contain 60%;
+    }
+
+    .pitchWord {
+      animation-name: word;
+      animation-range: contain calc(10% + var(--i) * 1.15%) contain calc(17% + var(--i) * 1.15%);
+    }
+
+    .race {
+      animation-name: slideIn;
+      animation-range: contain 60% contain 76%;
+    }
+
+    .cue {
+      position: absolute;
+      bottom: 1.1rem;
+      left: 50%;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      translate: -50% 0;
+      animation-name: leave;
+      animation-range: contain 0% contain 8%;
+    }
+
+    .cue svg {
+      animation: nudge 1.4s ease-in-out 3s 3 backwards;
+    }
+  }
+}
+
+/* Upright: one thing at a time in the same place, under a portrait that moves up as the name leaves */
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (max-aspect-ratio: 21/20) {
+  @supports (animation-timeline: view()) {
+    .stage {
+      height: 320svh;
+    }
+
+    .hero {
+      --name: min(40.5vw, 21svh);
+    }
+
+    .portrait {
+      --lift: -13svh;
+      position: absolute;
+      top: calc(6.5rem + var(--name) * 1.48 - var(--name) * 0.33);
+      width: auto;
+      height: min(66svh, 125vw);
+      margin: 0;
+    }
+
+    .body {
+      grid-template: 'panel' 1fr / 1fr;
+      align-items: end;
+      padding-bottom: 3rem;
+    }
+
+    .lead,
+    .pitch,
+    .race {
+      grid-area: panel;
+      align-self: end;
+    }
+
+    .lead {
+      animation-name: leave;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --stage;
+      animation-range: contain 3% contain 14%;
+    }
+
+    .pitch {
+      animation-name: leave;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --stage;
+      animation-range: contain 64% contain 72%;
+    }
+
+    .race {
+      animation-range: contain 72% contain 84%;
+    }
+  }
+}
+
+/* Small phones: a smaller start keeps the text clear of the face */
+@media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (max-height: 720px) and (max-aspect-ratio: 21/20) {
+  @supports (animation-timeline: view()) {
+    .hero {
+      --name: min(38vw, 18svh);
+    }
+
+    .portrait {
+      --grow: 1.22;
+      height: min(56svh, 125vw);
+    }
+
+    .body {
+      padding-bottom: 1.25rem;
+    }
+
+    .cue {
+      display: none;
+    }
+  }
+}
+
+@keyframes part {
+  to {
+    opacity: 0;
+    transform: translateX(var(--away, 34vw));
+  }
+}
+
+@keyframes approach {
+  to {
+    translate: -50% var(--lift, 0);
+    scale: var(--grow, 1.1);
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.9em);
+  }
+}
+
+/* Hidden also means out of reach, so nothing invisible can be clicked or tabbed to */
+@keyframes slideIn {
+  from {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(4rem);
+  }
+
+  1% {
+    visibility: visible;
+  }
+}
+
+@keyframes leave {
+  99% {
+    visibility: visible;
+  }
+
+  to {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateY(5px);
   }
 }
