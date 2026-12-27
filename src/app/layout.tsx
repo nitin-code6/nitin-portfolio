@@ -6,8 +6,8 @@ import "./globals.css";
 const heading = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
 const body = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-body" });
 
-// Runs before the first paint, so a visitor who chose dark never sees a flash of light
-const applyTheme = `try{if(localStorage.theme==="dark")document.documentElement.dataset.theme="dark"}catch{}`;
+// Runs before the first paint, so a visitor's earlier choices never flash in late
+const applyTheme = `try{const d=document.documentElement.dataset;if(localStorage.theme==="dark")d.theme="dark";if(localStorage.reader==="engineers")d.reader="engineers"}catch{}`;
 
 export const viewport: Viewport = {
   themeColor: "#34508f",

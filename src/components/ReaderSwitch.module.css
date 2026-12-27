@@ -1,0 +1,39 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  background: var(--surface);
+  border-radius: var(--radius-full);
+}
+
+.label {
+  padding: 0 0.6rem 0 1rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.option {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--foreground);
+  border-radius: var(--radius-full);
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.option[aria-pressed='true'] {
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+@media (max-width: 420px) {
+  .label {
+    padding: 0 0.3rem 0 0.75rem;
+  }
+
+  .option {
+    padding: 0 0.85rem;
+  }
+}

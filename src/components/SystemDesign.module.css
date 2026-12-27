@@ -178,6 +178,25 @@
   color: var(--text-faint);
 }
 
+/* For engineers the two swap places: theirs leads, and the plain version becomes the note beside it */
+:global([data-reader='engineers']) .engineers {
+  order: -1;
+  padding-left: 0;
+  border-left: 0;
+}
+
+:global([data-reader='engineers']) .engineers p {
+  font-size: var(--text-lg);
+}
+
+:global([data-reader='engineers']) .description {
+  align-self: start;
+  padding-left: 1.5rem;
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  border-left: 2px solid var(--line);
+}
+
 .engineers h4,
 .tradeoff h4 {
   font-size: var(--text-lg);

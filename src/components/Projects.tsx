@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { portfolioData, type ProjectItem } from '@/data/portfolioData';
 import ProjectGallery from './ProjectGallery';
+import ReaderSwitch from './ReaderSwitch';
 import Words from './Words';
 import styles from './Projects.module.css';
 
@@ -96,9 +97,12 @@ export default function Projects() {
   return (
     <section id="projects" className="section" aria-label="Projects">
       <div className="container">
-        <div className="sectionHead words">
-          <h2><Words text={"Selected work"} /></h2>
-          <p><Words from={2} text={"Six projects to explore. Drag to look around, then open one."} /></p>
+        <div className="headRow">
+          <div className="sectionHead words">
+            <h2><Words text={"Selected work"} /></h2>
+            <p><Words from={2} text={"Six projects to explore. Drag to look around, then open one."} /></p>
+          </div>
+          <ReaderSwitch />
         </div>
 
         <ProjectGallery projects={featured} onOpen={setOpen} />

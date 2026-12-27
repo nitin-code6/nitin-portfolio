@@ -6,6 +6,7 @@ import { FaXTwitter } from 'react-icons/fa6';
 import CountUp from './CountUp';
 import LatencyRace from './LatencyRace';
 import Portrait from './Portrait';
+import StoryButton from './StoryButton';
 import { portfolioData } from '@/data/portfolioData';
 import styles from './Hero.module.css';
 
@@ -46,9 +47,7 @@ export default function Hero() {
                 <Link href="#projects" className={`btn btn-primary ${styles.cta}`}>
                   See my work <ArrowDown size={17} />
                 </Link>
-                <Link href="#contact" className={`btn btn-outline ${styles.cta}`}>
-                  Get in touch
-                </Link>
+                <StoryButton className={`btn btn-outline ${styles.cta}`} />
               </div>
               <div className={styles.meta}>
                 <p className={styles.status}>{hero.statusBadge}</p>

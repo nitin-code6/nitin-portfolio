@@ -223,7 +223,8 @@ export default function ProjectGallery({ projects, onOpen }: { projects: Project
         {projects.map((project, i) => (
           <div key={project.id} className={styles.caption} data-front={i === current}>
             <h3>{project.title}</h3>
-            <p>{project.tagline}</p>
+            <p className="for-everyone">{project.tagline}</p>
+            <p className="for-engineers">{project.engineerLine ?? project.tagline}</p>
             <div className={styles.actions}>
               {project.liveUrl && (
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={`btn btn-primary ${styles.action}`}>

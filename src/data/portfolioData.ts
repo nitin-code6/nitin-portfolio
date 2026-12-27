@@ -4,6 +4,8 @@ export interface ProjectItem {
   role: string;
   category: 'ai' | 'distributed' | 'systems';
   tagline: string;
+  /** The same thing, said to an engineer */
+  engineerLine?: string;
   whyItMatters: string;
   measurableOutcome: string;
   problem: string;
@@ -113,6 +115,7 @@ export const portfolioData: PortfolioData = {
       role: "Asynchronous Online Judge & Developer Platform",
       category: "distributed",
       tagline: "A platform where people practise coding problems and see their results live.",
+      engineerLine: "Queue-backed code judge and developer feed, with live verdicts over SSE.",
       whyItMatters: "Running sandboxed execution inside the HTTP request keeps every submission open for seconds and slows unrelated API traffic.",
       measurableOutcome: "Moving submissions to an async queue cut endpoint latency from 4,748 ms to 176 ms and raised ingestion throughput from 0.2 to 56.4 req/s (autocannon). Code execution itself continues in background workers.",
       problem: "The original design waited on Judge0 inside the submission request, so each request stayed open for the whole compile-and-run cycle.",
@@ -130,6 +133,7 @@ export const portfolioData: PortfolioData = {
       role: "Real-Time Property Rental Platform",
       category: "distributed",
       tagline: "Rent a home, book shared spaces and follow repairs, with live chat for everyone involved.",
+      engineerLine: "MERN rentals with server-side overlap checks, Redis rate limiting and private Socket.IO rooms.",
       whyItMatters: "Tenants, landlords, and maintenance staff usually work across disconnected channels, so repairs stall and shared amenities get double-booked.",
       measurableOutcome: "Live on Netlify. Prevents overlapping bookings on the server and tracks maintenance against a 48-hour resolution target and a 90% completion KPI.",
       problem: "Hourly amenity slots and property rentals both need overlap checks, while repair progress stays invisible to the tenant who reported it.",
@@ -148,6 +152,7 @@ export const portfolioData: PortfolioData = {
       role: "Multi-Tenant Hybrid RAG Engine",
       category: "ai",
       tagline: "Ask your documents a question and get an answer whose sources have been checked.",
+      engineerLine: "Dense and BM25 search fused by rank, with every citation checked by an LLM judge.",
       whyItMatters: "A RAG answer is only useful if its sources really support it, and most pipelines never check.",
       measurableOutcome: "Verifies each [N] citation against its source text, and answers \"I don't know\" before generation when retrieval confidence falls below 0.35. CI enforces an 80% coverage gate.",
       problem: "Vector search misses exact terms, keyword search misses meaning, and generators still answer when retrieval finds nothing relevant.",
@@ -165,6 +170,7 @@ export const portfolioData: PortfolioData = {
       role: "AI Support Operations Platform",
       category: "ai",
       tagline: "Reads customer support tickets, sorts them by urgency and hands engineers a clear summary.",
+      engineerLine: "FastAPI triage over rotating Groq and Gemini models, with structured escalations and 22 PyTests.",
       whyItMatters: "Engineers lose hours reviewing raw support tickets with missing reproduction steps, ambiguous logs, and manual context retrieval.",
       measurableOutcome: "22 passing PyTests; deployed live on Render with automated triage, root-cause diagnosis, and structured 1-click engineering escalations.",
       problem: "Unstructured customer tickets create communication friction between front-line support and core engineering teams, inflating MTTR.",
@@ -183,6 +189,7 @@ export const portfolioData: PortfolioData = {
       role: "Screenplay Viral Moment Extraction",
       category: "ai",
       tagline: "Reads a screenplay and finds the 20 to 60 second moments most likely to hook viewers.",
+      engineerLine: "Screenplay parser and narrative tension scorer on FastAPI and PostgreSQL, covered by 86 tests.",
       whyItMatters: "Content teams manually parse hundreds of screenplay pages to identify promotional cuts for short-form social campaigns.",
       measurableOutcome: "86 passing unit & integration tests; deployed live on Render with automated narrative tension scoring and timestamped cut exports.",
       problem: "Locating high-engagement moments across multi-episode episodic screenplays requires significant manual editorial review.",
@@ -201,6 +208,7 @@ export const portfolioData: PortfolioData = {
       role: "AI Job Search & Application Automation",
       category: "ai",
       tagline: "Finds jobs that fit your resume, fills in the forms and keeps track of recruiter replies.",
+      engineerLine: "Rules plus a Gemini scorer feed a Manifest V3 extension, with per-user SQLite and reply detection.",
       whyItMatters: "Job seekers lose hours to listings that never fit and to retyping the same answers into every application form.",
       measurableOutcome: "Scores every role 0–100 against multiple resumes, applies through the user's own Chrome session without storing LinkedIn credentials, and moves Kanban cards when a recruiter replies.",
       problem: "Finding, filtering, applying, and following up happen in separate tools, with nothing linking a listing to its eventual reply.",

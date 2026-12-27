@@ -93,6 +93,7 @@
 
 .cta {
   gap: 0.45rem;
+  white-space: nowrap;
 }
 
 .meta {

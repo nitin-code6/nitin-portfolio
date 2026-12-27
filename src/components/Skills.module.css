@@ -15,8 +15,28 @@
 
 .row p {
   max-width: 22rem;
+  min-height: 4.95em;
   margin-top: 0.35rem;
   color: var(--text-muted);
+  animation: note 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.row p strong {
+  color: var(--foreground);
+}
+
+.row p a {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes note {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
 }
 
 .keys {
@@ -28,6 +48,7 @@
 
 /* Each skill is a soft key: a top you could press, on a base you can see */
 .key {
+  font-size: var(--text-base);
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -45,18 +66,52 @@
   color: #46608f;
 }
 
+/* Held down while its projects are showing */
+.key[aria-pressed='true'] {
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: 0 1px 0 #cdd6e4, 0 5px 8px -5px rgba(36, 52, 84, 0.3);
+  transform: translateY(4px);
+}
+
+.key[aria-pressed='true'] svg {
+  color: inherit;
+}
+
+/* Nothing to show for these yet, so they do not look pressable */
+.quiet {
+  box-shadow: 0 2px 0 #d8dfea;
+  transform: translateY(3px);
+}
+
 :global([data-theme='dark']) .key {
   background: linear-gradient(#2b3858, #26324f);
   box-shadow: 0 5px 0 #121828, 0 14px 18px -8px rgba(0, 0, 0, 0.5);
 }
 
-:global([data-theme='dark']) .key svg {
+:global([data-theme='dark']) .key[aria-pressed='true'] {
+  background: var(--accent);
+  box-shadow: 0 1px 0 #121828;
+}
+
+:global([data-theme='dark']) .quiet {
+  box-shadow: 0 2px 0 #121828;
+}
+
+:global([data-theme='dark']) .key:not([aria-pressed='true']) svg {
   color: #a9bdff;
 }
 
 @media (min-width: 860px) {
   .row {
     grid-template-columns: 19rem 1fr;
+  }
+}
+
+@media (max-width: 859px) {
+  .row p {
+    max-width: none;
+    min-height: 3.3em;
   }
 }
 
@@ -73,12 +128,12 @@
 }
 
 @media (hover: hover) {
-  .key:hover {
+  .key:not(.quiet):hover {
     box-shadow: 0 1px 0 #cdd6e4, 0 5px 8px -5px rgba(36, 52, 84, 0.3);
     transform: translateY(4px);
   }
 
-  :global([data-theme='dark']) .key:hover {
+  :global([data-theme='dark']) .key:not(.quiet):hover {
     box-shadow: 0 1px 0 #121828, 0 5px 8px -5px rgba(0, 0, 0, 0.5);
   }
 }

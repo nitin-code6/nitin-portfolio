@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { Pause, Play } from 'lucide-react';
+import ReaderSwitch from './ReaderSwitch';
 import Words from './Words';
 import styles from './SystemDesign.module.css';
 
@@ -267,9 +268,12 @@ export default function SystemDesign() {
   return (
     <section id="system-design" className="section" aria-label="System design">
       <div className="container">
-        <div className="sectionHead words">
-          <h2><Words text={"See inside a project"} /></h2>
-          <p><Words from={4} text={"Follow one request from start to finish. The plain version comes first, with the engineering beside it."} /></p>
+        <div className="headRow">
+          <div className="sectionHead words">
+            <h2><Words text={"See inside a project"} /></h2>
+            <p><Words from={4} text={"Follow one request from start to finish. Switch to Engineers for the technical version."} /></p>
+          </div>
+          <ReaderSwitch />
         </div>
 
         <div className={styles.tabs} role="group" aria-label="Choose a system">
@@ -292,11 +296,13 @@ export default function SystemDesign() {
         <div className={`${styles.overview} reveal`}>
           <div>
             <h3>The problem</h3>
-            <p>{system.plainProblem}</p>
+            <p className="for-everyone">{system.plainProblem}</p>
+            <p className="for-engineers">{system.problemStatement}</p>
           </div>
           <div>
             <h3>What I did</h3>
-            <p>{system.plainApproach}</p>
+            <p className="for-everyone">{system.plainApproach}</p>
+            <p className="for-engineers">{system.highLevelArchitecture}</p>
           </div>
         </div>
 
@@ -315,7 +321,8 @@ export default function SystemDesign() {
                   }}
                 >
                   <span className={styles.stepNumber}>{i + 1}</span>
-                  <span className={styles.stepName}>{s.plainName}</span>
+                  <span className={`${styles.stepName} for-everyone`}>{s.plainName}</span>
+                  <span className={`${styles.stepName} for-engineers`}>{s.name.replace(/^\d+\. /, '')}</span>
                   {/* The bar is the timer: when it is full, the next part steps forward */}
                   {touring && i === stepIndex && (
                     <span
@@ -339,7 +346,7 @@ export default function SystemDesign() {
               <div key={s.name} className={styles.detail} data-front={i === stepIndex}>
                 <p className={styles.description}>{s.plain}</p>
                 <div className={styles.engineers}>
-                  <h4>For engineers: {s.name.replace(/^\d+\. /, '')}</h4>
+                  <h4><span className="for-everyone">For engineers: {s.name.replace(/^\d+\. /, '')}</span><span className="for-engineers">{s.role}</span></h4>
                   <p>{s.detail}</p>
                   <p><strong>Guarantees:</strong> {s.invariant}</p>
                   <p className={styles.tech}>{s.tech.replaceAll(' / ', ', ')}</p>
@@ -352,11 +359,11 @@ export default function SystemDesign() {
         <details className="readMore" key={system.id}>
           <summary>The full engineering story</summary>
           <div className={styles.more}>
-            <div>
+            <div className="for-everyone">
               <h3>Problem</h3>
               <p>{system.problemStatement}</p>
             </div>
-            <div>
+            <div className="for-everyone">
               <h3>Approach</h3>
               <p>{system.highLevelArchitecture}</p>
             </div>

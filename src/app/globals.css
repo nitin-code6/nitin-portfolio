@@ -158,6 +158,29 @@
   filter: brightness(0.88);
 }
 
+/* Two ways of saying the same thing. ReaderSwitch.tsx decides which one is shown. */
+.for-engineers,
+[data-reader='engineers'] .for-everyone {
+  display: none;
+}
+
+[data-reader='engineers'] .for-engineers {
+  display: revert;
+}
+
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-bottom: var(--space-4);
+}
+
+.headRow > .sectionHead {
+  margin-bottom: 0;
+}
+
 /* 16px up to a laptop, then grows with the window so large monitors aren't left half empty */
 html {
   font-size: clamp(100%, calc(0.625vw + 7.46px), 175%);
